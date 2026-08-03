@@ -141,6 +141,12 @@ import { ToastService } from '../../core/services/toast.service';
       display: none !important;
     }
 
+    .alpin-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 28px;
+    }
+
     @media (max-width: 768px) {
       .filter-top-row {
         flex-direction: column;
@@ -175,6 +181,10 @@ import { ToastService } from '../../core/services/toast.service';
       }
       .alpin-card img {
         filter: none !important;
+      }
+      .alpin-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 12px !important;
       }
       .hero-watch-container {
         position: absolute !important;
