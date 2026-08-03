@@ -474,7 +474,7 @@ import {
                 </div>
                 <div class="option-sub">Luxury pocket watch & bag charm with original chain and presentation box</div>
               </div>
-              <div class="option-price">95,000 EGP</div>
+              <div class="option-price">1,450 EGP</div>
             </div>
 
             <!-- OPTION 2: WATCH + LEATHER STRAP BUNDLE -->
@@ -489,7 +489,7 @@ import {
                 </div>
                 <div class="option-sub">Pocket charm watch + original pink calfskin leather strap with red stitching</div>
               </div>
-              <div class="option-price">115,000 EGP</div>
+              <div class="option-price">1,750 EGP</div>
             </div>
 
             <!-- OPTION 3: LEATHER STRAP ONLY WITH REAL PHOTO -->
@@ -503,7 +503,7 @@ import {
                 </div>
                 <div class="option-sub">Original pink calfskin leather strap with red edge stitching for Royal Pop</div>
               </div>
-              <div class="option-price">25,000 EGP</div>
+              <div class="option-price">450 EGP</div>
             </div>
           </div>
 
@@ -672,9 +672,9 @@ export class ProductDetailComponent implements OnInit {
     const p = this.product();
     if (!p) return 0;
     if (this.isRoyalPop()) {
-      if (this.selectedRoyalOption === 'bundle') return 115000;
-      if (this.selectedRoyalOption === 'strap_only') return 25000;
-      return 95000;
+      if (this.selectedRoyalOption === 'bundle') return 1750;
+      if (this.selectedRoyalOption === 'strap_only') return 450;
+      return 1450;
     }
     return p.price;
   });
