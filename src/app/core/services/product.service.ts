@@ -239,7 +239,13 @@ export class ProductService {
   }
 
   loadOrders() {
-    this.http.get<Order[]>(`${this.apiUrl}/orders`).subscribe({
+    let token = '';
+    if (isPlatformBrowser(this.platformId)) {
+      token = localStorage.getItem('alpin_token') || '';
+    }
+    const headers = new HttpHeaders({ 'Authorization': `Bearer ${token}` });
+
+    this.http.get<Order[]>(`${this.apiUrl}/orders`, { headers }).subscribe({
       next: (data) => {
         if (data) {
           this.ordersSignal.set(data);

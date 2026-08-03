@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ProductService } from '../../core/services/product.service';
@@ -200,7 +200,7 @@ import { LucideAngularModule, Plus, Pencil, Trash2, X, Tag, Percent } from 'luci
     </section>
   `
 })
-export class AdminDashboardComponent {
+export class AdminDashboardComponent implements OnInit {
   tab: 'products' | 'orders' | 'promos' = 'products';
   editing: any = null;
   form: any = {};
@@ -220,6 +220,11 @@ export class AdminDashboardComponent {
     public cartService: CartService,
     private toast: ToastService
   ) {}
+
+  ngOnInit() {
+    this.productService.loadOrders();
+    this.productService.loadProducts();
+  }
 
   get products() { return this.productService.products; }
   get orders() { return this.productService.orders; }
