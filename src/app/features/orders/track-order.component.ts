@@ -6,6 +6,7 @@ import { HttpClient } from '@angular/common/http';
 import { Order } from '../../core/models/models';
 import { ProductService } from '../../core/services/product.service';
 import { LucideAngularModule, Search, Package, Check, Truck, Clock, ShieldCheck, MapPin } from 'lucide-angular';
+import { environment } from '../../../environments/environment';
 
 @Component({
   selector: 'app-track-order',
@@ -291,7 +292,7 @@ export class TrackOrderComponent implements OnInit {
     }
 
     // Otherwise fetch from server
-    this.http.get<Order>(`http://localhost:3000/api/orders/track/${id}`).subscribe({
+    this.http.get<Order>(`${environment.apiUrl}/orders/track/${id}`).subscribe({
       next: (res) => {
         this.order = res;
       },
