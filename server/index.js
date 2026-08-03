@@ -73,24 +73,37 @@ const db = new sqlite3.Database(dbPath, (err) => {
             (seed, name, collection, price, stock, caseSize, movement, water, strap, description, image, images)
             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`);
 
+          const miniFocusImages = JSON.stringify([
+            'http://localhost:3000/images/mini_focus.jpg',
+            'http://localhost:3000/images/mini_focus_blue.jpg',
+            'http://localhost:3000/images/mini_focus_green.jpg'
+          ]);
+
           const seedData = [
-            [1, 'Submariner Date', 'Professional', 420000, 5, '41mm Oystersteel', 'Perpetual, mechanical, self-winding', '300m', 'Oyster, flat three-piece links', "The archetype of the diver's watch. Unidirectional rotatable bezel with Cerachrom insert. A true icon of the deep.", 'https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&q=80&w=800', null],
-            [4, 'Cosmograph Daytona', 'Professional', 680000, 2, '40mm Oystersteel', 'Perpetual, mechanical chronograph', '100m', 'Oyster, flat three-piece links', 'Born to race. Features a tachymetric scale, three counters and pushers. The ultimate tool watch for those with a passion for driving and speed.', 'https://images.unsplash.com/photo-1548171915-e05335bf220e?auto=format&fit=crop&q=80&w=800', null],
-            [7, 'Datejust 36', 'Classic', 340000, 12, '36mm Oystersteel and white gold', 'Perpetual, mechanical, self-winding', '100m', 'Jubilee, five-piece links', 'The classic watch of reference. Fluted bezel, Cyclops lens over the date, and a timeless design that spans eras.', 'https://images.unsplash.com/photo-1587836374828-cb4387df3c56?auto=format&fit=crop&q=80&w=800', null],
-            [9, 'GMT-Master II', 'Professional', 480000, 4, '40mm Oystersteel', 'Perpetual, mechanical, self-winding, GMT function', '100m', 'Jubilee, five-piece links', 'Designed to show the time in two different time zones simultaneously. The cosmopolitan watch par excellence.', 'https://images.unsplash.com/photo-1614164185128-e4ec99c436d7?auto=format&fit=crop&q=80&w=800', null],
-            [2, 'Day-Date 40', 'Classic', 1250000, 1, '40mm 18 ct yellow gold', 'Perpetual, mechanical, self-winding', '100m', 'President, semi-circular three-piece links', 'The ultimate prestige watch. The first watch to indicate the day of the week spelt out in full. Crafted entirely in precious metal.', 'https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&q=80&w=800', null],
-            [11, 'Explorer', 'Professional', 290000, 8, '36mm Oystersteel', 'Perpetual, mechanical, self-winding', '100m', 'Oyster, flat three-piece links', 'Inspired by the first successful ascent of Mount Everest. Highly legible black dial with large luminescent hour markers.', 'https://images.unsplash.com/photo-1612817159949-195b6eb9e31a?auto=format&fit=crop&q=80&w=800', null],
-            [3, 'Royal Pop OTTO ROSSO', 'Limited Edition', 95000, 3, '40mm Bioceramic (Pink + Cherry Red)', 'SISTEM51 Mechanical Hand-Wind', '30m', 'Pink Calfskin Leather with Red Stitching', royalPopDesc, royalPopImage, royalPopImages]
+            [1, 'Submariner Date', 'Rolex', 420000, 5, '41mm Oystersteel', 'Perpetual, mechanical, self-winding', '300m', 'Oyster, flat three-piece links', "The archetype of the diver's watch. Unidirectional rotatable bezel with Cerachrom insert. A true icon of the deep.", 'http://localhost:3000/images/rolex_submariner.jpg', JSON.stringify(['http://localhost:3000/images/rolex_submariner.jpg'])],
+            [4, 'Cosmograph Daytona', 'Rolex', 680000, 2, '40mm Oystersteel', 'Perpetual, mechanical chronograph', '100m', 'Oyster, flat three-piece links', 'Born to race. Features a tachymetric scale, three counters and pushers. The ultimate tool watch for those with a passion for driving and speed.', 'http://localhost:3000/images/rolex_daytona.jpg', JSON.stringify(['http://localhost:3000/images/rolex_daytona.jpg'])],
+            [7, 'Datejust 36', 'Rolex', 340000, 12, '36mm Oystersteel and white gold', 'Perpetual, mechanical, self-winding', '100m', 'Jubilee, five-piece links', 'The classic watch of reference. Fluted bezel, Cyclops lens over the date, and a timeless design that spans eras.', 'http://localhost:3000/images/rolex_datejust.jpg', JSON.stringify(['http://localhost:3000/images/rolex_datejust.jpg'])],
+            [9, 'GMT-Master II (Batman)', 'Rolex', 480000, 4, '40mm Oystersteel', 'Perpetual, mechanical, self-winding, GMT function', '100m', 'Jubilee, five-piece links', 'Designed to show the time in two different time zones simultaneously. The cosmopolitan watch par excellence.', 'http://localhost:3000/images/rolex_gmt_batman.jpg', JSON.stringify(['http://localhost:3000/images/rolex_gmt_batman.jpg'])],
+            [2, 'Day-Date 40', 'Rolex', 1250000, 1, '40mm 18 ct yellow gold', 'Perpetual, mechanical, self-winding', '100m', 'President, semi-circular three-piece links', 'The ultimate prestige watch. The first watch to indicate the day of the week spelt out in full. Crafted entirely in precious metal.', 'https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&q=80&w=800', null],
+            [11, 'Explorer', 'Rolex', 290000, 8, '36mm Oystersteel', 'Perpetual, mechanical, self-winding', '100m', 'Oyster, flat three-piece links', 'Inspired by the first successful ascent of Mount Everest. Highly legible black dial with large luminescent hour markers.', 'https://images.unsplash.com/photo-1612817159949-195b6eb9e31a?auto=format&fit=crop&q=80&w=800', null],
+            [12, 'Land-Dweller 42', 'Rolex', 520000, 4, '42mm Oystersteel', 'Perpetual, mechanical, self-winding', '100m', 'Oyster, flat three-piece links', 'Designed for land exploration and outdoor adventure. Features a 42mm Oystersteel case, bidirectional rotatable bezel, and high-legibility luminous dial.', 'http://localhost:3000/images/rolex_land_dweller.jpg', JSON.stringify(['http://localhost:3000/images/rolex_land_dweller.jpg'])],
+            [3, 'Royal Pop OTTO ROSSO', 'Limited Edition', 95000, 3, '40mm Bioceramic (Pink + Cherry Red)', 'SISTEM51 Mechanical Hand-Wind', '30m', 'Pink Calfskin Leather with Red Stitching', royalPopDesc, royalPopImage, royalPopImages],
+            [8, 'MINI FOCUS Stainless Chronograph', 'MINI FOCUS', 1200, 25, '42mm Stainless Steel', 'Quartz Chronograph', '3 ATM Water Resistant', 'Stainless Steel Bracelet', 'ساعة MINI FOCUS Original 💯 الأصلية من الموزع المعتمد. هيكل وسير ستانلس ستيل فاخر مقاوم للماء والصدأ مع ماكينة كوارتز كرونوغراف دقيقة. تأتي بالسيريال نمبر، الشنطة، البوكس، والكتالوج الأصلي مع ضمان لمدة 12 شهر ضد عيوب الصناعة.', 'http://localhost:3000/images/mini_focus.jpg', miniFocusImages]
           ];
 
           seedData.forEach(p => stmt.run(p));
           stmt.finalize();
-          console.log('Database seeded with products including Royal Pop.');
+          console.log('Database seeded with products including Royal Pop and MINI FOCUS.');
         } else {
-          // Always update Royal Pop images gallery in existing DB
-          db.run(`UPDATE products SET images = ? WHERE name = ?`, [royalPopImages, 'Royal Pop OTTO ROSSO'], (err) => {
-            if (err) console.error('Failed to update Royal Pop images:', err.message);
-            else console.log('Royal Pop OTTO ROSSO images gallery updated.');
+          // Always update Royal Pop & MINI FOCUS images gallery in existing DB
+          db.run(`UPDATE products SET images = ? WHERE name = ?`, [royalPopImages, 'Royal Pop OTTO ROSSO']);
+          db.run(`UPDATE products SET images = ? WHERE collection = ?`, [JSON.stringify([
+            'http://localhost:3000/images/mini_focus.jpg',
+            'http://localhost:3000/images/mini_focus_blue.jpg',
+            'http://localhost:3000/images/mini_focus_green.jpg'
+          ]), 'MINI FOCUS'], (err) => {
+            if (err) console.error('Failed to update MINI FOCUS images:', err.message);
+            else console.log('MINI FOCUS images gallery updated.');
           });
         }
       });
@@ -157,10 +170,14 @@ const requireAdmin = (req, res, next) => {
 
 app.post('/api/auth/register', async (req, res) => {
   const { name, email, password } = req.body;
-  if (!name || !email || !password) return res.status(400).json({ error: 'Missing fields' });
+  if (!name || name.trim().length < 3) return res.status(400).json({ error: 'Please enter a valid full name (at least 3 characters)' });
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!email || !emailRegex.test(email.trim())) return res.status(400).json({ error: 'Please enter a valid email address' });
+  if (!password || password.length < 6) return res.status(400).json({ error: 'Password must be at least 6 characters long' });
+
   const hashed = await bcrypt.hash(password, 10);
   db.run('INSERT INTO users (name, email, password, role) VALUES (?, ?, ?, ?)',
-    [name, email, hashed, 'customer'], function(err) {
+    [name.trim(), email.trim(), hashed, 'customer'], function(err) {
       if (err) {
         if (err.message.includes('UNIQUE')) return res.status(400).json({ error: 'Email already exists' });
         return res.status(500).json({ error: err.message });
@@ -251,6 +268,25 @@ app.get('/api/orders', authenticateToken, (req, res) => {
 
 app.post('/api/orders', authenticateToken, (req, res) => {
   const { id, date, customer, items, total, status } = req.body;
+  
+  if (!customer || !customer.name || customer.name.trim().length < 3) {
+    return res.status(400).json({ error: 'Valid customer name is required' });
+  }
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!customer.email || !emailRegex.test(customer.email.trim())) {
+    return res.status(400).json({ error: 'Valid customer email is required' });
+  }
+  const phoneRegex = /^(?:\+20|0)?1[0125]\d{8}$/;
+  if (!customer.phone || !phoneRegex.test(customer.phone.trim().replace(/\s+/g, ''))) {
+    return res.status(400).json({ error: 'Valid Egyptian phone number is required' });
+  }
+  if (!customer.address || customer.address.trim().length < 8) {
+    return res.status(400).json({ error: 'Detailed street address is required' });
+  }
+  if (!items || !Array.isArray(items) || items.length === 0) {
+    return res.status(400).json({ error: 'Order must contain at least one item' });
+  }
+
   db.serialize(() => {
     db.run(`INSERT INTO orders (id, date, customer, items, total, status) VALUES (?, ?, ?, ?, ?, ?)`,
       [id, date, JSON.stringify(customer), JSON.stringify(items), total, status],

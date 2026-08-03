@@ -9,8 +9,15 @@
   --hair: rgba(11, 11, 12, 0.13);
 }
 
-* {
+*, *::before, *::after {
   box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
 }
 
 body {
@@ -18,11 +25,16 @@ body {
   color: var(--ink);
   background: var(--paper);
   min-height: 100vh;
-  margin: 0;
-  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-/* Global Utility Classes (from prototype) */
+img, video, canvas, svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Global Utility Classes */
 .alpin-btn {
   cursor: pointer;
   border: 1px solid var(--ink);
@@ -35,6 +47,10 @@ body {
   text-transform: uppercase;
   padding: 13px 22px;
   transition: all 0.18s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   
   &:hover {
     background: var(--paper);
@@ -59,6 +75,10 @@ body {
   text-transform: uppercase;
   padding: 12px 20px;
   transition: all 0.18s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   
   &:hover {
     background: var(--ink);
@@ -119,18 +139,40 @@ body {
   color: var(--ink);
   display: flex;
   align-items: center;
+  justify-content: center;
   padding: 6px;
+  border-radius: 4px;
 }
 
 .alpin-row:hover {
   background: rgba(11, 11, 12, 0.03);
 }
 
-@media (max-width: 760px) {
+/* RESPONSIVE MEDIA QUERIES */
+@media (max-width: 900px) {
+  .alpin-hide-tablet {
+    display: none !important;
+  }
+}
+
+@media (max-width: 768px) {
   .alpin-hide-mobile {
     display: none !important;
   }
   .alpin-grid {
-    grid-template-columns: repeat(2, 1fr) !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 16px !important;
+  }
+}
+
+@media (max-width: 520px) {
+  .alpin-grid {
+    grid-template-columns: 1fr !important;
+    gap: 20px !important;
+  }
+  
+  /* Touch target optimization on mobile */
+  button, input, select, a {
+    min-height: 40px;
   }
 }

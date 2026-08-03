@@ -8,6 +8,7 @@ export interface Product {
   id: number | string;
   seed: number;
   name: string;
+  brand?: string;
   collection: string;
   price: number;
   stock: number;

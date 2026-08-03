@@ -5,7 +5,7 @@ import { RouterModule } from '@angular/router';
 import { ProductService } from '../../core/services/product.service';
 import { WishlistService } from '../../core/services/wishlist.service';
 import { WatchFaceComponent } from '../../shared/components/watch-face/watch-face.component';
-import { LucideAngularModule, ChevronRight, Search, Heart } from 'lucide-angular';
+import { LucideAngularModule, ChevronRight, Search, Heart, ShieldCheck } from 'lucide-angular';
 import { AuthService } from '../../core/services/auth.service';
 import { ToastService } from '../../core/services/toast.service';
 
@@ -16,13 +16,18 @@ import { ToastService } from '../../core/services/toast.service';
   styles: [`
     .filter-bar {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
+      flex-direction: column;
       gap: 20px;
       margin-bottom: 32px;
       padding-bottom: 24px;
       border-bottom: 1px solid var(--hair);
+    }
+    .filter-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
     }
     .search-box {
       display: flex;
@@ -47,6 +52,15 @@ import { ToastService } from '../../core/services/toast.service';
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
+      align-items: center;
+    }
+    .cat-label {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--graphite);
+      margin-right: 4px;
     }
     .cat-pill {
       font-size: 11px;
@@ -58,10 +72,28 @@ import { ToastService } from '../../core/services/toast.service';
       background: var(--paper);
       cursor: pointer;
       transition: all 0.2s ease;
+      border-radius: 2px;
     }
     .cat-pill.active {
       background: var(--ink);
       color: var(--paper);
+      border-color: var(--ink);
+    }
+    .sub-model-pill {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      border: 1px dashed var(--silver);
+      background: rgba(11,11,12,0.02);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .sub-model-pill.active {
+      background: var(--ink);
+      color: var(--paper);
+      border-style: solid;
       border-color: var(--ink);
     }
     .sort-select {
@@ -108,7 +140,7 @@ import { ToastService } from '../../core/services/toast.service';
             line-height: 1.1; margin: 0; text-transform: uppercase; letter-spacing: -0.02em;
           ">TIME,<br />ELEVATED.</h1>
           <p style="margin-top: 24px; opacity: 0.9; line-height: 1.7; font-size: 16px; font-weight: 300;">
-            Discover our collection of timeless luxury timepieces. Engineered for precision, designed for prestige.
+            Discover our curated luxury brands: Rolex, MINI FOCUS, and Limited Editions.
           </p>
           <button class="alpin-btn-outline" style="margin-top: 32px; background: var(--paper); color: var(--ink); border: none; font-weight: 600; padding: 12px 28px; cursor: pointer; transition: opacity 0.2s ease;"
             onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1'"
@@ -126,32 +158,47 @@ import { ToastService } from '../../core/services/toast.service';
           <span style="font-size: 12px; color: var(--graphite); letter-spacing: 0.04em;">{{ filteredProducts().length }} of {{ products().length }} pieces</span>
         </div>
 
-        <!-- SEARCH & FILTER BAR -->
+        <!-- SEARCH & DUAL FILTER BAR -->
         <div class="filter-bar">
-          <div class="search-box">
-            <lucide-icon [img]="SearchIcon" [size]="16" style="color: var(--graphite);"></lucide-icon>
-            <input type="text" 
-                   [ngModel]="searchQuery()" 
-                   (ngModelChange)="searchQuery.set($event)" 
-                   placeholder="Search timepieces, movement..." 
-                   class="search-input">
+          <div class="filter-top-row">
+            <div class="search-box">
+              <lucide-icon [img]="SearchIcon" [size]="16" style="color: var(--graphite);"></lucide-icon>
+              <input type="text" 
+                     [ngModel]="searchQuery()" 
+                     (ngModelChange)="searchQuery.set($event)" 
+                     placeholder="Search models, Rolex, Daytona..." 
+                     class="search-input">
+            </div>
+
+            <!-- BRAND PILLS -->
+            <div class="category-pills">
+              <span class="cat-label">BRANDS:</span>
+              <button *ngFor="let b of brands()" 
+                      class="cat-pill" 
+                      [class.active]="selectedBrand() === b"
+                      (click)="selectBrand(b)">
+                {{ b }}
+              </button>
+            </div>
+
+            <select [ngModel]="sortBy()" (ngModelChange)="sortBy.set($event)" class="sort-select">
+              <option value="default">Sort by: Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="name">Name: A to Z</option>
+            </select>
           </div>
 
-          <div class="category-pills">
-            <button *ngFor="let cat of categories" 
-                    class="cat-pill" 
-                    [class.active]="selectedCategory() === cat"
-                    (click)="selectedCategory.set(cat)">
-              {{ cat }}
+          <!-- SUB-MODEL TYPE PILLS (Shows specific models e.g. Daytona, Submariner, Land-Dweller, etc) -->
+          <div *ngIf="availableModels().length > 1" class="category-pills" style="padding-top: 12px; border-top: 1px dashed var(--hair);">
+            <span class="cat-label" style="color: var(--ink); font-weight: 800;">{{ selectedBrand() === 'All' ? 'POPULAR MODELS:' : selectedBrand() + ' MODELS:' }}</span>
+            <button *ngFor="let m of availableModels()" 
+                    class="sub-model-pill" 
+                    [class.active]="selectedModel() === m"
+                    (click)="selectedModel.set(m)">
+              {{ m }}
             </button>
           </div>
-
-          <select [ngModel]="sortBy()" (ngModelChange)="sortBy.set($event)" class="sort-select">
-            <option value="default">Sort by: Featured</option>
-            <option value="price-asc">Price: Low to High</option>
-            <option value="price-desc">Price: High to Low</option>
-            <option value="name">Name: A to Z</option>
-          </select>
         </div>
 
         <!-- PRODUCT GRID -->
@@ -179,7 +226,9 @@ import { ToastService } from '../../core/services/toast.service';
             
             <div style="padding: 24px; display: flex; flex-direction: column; gap: 10px; flex: 1;">
               <div>
-                <div style="font-size: 11px; letter-spacing: 0.1em; color: var(--graphite); text-transform: uppercase; font-weight: 600;">{{ p.collection }}</div>
+                <div style="font-size: 11px; letter-spacing: 0.12em; color: var(--graphite); text-transform: uppercase; font-weight: 700;">
+                  {{ p.brand || (p.collection === 'Rolex' ? 'Rolex' : p.collection) }} • {{ p.collection }}
+                </div>
                 <div style="font-family: 'Playfair Display', 'Times New Roman', serif; font-weight: 700; font-size: 24px; margin-top: 6px; color: var(--ink);">{{ p.name }}</div>
               </div>
               <div style="display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 16px; border-top: 1px solid var(--hair);">
@@ -195,7 +244,7 @@ import { ToastService } from '../../core/services/toast.service';
         <ng-template #noMatches>
           <div style="text-align: center; padding: 60px 20px; border: 1px dashed var(--hair);">
             <h3 style="font-family: 'Playfair Display', serif; font-size: 24px; margin-bottom: 8px;">No Timepieces Found</h3>
-            <p style="color: var(--graphite); font-size: 14px;">No watches match your search criteria. Try adjusting your search query or category filter.</p>
+            <p style="color: var(--graphite); font-size: 14px;">No watches match your search criteria. Try adjusting your search query or brand filter.</p>
           </div>
         </ng-template>
       </section>
@@ -204,10 +253,9 @@ import { ToastService } from '../../core/services/toast.service';
 })
 export class StoreComponent {
   searchQuery = signal<string>('');
-  selectedCategory = signal<string>('All');
+  selectedBrand = signal<string>('All');
+  selectedModel = signal<string>('All');
   sortBy = signal<string>('default');
-
-  categories = ['All', 'Professional', 'Classic', 'Limited Edition', 'Sport', 'Heritage'];
 
   readonly ChevronRightIcon = ChevronRight;
   readonly SearchIcon = Search;
@@ -224,15 +272,49 @@ export class StoreComponent {
     return this.productService.products;
   }
 
+  brands = computed(() => {
+    const set = new Set<string>();
+    set.add('All');
+    set.add('Rolex');
+    this.products().forEach(p => {
+      const b = p.brand || (p.collection === 'Rolex' ? 'Rolex' : p.collection);
+      if (b) set.add(b);
+    });
+    return Array.from(set);
+  });
+
+  availableModels = computed(() => {
+    const currentBrand = this.selectedBrand();
+    const set = new Set<string>();
+    set.add('All');
+
+    this.products().forEach(p => {
+      const b = p.brand || (p.collection === 'Rolex' ? 'Rolex' : p.collection);
+      if (currentBrand === 'All' || b.toLowerCase() === currentBrand.toLowerCase()) {
+        if (p.collection && p.collection !== b) {
+          set.add(p.collection);
+        }
+      }
+    });
+    return Array.from(set);
+  });
+
+  selectBrand(brandName: string) {
+    this.selectedBrand.set(brandName);
+    this.selectedModel.set('All');
+  }
+
   filteredProducts = computed(() => {
     let list = [...this.products()];
     const q = this.searchQuery().trim().toLowerCase();
-    const cat = this.selectedCategory();
+    const brand = this.selectedBrand();
+    const model = this.selectedModel();
     const sort = this.sortBy();
 
     if (q) {
       list = list.filter(p => 
         p.name.toLowerCase().includes(q) || 
+        (p.brand && p.brand.toLowerCase().includes(q)) ||
         p.collection.toLowerCase().includes(q) || 
         (p.description && p.description.toLowerCase().includes(q)) ||
         (p.movement && p.movement.toLowerCase().includes(q)) ||
@@ -240,8 +322,15 @@ export class StoreComponent {
       );
     }
 
-    if (cat !== 'All') {
-      list = list.filter(p => p.collection.toLowerCase() === cat.toLowerCase());
+    if (brand !== 'All') {
+      list = list.filter(p => {
+        const b = p.brand || (p.collection === 'Rolex' ? 'Rolex' : p.collection);
+        return b.toLowerCase() === brand.toLowerCase();
+      });
+    }
+
+    if (model !== 'All') {
+      list = list.filter(p => p.collection.toLowerCase() === model.toLowerCase());
     }
 
     if (sort === 'price-asc') {

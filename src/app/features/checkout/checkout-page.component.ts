@@ -7,7 +7,7 @@ import { ProductService } from '../../core/services/product.service';
 import { AuthService } from '../../core/services/auth.service';
 import { ToastService } from '../../core/services/toast.service';
 import { Order, CartLine } from '../../core/models/models';
-import { LucideAngularModule, ArrowLeft, Check, ShieldCheck, Truck, Lock } from 'lucide-angular';
+import { LucideAngularModule, ArrowLeft, ShieldCheck, Lock, AlertCircle, CreditCard, CheckCircle2, X } from 'lucide-angular';
 
 @Component({
   selector: 'app-checkout-page',
@@ -88,12 +88,26 @@ import { LucideAngularModule, ArrowLeft, Check, ShieldCheck, Truck, Lock } from 
       font-size: 14px;
       color: var(--ink);
       box-sizing: border-box;
-      transition: border-color 0.2s ease;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
     .form-input:focus {
       outline: none;
       border-color: var(--ink);
     }
+    .form-input.invalid {
+      border-color: #dc2626 !important;
+      background: #fff5f5;
+    }
+    .field-error-msg {
+      font-size: 11px;
+      color: #dc2626;
+      font-weight: 600;
+      margin-top: 5px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
     .form-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -105,7 +119,7 @@ import { LucideAngularModule, ArrowLeft, Check, ShieldCheck, Truck, Lock } from 
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 12px;
-      margin-bottom: 28px;
+      margin-bottom: 24px;
     }
     .payment-option {
       border: 1px solid var(--hair);
@@ -128,6 +142,26 @@ import { LucideAngularModule, ArrowLeft, Check, ShieldCheck, Truck, Lock } from 
     .pay-sub {
       font-size: 11px;
       color: var(--graphite);
+    }
+
+    /* CARD FORM STYLES */
+    .card-form-box {
+      background: #f8f8f6;
+      border: 1px solid var(--hair);
+      padding: 24px;
+      margin-bottom: 28px;
+      border-radius: 6px;
+      animation: fadeIn 0.2s ease;
+    }
+    .card-brand-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 800;
+      color: #ffffff;
+      background: var(--ink);
+      padding: 3px 8px;
+      border-radius: 4px;
+      margin-left: auto;
     }
 
     /* Summary Card */
@@ -199,9 +233,35 @@ import { LucideAngularModule, ArrowLeft, Check, ShieldCheck, Truck, Lock } from 
       gap: 8px;
       transition: all 0.2s ease;
     }
-    .btn-place-order:hover {
+    .btn-place-order:hover:not(:disabled) {
       background: var(--paper);
       color: var(--ink);
+    }
+    .btn-place-order:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    /* 3D SECURE OTP MODAL */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 11, 12, 0.65);
+      backdrop-filter: blur(4px);
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-card {
+      background: var(--paper);
+      width: min(460px, 94vw);
+      border: 1px solid var(--hair);
+      padding: 36px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+      border-radius: 8px;
+      position: relative;
     }
 
     @media (max-width: 850px) {
@@ -223,45 +283,194 @@ import { LucideAngularModule, ArrowLeft, Check, ShieldCheck, Truck, Lock } from 
         <div class="form-card">
           <h2 class="section-title">1. SHIPPING ADDRESS</h2>
           
-          <form (ngSubmit)="placeOrder()">
+          <form (ngSubmit)="initiatePurchase()">
+            <!-- FULL NAME -->
             <div class="form-group">
-              <label class="form-label">Full Name</label>
-              <input type="text" [(ngModel)]="name" name="name" required class="form-input" placeholder="e.g. John Doe">
+              <label class="form-label">Full Name *</label>
+              <input type="text" 
+                     [(ngModel)]="name" 
+                     (blur)="touched.name = true"
+                     name="name" 
+                     required 
+                     class="form-input" 
+                     [class.invalid]="touched.name && !isNameValid()"
+                     placeholder="e.g. Mahmoud El-Deba">
+              <div *ngIf="touched.name && !isNameValid()" class="field-error-msg">
+                <lucide-icon [img]="AlertIcon" [size]="12"></lucide-icon>
+                <span>Please enter a valid full name (at least 3 letters).</span>
+              </div>
             </div>
 
             <div class="form-row">
+              <!-- EMAIL -->
               <div class="form-group">
-                <label class="form-label">Email Address</label>
-                <input type="email" [(ngModel)]="email" name="email" required class="form-input" placeholder="john@example.com">
+                <label class="form-label">Email Address *</label>
+                <input type="email" 
+                       [(ngModel)]="email" 
+                       (blur)="touched.email = true"
+                       name="email" 
+                       required 
+                       class="form-input" 
+                       [class.invalid]="touched.email && !isEmailValid()"
+                       placeholder="name&#64;domain.com">
+                <div *ngIf="touched.email && !isEmailValid()" class="field-error-msg">
+                  <lucide-icon [img]="AlertIcon" [size]="12"></lucide-icon>
+                  <span>Enter a valid email (e.g. name&#64;domain.com).</span>
+                </div>
               </div>
 
+              <!-- PHONE -->
               <div class="form-group">
-                <label class="form-label">Phone Number</label>
-                <input type="tel" [(ngModel)]="phone" name="phone" required class="form-input" placeholder="+20 100 000 0000">
+                <label class="form-label">Egyptian Mobile Phone *</label>
+                <input type="tel" 
+                       [(ngModel)]="phone" 
+                       (blur)="touched.phone = true"
+                       name="phone" 
+                       required 
+                       class="form-input" 
+                       [class.invalid]="touched.phone && !isPhoneValid()"
+                       placeholder="01012345678">
+                <div *ngIf="touched.phone && !isPhoneValid()" class="field-error-msg">
+                  <lucide-icon [img]="AlertIcon" [size]="12"></lucide-icon>
+                  <span>Enter a valid mobile (11 digits e.g. 01012345678).</span>
+                </div>
               </div>
             </div>
 
+            <!-- STREET ADDRESS -->
             <div class="form-group">
-              <label class="form-label">Street Address</label>
-              <input type="text" [(ngModel)]="address" name="address" required class="form-input" placeholder="House no, Street name, District">
+              <label class="form-label">Detailed Street Address *</label>
+              <input type="text" 
+                     [(ngModel)]="address" 
+                     (blur)="touched.address = true"
+                     name="address" 
+                     required 
+                     class="form-input" 
+                     [class.invalid]="touched.address && !isAddressValid()"
+                     placeholder="Building no, Street name, District">
+              <div *ngIf="touched.address && !isAddressValid()" class="field-error-msg">
+                <lucide-icon [img]="AlertIcon" [size]="12"></lucide-icon>
+                <span>Please enter a detailed street address (min 8 chars).</span>
+              </div>
             </div>
 
+            <!-- CITY / GOVERNORATE -->
             <div class="form-group">
-              <label class="form-label">City / Governorates</label>
-              <input type="text" [(ngModel)]="city" name="city" required class="form-input" placeholder="Cairo, Alexandria, etc.">
+              <label class="form-label">City / Governorate *</label>
+              <input type="text" 
+                     [(ngModel)]="city" 
+                     (blur)="touched.city = true"
+                     name="city" 
+                     required 
+                     class="form-input" 
+                     [class.invalid]="touched.city && !isCityValid()"
+                     placeholder="Cairo, Giza, Alexandria, etc.">
+              <div *ngIf="touched.city && !isCityValid()" class="field-error-msg">
+                <lucide-icon [img]="AlertIcon" [size]="12"></lucide-icon>
+                <span>Please specify your city or governorate.</span>
+              </div>
             </div>
 
             <h2 class="section-title" style="margin-top: 36px;">2. PAYMENT METHOD</h2>
             
             <div class="payment-options">
               <div class="payment-option" [class.selected]="paymentMethod === 'cod'" (click)="paymentMethod = 'cod'">
-                <div class="pay-title">Cash on Delivery</div>
-                <div class="pay-sub">Pay upon receiving your watch</div>
+                <div class="pay-title" style="display: flex; align-items: center; justify-content: space-between;">
+                  <span>Cash on Delivery (الدفع عند الاستلام)</span>
+                  <span style="background: #22c55e; color: #ffffff; font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 3px; letter-spacing: 0.05em;">RECOMMENDED</span>
+                </div>
+                <div class="pay-sub">Pay in cash upon receiving & inspecting your timepiece</div>
               </div>
 
               <div class="payment-option" [class.selected]="paymentMethod === 'card'" (click)="paymentMethod = 'card'">
-                <div class="pay-title">Credit / Debit Card</div>
+                <div class="pay-title" style="display: flex; align-items: center; justify-content: space-between;">
+                  <span>Credit / Debit Card</span>
+                  <lucide-icon [img]="CreditCardIcon" [size]="16"></lucide-icon>
+                </div>
                 <div class="pay-sub">Secure online card payment</div>
+              </div>
+            </div>
+
+            <!-- COD TRUST HIGHLIGHT BOX -->
+            <div *ngIf="paymentMethod === 'cod'" style="background: #f0fdf4; border: 1px solid #bbf7d0; padding: 14px 16px; margin-bottom: 24px; border-radius: 4px; display: flex; align-items: flex-start; gap: 10px;">
+              <lucide-icon [img]="CheckCircleIcon" [size]="18" style="color: #16a34a; flex-shrink: 0; margin-top: 1px;"></lucide-icon>
+              <div style="font-size: 12px; color: #166534; line-height: 1.5;">
+                <strong>100% آمن وبدون أي مخاطرة:</strong> يمكنك فتح ومعاينة ساعتك الـ <strong>ALPIN</strong> والتأكد من الجودة والمواصفات عند وصول المندوب قبل دفع أي مبلغ.
+              </div>
+            </div>
+
+            <!-- EXPANDED CREDIT CARD FORM -->
+            <div *ngIf="paymentMethod === 'card'" class="card-form-box">
+              <div style="display: flex; align-items: center; margin-bottom: 16px;">
+                <span style="font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--graphite);">Card Details</span>
+                <span class="card-brand-badge">{{ getCardType() }}</span>
+              </div>
+
+              <!-- CARD NUMBER -->
+              <div class="form-group">
+                <label class="form-label">Card Number *</label>
+                <input type="text" 
+                       [(ngModel)]="cardNumber" 
+                       (input)="formatCardNumber()"
+                       (blur)="touchedCard.number = true"
+                       name="cardNumber" 
+                       maxlength="19"
+                       class="form-input"
+                       [class.invalid]="touchedCard.number && !isCardNumberValid()"
+                       placeholder="4000 1234 5678 9010">
+                <div *ngIf="touchedCard.number && !isCardNumberValid()" class="field-error-msg">
+                  <lucide-icon [img]="AlertIcon" [size]="12"></lucide-icon>
+                  <span>Enter a valid 16-digit card number.</span>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <!-- EXPIRY -->
+                <div class="form-group">
+                  <label class="form-label">Expires (MM/YY) *</label>
+                  <input type="text" 
+                         [(ngModel)]="cardExpiry" 
+                         (input)="formatCardExpiry()"
+                         (blur)="touchedCard.expiry = true"
+                         name="cardExpiry" 
+                         maxlength="5"
+                         class="form-input"
+                         [class.invalid]="touchedCard.expiry && !isCardExpiryValid()"
+                         placeholder="12/28">
+                  <div *ngIf="touchedCard.expiry && !isCardExpiryValid()" class="field-error-msg">
+                    <lucide-icon [img]="AlertIcon" [size]="12"></lucide-icon>
+                    <span>Valid MM/YY (e.g. 12/28).</span>
+                  </div>
+                </div>
+
+                <!-- CVV -->
+                <div class="form-group">
+                  <label class="form-label">CVV / CVC *</label>
+                  <input type="password" 
+                         [(ngModel)]="cardCvv" 
+                         (blur)="touchedCard.cvv = true"
+                         name="cardCvv" 
+                         maxlength="4"
+                         class="form-input"
+                         [class.invalid]="touchedCard.cvv && !isCardCvvValid()"
+                         placeholder="123">
+                  <div *ngIf="touchedCard.cvv && !isCardCvvValid()" class="field-error-msg">
+                    <lucide-icon [img]="AlertIcon" [size]="12"></lucide-icon>
+                    <span>3 or 4 digits CVV.</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- CARDHOLDER NAME -->
+              <div class="form-group" style="margin-bottom: 0;">
+                <label class="form-label">Cardholder Name *</label>
+                <input type="text" 
+                       [(ngModel)]="cardName" 
+                       (blur)="touchedCard.name = true"
+                       name="cardName" 
+                       class="form-input"
+                       [class.invalid]="touchedCard.name && !cardName.trim()"
+                       placeholder="e.g. MAHMOUD EL-DEBA">
               </div>
             </div>
 
@@ -270,7 +479,7 @@ import { LucideAngularModule, ArrowLeft, Check, ShieldCheck, Truck, Lock } from 
               <span>256-Bit SSL Encrypted & Insured Checkout</span>
             </div>
 
-            <button type="submit" class="btn-place-order">
+            <button type="submit" class="btn-place-order" [disabled]="!isFormValid()">
               <lucide-icon [img]="ShieldIcon" [size]="16"></lucide-icon>
               Complete Purchase — {{ cart.finalTotal() | number:'1.0-0' }} ج.م
             </button>
@@ -313,6 +522,35 @@ import { LucideAngularModule, ArrowLeft, Check, ShieldCheck, Truck, Lock } from 
         </div>
       </div>
 
+      <!-- 3D SECURE OTP MODAL FOR ONLINE CARD PAYMENT -->
+      <div *ngIf="show3DSecureModal" class="modal-overlay" (click)="show3DSecureModal = false">
+        <div class="modal-card" (click)="$event.stopPropagation()">
+          <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--hair); padding-bottom: 14px; margin-bottom: 20px;">
+            <div style="display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px;">
+              <lucide-icon [img]="ShieldIcon" [size]="18" style="color: #16a34a;"></lucide-icon>
+              <span>3D SECURE VERIFICATION</span>
+            </div>
+            <button class="alpin-icon-btn" (click)="show3DSecureModal = false">
+              <lucide-icon [img]="XIcon" [size]="18"></lucide-icon>
+            </button>
+          </div>
+
+          <div style="font-size: 13px; line-height: 1.6; color: var(--graphite); margin-bottom: 20px;">
+            A one-time passcode (OTP) has been sent to your bank registered mobile number to authorize the amount of <strong style="color: var(--ink);">{{ cart.finalTotal() | number:'1.0-0' }} ج.م</strong> for card ending in <span style="font-family: monospace; font-weight: 700; background: var(--hair); padding: 2px 6px;">{{ getMaskedCardNumber() }}</span>.
+          </div>
+
+          <div class="form-group" style="margin-bottom: 24px;">
+            <label class="form-label">Enter 6-Digit SMS OTP *</label>
+            <input type="text" [(ngModel)]="otpCode" maxlength="6" class="form-input" style="font-family: 'JetBrains Mono', monospace; font-size: 20px; letter-spacing: 0.3em; text-align: center;" placeholder="123456">
+          </div>
+
+          <button class="btn-place-order" [disabled]="otpCode.length < 6 || isProcessingCard" (click)="verifyCardOTP()">
+            <lucide-icon *ngIf="!isProcessingCard" [img]="CheckCircleIcon" [size]="16"></lucide-icon>
+            <span>{{ isProcessingCard ? 'Authorizing Payment...' : 'Verify & Authorize Payment' }}</span>
+          </button>
+        </div>
+      </div>
+
       <ng-template #noItems>
         <div style="padding: 80px 0; text-align: center;">
           <h2 style="font-family: 'Playfair Display', serif; font-size: 28px; margin-bottom: 16px;">No items to checkout</h2>
@@ -333,9 +571,38 @@ export class CheckoutPageComponent implements OnInit {
   city = '';
   paymentMethod = 'cod';
 
+  // Card details
+  cardNumber = '';
+  cardExpiry = '';
+  cardCvv = '';
+  cardName = '';
+
+  show3DSecureModal = false;
+  otpCode = '123456';
+  isProcessingCard = false;
+
+  touched = {
+    name: false,
+    email: false,
+    phone: false,
+    address: false,
+    city: false
+  };
+
+  touchedCard = {
+    number: false,
+    expiry: false,
+    cvv: false,
+    name: false
+  };
+
   readonly ArrowLeftIcon = ArrowLeft;
   readonly LockIcon = Lock;
   readonly ShieldIcon = ShieldCheck;
+  readonly AlertIcon = AlertCircle;
+  readonly CreditCardIcon = CreditCard;
+  readonly CheckCircleIcon = CheckCircle2;
+  readonly XIcon = X;
 
   constructor(
     public cart: CartService,
@@ -350,25 +617,124 @@ export class CheckoutPageComponent implements OnInit {
     if (u) {
       this.name = u.name || '';
       this.email = u.email || '';
+      this.cardName = u.name ? u.name.toUpperCase() : '';
     }
   }
 
-  placeOrder() {
-    if (!this.name || !this.email || !this.address || !this.phone) {
-      this.toast.show('Please fill in all required shipping fields');
+  isNameValid(): boolean {
+    const val = (this.name || '').trim();
+    return val.length >= 3 && /^[\p{L}\s\.-]+$/u.test(val);
+  }
+
+  isEmailValid(): boolean {
+    const val = (this.email || '').trim();
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+  }
+
+  isPhoneValid(): boolean {
+    const val = (this.phone || '').trim().replace(/\s+/g, '');
+    return /^(?:\+20|0)?1[0125]\d{8}$/.test(val);
+  }
+
+  isAddressValid(): boolean {
+    const val = (this.address || '').trim();
+    return val.length >= 8;
+  }
+
+  isCityValid(): boolean {
+    const val = (this.city || '').trim();
+    return val.length >= 3;
+  }
+
+  /* Card validation helpers */
+  formatCardNumber() {
+    let v = this.cardNumber.replace(/\D/g, '').slice(0, 16);
+    this.cardNumber = v.replace(/(.{4})/g, '$1 ').trim();
+  }
+
+  formatCardExpiry() {
+    let v = this.cardExpiry.replace(/\D/g, '').slice(0, 4);
+    if (v.length >= 3) {
+      this.cardExpiry = v.slice(0, 2) + '/' + v.slice(2);
+    } else {
+      this.cardExpiry = v;
+    }
+  }
+
+  getCardType(): string {
+    const raw = this.cardNumber.replace(/\s+/g, '');
+    if (raw.startsWith('4')) return 'VISA';
+    if (/^5[1-5]/.test(raw)) return 'MASTERCARD';
+    if (/^50|58|60/.test(raw)) return 'MEEZA';
+    return 'CARD';
+  }
+
+  isCardNumberValid(): boolean {
+    const raw = this.cardNumber.replace(/\s+/g, '');
+    return raw.length === 16;
+  }
+
+  isCardExpiryValid(): boolean {
+    return /^(0[1-9]|1[0-2])\/?([0-9]{2})$/.test(this.cardExpiry);
+  }
+
+  isCardCvvValid(): boolean {
+    return /^[0-9]{3,4}$/.test(this.cardCvv);
+  }
+
+  isCardFormValid(): boolean {
+    if (this.paymentMethod !== 'card') return true;
+    return this.isCardNumberValid() && this.isCardExpiryValid() && this.isCardCvvValid() && !!this.cardName.trim();
+  }
+
+  isFormValid(): boolean {
+    return this.isNameValid() && this.isEmailValid() && this.isPhoneValid() && this.isAddressValid() && this.isCityValid() && this.isCardFormValid();
+  }
+
+  getMaskedCardNumber(): string {
+    const raw = this.cardNumber.replace(/\s+/g, '');
+    if (raw.length >= 4) return '**** ' + raw.slice(-4);
+    return '**** 4242';
+  }
+
+  initiatePurchase() {
+    this.touched = { name: true, email: true, phone: true, address: true, city: true };
+    this.touchedCard = { number: true, expiry: true, cvv: true, name: true };
+
+    if (!this.isFormValid()) {
+      this.toast.show('Please fill in all required shipping and card payment fields.');
       return;
     }
 
+    if (this.paymentMethod === 'card') {
+      this.show3DSecureModal = true;
+    } else {
+      this.finalizeOrder();
+    }
+  }
+
+  verifyCardOTP() {
+    if (this.otpCode.length < 6) return;
+    this.isProcessingCard = true;
+
+    setTimeout(() => {
+      this.isProcessingCard = false;
+      this.show3DSecureModal = false;
+      this.finalizeOrder();
+    }, 1200);
+  }
+
+  finalizeOrder() {
     const orderId = 'ALP-' + Math.floor(100000 + Math.random() * 900000);
     const order: Order = {
       id: orderId,
       date: new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }),
       customer: {
-        name: this.name,
-        email: this.email,
-        phone: this.phone,
-        address: this.address,
-        city: this.city || 'Cairo'
+        name: this.name.trim(),
+        email: this.email.trim(),
+        phone: this.phone.trim(),
+        address: this.address.trim(),
+        city: this.city.trim()
       },
       items: this.cart.cart().map((i: CartLine) => ({
         id: i.id,
@@ -382,7 +748,7 @@ export class CheckoutPageComponent implements OnInit {
 
     this.productService.addOrder(order);
     this.cart.clearCart();
-    this.toast.show(`Order ${orderId} placed successfully!`);
+    this.toast.show(`Payment Approved! Order ${orderId} placed successfully! 🎉`);
     this.router.navigate(['/orders']);
   }
 }

@@ -11,7 +11,7 @@ import { ToastService } from '../../../../core/services/toast.service';
 import { WatchFaceComponent } from '../../../../shared/components/watch-face/watch-face.component';
 import { 
   LucideAngularModule, ArrowLeft, ShoppingBag, Zap, Shield, 
-  Droplets, Watch, Plus, Minus, ChevronLeft, ChevronRight, Check, Truck, Award, Heart, Star, Send
+  Droplets, Watch, Plus, Minus, ChevronLeft, ChevronRight, Check, Truck, Award, Heart, Star, Send, Sparkles, Tag, CheckCircle2
 } from 'lucide-angular';
 
 @Component({
@@ -203,9 +203,81 @@ import {
       font-size: 14px;
       line-height: 1.8;
       color: var(--graphite);
-      margin-bottom: 32px;
+      margin-bottom: 28px;
       padding-bottom: 24px;
       border-bottom: 1px solid var(--hair);
+    }
+
+    /* LUXURY ROYAL POP VARIANT SELECTOR */
+    .royal-options-box {
+      background: #ffffff;
+      border: 1px solid var(--hair);
+      padding: 24px;
+      margin-bottom: 32px;
+      border-radius: 8px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+    }
+    .option-card {
+      border: 1px solid var(--hair);
+      padding: 16px;
+      margin-bottom: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: #fafaf8;
+      transition: all 0.25s ease;
+      border-radius: 6px;
+    }
+    .option-card:last-child { margin-bottom: 0; }
+    .option-card.selected {
+      border-color: #0b0b0c;
+      background: #ffffff;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+    }
+    .option-thumb-box {
+      width: 60px;
+      height: 60px;
+      flex-shrink: 0;
+      border-radius: 6px;
+      border: 1px solid var(--hair);
+      background: #ffffff;
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .option-thumb-img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+    .option-content {
+      flex: 1;
+      min-width: 0;
+    }
+    .option-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .option-sub {
+      font-size: 12px;
+      color: var(--graphite);
+      margin-top: 4px;
+      line-height: 1.4;
+    }
+    .option-price {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
     }
 
     /* Specs Grid */
@@ -345,10 +417,10 @@ import {
             </button>
 
             <img *ngIf="currentImg()" 
-                 [src]="currentImg()" 
-                 [alt]="product()?.name" 
-                 class="main-img" 
-                 [class.switching]="isSwitching">
+                  [src]="currentImg()" 
+                  [alt]="product()?.name" 
+                  class="main-img" 
+                  [class.switching]="isSwitching">
             <app-watch-face *ngIf="!currentImg()" [size]="280" [seed]="product()?.seed || 1"></app-watch-face>
           </div>
 
@@ -364,7 +436,7 @@ import {
 
         <!-- RIGHT: INFO -->
         <div class="info-panel">
-          <div class="collection-sub">{{ product()?.collection }}</div>
+          <div class="collection-sub">{{ product()?.brand || product()?.collection }}</div>
           <h1 class="title">{{ product()?.name }}</h1>
           
           <!-- RATING SUMMARY -->
@@ -375,12 +447,66 @@ import {
             <span>{{ avgRating() | number:'1.1-1' }} ({{ reviews().length }} reviews)</span>
           </div>
 
+          <!-- DYNAMIC EFFECTIVE PRICE -->
           <div class="price-tag">
-            {{ product()?.price | number:'1.0-0' }}
+            {{ effectivePrice() | number:'1.0-0' }}
             <span class="price-currency">ج.م</span>
           </div>
 
           <p class="description">{{ product()?.description }}</p>
+
+          <!-- SPECIAL ROYAL POP EDITION & STRAP OPTION SELECTOR -->
+          <div *ngIf="isRoyalPop()" class="royal-options-box">
+            <div style="font-size: 11px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink); margin-bottom: 16px; display: flex; align-items: center; gap: 6px;">
+              <lucide-icon [img]="SparklesIcon" [size]="14" style="color: #eab308;"></lucide-icon>
+              <span>اختر التجهيزة أو الحزام (Select Package / Strap):</span>
+            </div>
+
+            <!-- OPTION 1: POCKET WATCH / BAG CHARM EDITION -->
+            <div class="option-card" [class.selected]="selectedRoyalOption === 'charm'" (click)="selectedRoyalOption = 'charm'">
+              <div class="option-thumb-box">
+                <img [src]="allImages()[0] || 'http://localhost:3000/images/WhatsApp Image 2026-08-03 at 10.08.02 AM.jpeg'" class="option-thumb-img" alt="Bag Charm Watch">
+              </div>
+              <div class="option-content">
+                <div class="option-title">
+                  <span>🔑 Bag Charm Edition</span>
+                  <span style="font-size: 11px; font-weight: 500; color: var(--graphite);">(الساعة الميدالية)</span>
+                </div>
+                <div class="option-sub">ساعة جيب وميدالية أنيقة بالسلسلة الأصلية والعلبة الفاخرة</div>
+              </div>
+              <div class="option-price">95,000 ج.م</div>
+            </div>
+
+            <!-- OPTION 2: WATCH + LEATHER STRAP BUNDLE -->
+            <div class="option-card" [class.selected]="selectedRoyalOption === 'bundle'" (click)="selectedRoyalOption = 'bundle'">
+              <div class="option-thumb-box" style="border-color: var(--ink);">
+                <img src="http://localhost:3000/images/royal_pop_bundle.jpg" class="option-thumb-img" alt="Watch & Strap Bundle">
+              </div>
+              <div class="option-content">
+                <div class="option-title">
+                  <span>⌚ Watch + Leather Strap Bundle</span>
+                  <span style="background: var(--ink); color: var(--paper); font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 3px; letter-spacing: 0.05em;">BEST VALUE</span>
+                </div>
+                <div class="option-sub">الساعة الميدالية + حزام الجلد الطبيعي الوردي بخياطة حمراء للمعصم والسلسلة</div>
+              </div>
+              <div class="option-price">115,000 ج.م</div>
+            </div>
+
+            <!-- OPTION 3: LEATHER STRAP ONLY WITH REAL PHOTO -->
+            <div class="option-card" [class.selected]="selectedRoyalOption === 'strap_only'" (click)="selectedRoyalOption = 'strap_only'">
+              <div class="option-thumb-box">
+                <img src="http://localhost:3000/images/royal_pop_strap.jpg" class="option-thumb-img" alt="Original Leather Strap">
+              </div>
+              <div class="option-content">
+                <div class="option-title">
+                  <span>🎗️ Original Leather Strap Only</span>
+                  <span style="font-size: 11px; font-weight: 500; color: var(--graphite);">(الحزام الجلد الأصلي فقط)</span>
+                </div>
+                <div class="option-sub">حزام الجلد الطبيعي الأصلي باللون الوردي بخياطة حمراء مخصص لساعة Royal Pop</div>
+              </div>
+              <div class="option-price">25,000 ج.م</div>
+            </div>
+          </div>
 
           <!-- Specs -->
           <div class="specs-grid">
@@ -397,8 +523,8 @@ import {
               <div class="spec-value">{{ product()?.water }}</div>
             </div>
             <div class="spec-card">
-              <div class="spec-title"><lucide-icon [img]="ShieldIcon" [size]="11"></lucide-icon> Strap</div>
-              <div class="spec-value">{{ product()?.strap }}</div>
+              <div class="spec-title"><lucide-icon [img]="ShieldIcon" [size]="11"></lucide-icon> Strap / Wearability</div>
+              <div class="spec-value">{{ isRoyalPop() ? getRoyalStrapName() : product()?.strap }}</div>
             </div>
           </div>
 
@@ -522,6 +648,9 @@ export class ProductDetailComponent implements OnInit {
   isSwitching = false;
   activeImageIndex = signal(0);
 
+  // Royal Pop package options: 'charm' | 'bundle' | 'strap_only'
+  selectedRoyalOption = 'charm';
+
   reviewerName = '';
   newRating = 5;
   reviewComment = '';
@@ -529,9 +658,26 @@ export class ProductDetailComponent implements OnInit {
   product = computed(() => {
     const id = this.productId();
     if (!id) return null;
-    const match = this.productService.products().find(p => String(p.id) === String(id) || (p.name === 'Royal Pop OTTO ROSSO' && (id === '3' || id === '7')));
+    const match = this.productService.products().find(p => String(p.id) === String(id) || (p.name.includes('Royal Pop') && (id === '3' || id === '7')));
     if (match) return match;
     return this.fetchedProduct();
+  });
+
+  isRoyalPop = computed(() => {
+    const p = this.product();
+    if (!p) return false;
+    return p.name.includes('Royal Pop') || p.collection.includes('Royal Pop');
+  });
+
+  effectivePrice = computed(() => {
+    const p = this.product();
+    if (!p) return 0;
+    if (this.isRoyalPop()) {
+      if (this.selectedRoyalOption === 'bundle') return 115000;
+      if (this.selectedRoyalOption === 'strap_only') return 25000;
+      return 95000;
+    }
+    return p.price;
   });
 
   avgRating = computed(() => {
@@ -557,6 +703,9 @@ export class ProductDetailComponent implements OnInit {
   readonly HeartIcon = Heart;
   readonly StarIcon = Star;
   readonly SendIcon = Send;
+  readonly SparklesIcon = Sparkles;
+  readonly TagIcon = Tag;
+  readonly CheckCircleIcon = CheckCircle2;
 
   constructor(
     private route: ActivatedRoute,
@@ -586,6 +735,12 @@ export class ProductDetailComponent implements OnInit {
       error: () => {}
     });
     this.fetchReviews(id);
+  }
+
+  getRoyalStrapName(): string {
+    if (this.selectedRoyalOption === 'bundle') return 'Pink Calfskin Leather Strap + Pocket Chain';
+    if (this.selectedRoyalOption === 'strap_only') return 'Original Pink Calfskin Leather Strap Only';
+    return 'Bag Charm / Pocket Watch Chain Edition';
   }
 
   fetchReviews(productId: string) {
@@ -651,17 +806,15 @@ export class ProductDetailComponent implements OnInit {
   });
 
   currentImg = computed(() => {
+    if (this.isRoyalPop() && this.selectedRoyalOption === 'strap_only') {
+      return 'http://localhost:3000/images/royal_pop_strap.jpg';
+    }
+    if (this.isRoyalPop() && this.selectedRoyalOption === 'bundle') {
+      return 'http://localhost:3000/images/royal_pop_bundle.jpg';
+    }
     const images = this.allImages();
     if (images.length === 0) return null;
     return images[this.activeImageIndex()] || images[0];
-  });
-
-  relatedProducts = computed(() => {
-    const current = this.product();
-    if (!current) return [];
-    return this.productService.products()
-      .filter(p => p.id !== current.id && p.collection === current.collection)
-      .slice(0, 3);
   });
 
   setImage(idx: number) {
@@ -681,8 +834,20 @@ export class ProductDetailComponent implements OnInit {
   addToBag() {
     const p = this.product();
     if (!p) return;
-    this.cartService.addToCart(p, this.quantity);
-    this.toast.show(`Added ${p.name} (${this.quantity}) to bag`);
+
+    let itemToAdd = { ...p, price: this.effectivePrice() };
+    if (this.isRoyalPop()) {
+      if (this.selectedRoyalOption === 'bundle') {
+        itemToAdd.name = `${p.name} (With Original Leather Strap)`;
+      } else if (this.selectedRoyalOption === 'strap_only') {
+        itemToAdd.name = `Royal Pop Original Pink Leather Strap`;
+      } else {
+        itemToAdd.name = `${p.name} (Bag Charm / Pocket Edition)`;
+      }
+    }
+
+    this.cartService.addToCart(itemToAdd, this.quantity);
+    this.toast.show(`Added ${itemToAdd.name} (${this.quantity}) to bag`);
   }
 
   buyNow() {

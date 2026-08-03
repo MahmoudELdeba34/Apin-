@@ -9,7 +9,8 @@ const FALLBACK_PRODUCTS: Product[] = [
     id: 1,
     seed: 1,
     name: 'Submariner Date',
-    collection: 'Professional',
+    brand: 'Rolex',
+    collection: 'Submariner',
     price: 420000,
     stock: 5,
     caseSize: '41mm Oystersteel',
@@ -17,13 +18,15 @@ const FALLBACK_PRODUCTS: Product[] = [
     water: '300m',
     strap: 'Oyster, flat three-piece links',
     description: "The archetype of the diver's watch. Unidirectional rotatable bezel with Cerachrom insert. A true icon of the deep.",
-    image: 'https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&q=80&w=800'
+    image: 'http://localhost:3000/images/rolex_submariner.jpg',
+    images: ['http://localhost:3000/images/rolex_submariner.jpg']
   },
   {
     id: 2,
     seed: 4,
     name: 'Cosmograph Daytona',
-    collection: 'Professional',
+    brand: 'Rolex',
+    collection: 'Daytona',
     price: 680000,
     stock: 2,
     caseSize: '40mm Oystersteel',
@@ -31,13 +34,15 @@ const FALLBACK_PRODUCTS: Product[] = [
     water: '100m',
     strap: 'Oyster, flat three-piece links',
     description: 'Born to race. Features a tachymetric scale, three counters and pushers. The ultimate tool watch for those with a passion for driving and speed.',
-    image: 'https://images.unsplash.com/photo-1548171915-e05335bf220e?auto=format&fit=crop&q=80&w=800'
+    image: 'http://localhost:3000/images/rolex_daytona.jpg',
+    images: ['http://localhost:3000/images/rolex_daytona.jpg']
   },
   {
     id: 3,
     seed: 7,
     name: 'Datejust 36',
-    collection: 'Classic',
+    brand: 'Rolex',
+    collection: 'Datejust',
     price: 340000,
     stock: 12,
     caseSize: '36mm Oystersteel and white gold',
@@ -45,13 +50,15 @@ const FALLBACK_PRODUCTS: Product[] = [
     water: '100m',
     strap: 'Jubilee, five-piece links',
     description: 'The classic watch of reference. Fluted bezel, Cyclops lens over the date, and a timeless design that spans eras.',
-    image: 'https://images.unsplash.com/photo-1587836374828-cb4387df3c56?auto=format&fit=crop&q=80&w=800'
+    image: 'http://localhost:3000/images/rolex_datejust.jpg',
+    images: ['http://localhost:3000/images/rolex_datejust.jpg']
   },
   {
     id: 4,
     seed: 9,
-    name: 'GMT-Master II',
-    collection: 'Professional',
+    name: 'GMT-Master II (Batman)',
+    brand: 'Rolex',
+    collection: 'GMT-Master II',
     price: 480000,
     stock: 4,
     caseSize: '40mm Oystersteel',
@@ -59,13 +66,14 @@ const FALLBACK_PRODUCTS: Product[] = [
     water: '100m',
     strap: 'Jubilee, five-piece links',
     description: 'Designed to show the time in two different time zones simultaneously. The cosmopolitan watch par excellence.',
-    image: 'https://images.unsplash.com/photo-1614164185128-e4ec99c436d7?auto=format&fit=crop&q=80&w=800'
+    image: 'http://localhost:3000/images/rolex_gmt_batman.jpg',
+    images: ['http://localhost:3000/images/rolex_gmt_batman.jpg']
   },
   {
     id: 5,
     seed: 2,
     name: 'Day-Date 40',
-    collection: 'Classic',
+    collection: 'Rolex',
     price: 1250000,
     stock: 1,
     caseSize: '40mm 18 ct yellow gold',
@@ -79,7 +87,7 @@ const FALLBACK_PRODUCTS: Product[] = [
     id: 6,
     seed: 11,
     name: 'Explorer',
-    collection: 'Professional',
+    collection: 'Rolex',
     price: 290000,
     stock: 8,
     caseSize: '36mm Oystersteel',
@@ -88,6 +96,21 @@ const FALLBACK_PRODUCTS: Product[] = [
     strap: 'Oyster, flat three-piece links',
     description: 'Inspired by the first successful ascent of Mount Everest. Highly legible black dial with large luminescent hour markers.',
     image: 'https://images.unsplash.com/photo-1612817159949-195b6eb9e31a?auto=format&fit=crop&q=80&w=800'
+  },
+  {
+    id: 12,
+    seed: 12,
+    name: 'Land-Dweller 42',
+    collection: 'Rolex',
+    price: 520000,
+    stock: 4,
+    caseSize: '42mm Oystersteel',
+    movement: 'Perpetual, mechanical, self-winding',
+    water: '100m',
+    strap: 'Oyster, flat three-piece links',
+    description: 'Designed for land exploration and outdoor adventure. Features a 42mm Oystersteel case, bidirectional rotatable bezel, and high-legibility luminous dial.',
+    image: 'http://localhost:3000/images/rolex_land_dweller.jpg',
+    images: ['http://localhost:3000/images/rolex_land_dweller.jpg']
   },
   {
     id: 7,
@@ -117,6 +140,21 @@ const FALLBACK_PRODUCTS: Product[] = [
       'http://localhost:3000/images/WhatsApp Image 2026-08-03 at 10.11.29 AM.jpeg',
       'http://localhost:3000/images/WhatsApp Image 2026-08-03 at 10.11.29 AM (1).jpeg'
     ]
+  },
+  {
+    id: 8,
+    seed: 8,
+    name: 'MINI FOCUS Stainless Chronograph',
+    collection: 'MINI FOCUS',
+    price: 1200,
+    stock: 25,
+    caseSize: '42mm Stainless Steel',
+    movement: 'Quartz Chronograph',
+    water: '3 ATM Water Resistant',
+    strap: 'Stainless Steel Bracelet',
+    description: 'ساعة MINI FOCUS Original 💯 الأصلية من الموزع المعتمد. هيكل وسير ستانلس ستيل فاخر مقاوم للماء والصدأ مع ماكينة كوارتز كرونوغراف دقيقة. تأتي بالسيريال نمبر، الشنطة، البوكس، والكتالوج الأصلي مع ضمان لمدة 12 شهر ضد عيوب الصناعة.',
+    image: 'http://localhost:3000/images/mini_focus.jpg',
+    images: ['http://localhost:3000/images/mini_focus.jpg']
   }
 ];
 
