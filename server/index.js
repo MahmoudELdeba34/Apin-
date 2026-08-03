@@ -174,6 +174,21 @@ const db = new sqlite3.Database(dbPath, (err) => {
         }
       });
     });
+
+    db.run(`CREATE TABLE IF NOT EXISTS cart (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      userId INTEGER NOT NULL,
+      productId TEXT NOT NULL,
+      qty INTEGER NOT NULL DEFAULT 1,
+      UNIQUE(userId, productId)
+    )`);
+
+    db.run(`CREATE TABLE IF NOT EXISTS wishlist (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      userId INTEGER NOT NULL,
+      productId TEXT NOT NULL,
+      UNIQUE(userId, productId)
+    )`);
   }
 });
 
@@ -333,6 +348,86 @@ app.put('/api/orders/:id/status', authenticateToken, requireAdmin, (req, res) =>
     res.json({ success: true, status });
   });
 });
+
+/* ============================================================
+   CART ENDPOINTS
+   ============================================================ */
+
+app.get('/api/cart', authenticateToken, (req, res) => {
+  db.all('SELECT * FROM cart WHERE userId = ?', [req.user.id], (err, rows) => {
+    if (err) return res.status(500).json({ error: err.message });
+    res.json(rows || []);
+  });
+});
+
+app.post('/api/cart', authenticateToken, (req, res) => {
+  const { productId, qty } = req.body;
+  if (!productId || !qty) return res.status(400).json({ error: 'productId and qty required' });
+  db.run(
+    `INSERT INTO cart (userId, productId, qty) VALUES (?, ?, ?)
+     ON CONFLICT(userId, productId) DO UPDATE SET qty = excluded.qty`,
+    [req.user.id, String(productId), Number(qty)],
+    function(err) {
+      if (err) return res.status(500).json({ error: err.message });
+      res.json({ id: this.lastID, userId: req.user.id, productId, qty });
+    }
+  );
+});
+
+app.delete('/api/cart/:productId', authenticateToken, (req, res) => {
+  db.run('DELETE FROM cart WHERE userId = ? AND productId = ?',
+    [req.user.id, req.params.productId],
+    function(err) {
+      if (err) return res.status(500).json({ error: err.message });
+      res.json({ success: true, changes: this.changes });
+    }
+  );
+});
+
+app.delete('/api/cart', authenticateToken, (req, res) => {
+  db.run('DELETE FROM cart WHERE userId = ?', [req.user.id], function(err) {
+    if (err) return res.status(500).json({ error: err.message });
+    res.json({ success: true, changes: this.changes });
+  });
+});
+
+/* ============================================================
+   WISHLIST ENDPOINTS
+   ============================================================ */
+
+app.get('/api/wishlist', authenticateToken, (req, res) => {
+  db.all('SELECT productId FROM wishlist WHERE userId = ?', [req.user.id], (err, rows) => {
+    if (err) return res.status(500).json({ error: err.message });
+    res.json((rows || []).map(r => r.productId));
+  });
+});
+
+app.post('/api/wishlist', authenticateToken, (req, res) => {
+  const { productId } = req.body;
+  if (!productId) return res.status(400).json({ error: 'productId required' });
+  db.run(
+    'INSERT OR IGNORE INTO wishlist (userId, productId) VALUES (?, ?)',
+    [req.user.id, String(productId)],
+    function(err) {
+      if (err) return res.status(500).json({ error: err.message });
+      res.json({ success: true, productId });
+    }
+  );
+});
+
+app.delete('/api/wishlist/:productId', authenticateToken, (req, res) => {
+  db.run('DELETE FROM wishlist WHERE userId = ? AND productId = ?',
+    [req.user.id, req.params.productId],
+    function(err) {
+      if (err) return res.status(500).json({ error: err.message });
+      res.json({ success: true, changes: this.changes });
+    }
+  );
+});
+
+/* ============================================================
+   ORDER TRACKING (public)
+   ============================================================ */
 
 app.get('/api/orders/track/:id', (req, res) => {
   const cleanId = req.params.id.trim().toUpperCase();

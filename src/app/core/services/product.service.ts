@@ -326,7 +326,13 @@ export class ProductService {
     }));
     this.saveProductsToStorage(this.productsSignal());
 
-    this.http.post(`${this.apiUrl}/orders`, order).subscribe({
+    let token = '';
+    if (isPlatformBrowser(this.platformId)) {
+      token = localStorage.getItem('alpin_token') || '';
+    }
+    const headers = new HttpHeaders({ 'Authorization': `Bearer ${token}` });
+
+    this.http.post(`${this.apiUrl}/orders`, order, { headers }).subscribe({
       next: () => console.log('Order synced with backend server'),
       error: (err) => console.warn('Order saved locally, server offline', err)
     });

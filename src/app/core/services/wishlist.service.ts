@@ -1,15 +1,20 @@
 import { Injectable, signal, computed, PLATFORM_ID, inject } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { environment } from '../../../environments/environment';
 
 @Injectable({
   providedIn: 'root'
 })
 export class WishlistService {
   private platformId = inject(PLATFORM_ID);
+  private http = inject(HttpClient);
+  private apiUrl = environment.apiUrl;
   private wishlistIdsSignal = signal<Array<number | string>>([]);
 
   constructor() {
     this.loadFromStorage();
+    this.loadFromServer();
   }
 
   get wishlistIds() {
@@ -23,19 +28,58 @@ export class WishlistService {
   }
 
   toggleWishlist(id: number | string): boolean {
-    let added = false;
-    this.wishlistIdsSignal.update(list => {
-      const exists = list.some(item => String(item) === String(id));
-      if (exists) {
-        added = false;
-        return list.filter(item => String(item) !== String(id));
-      } else {
-        added = true;
-        return [...list, id];
-      }
+    const exists = this.isInWishlist(id);
+    if (exists) {
+      this.wishlistIdsSignal.update(list => list.filter(item => String(item) !== String(id)));
+      this.saveToStorage();
+      this.deleteFromServer(id);
+      return false;
+    } else {
+      this.wishlistIdsSignal.update(list => [...list, id]);
+      this.saveToStorage();
+      this.addToServer(id);
+      return true;
+    }
+  }
+
+  private getHeaders(): HttpHeaders {
+    let token = '';
+    if (isPlatformBrowser(this.platformId)) {
+      token = localStorage.getItem('alpin_token') || '';
+    }
+    return new HttpHeaders({ 'Authorization': `Bearer ${token}` });
+  }
+
+  private loadFromServer() {
+    const token = isPlatformBrowser(this.platformId) ? localStorage.getItem('alpin_token') : null;
+    if (!token) return; // not logged in — use localStorage only
+    this.http.get<string[]>(`${this.apiUrl}/wishlist`, { headers: this.getHeaders() }).subscribe({
+      next: (ids) => {
+        if (ids && ids.length > 0) {
+          // Merge server list with any local items
+          const merged = Array.from(new Set([...ids, ...this.wishlistIdsSignal().map(String)]));
+          this.wishlistIdsSignal.set(merged);
+          this.saveToStorage();
+        }
+      },
+      error: () => {} // fallback to localStorage already loaded
     });
-    this.saveToStorage();
-    return added;
+  }
+
+  private addToServer(id: number | string) {
+    const token = isPlatformBrowser(this.platformId) ? localStorage.getItem('alpin_token') : null;
+    if (!token) return;
+    this.http.post(`${this.apiUrl}/wishlist`, { productId: String(id) }, { headers: this.getHeaders() }).subscribe({
+      error: (err) => console.warn('Wishlist add: server error (saved locally)', err)
+    });
+  }
+
+  private deleteFromServer(id: number | string) {
+    const token = isPlatformBrowser(this.platformId) ? localStorage.getItem('alpin_token') : null;
+    if (!token) return;
+    this.http.delete(`${this.apiUrl}/wishlist/${id}`, { headers: this.getHeaders() }).subscribe({
+      error: (err) => console.warn('Wishlist delete: server error (removed locally)', err)
+    });
   }
 
   private loadFromStorage() {

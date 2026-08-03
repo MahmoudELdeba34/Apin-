@@ -2,6 +2,7 @@ import { Injectable, signal, computed, PLATFORM_ID, inject } from '@angular/core
 import { isPlatformBrowser } from '@angular/common';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { CartLine, Product, PromoCode } from '../models/models';
+import { environment } from '../../../environments/environment';
 
 const DEFAULT_PROMOS: PromoCode[] = [
   { id: 1, code: 'ALPIN20', discount: 20 },
@@ -15,7 +16,7 @@ const DEFAULT_PROMOS: PromoCode[] = [
 export class CartService {
   private platformId = inject(PLATFORM_ID);
   private http = inject(HttpClient);
-  private apiUrl = 'http://localhost:3000/api';
+  private apiUrl = environment.apiUrl;
 
   private cartSignal = signal<CartLine[]>([]);
   promosSignal = signal<PromoCode[]>(DEFAULT_PROMOS);
@@ -29,6 +30,7 @@ export class CartService {
   constructor() {
     this.loadFromStorage();
     this.loadPromos();
+    this.loadCartFromServer();
   }
 
   get cartItems() {
@@ -147,6 +149,37 @@ export class CartService {
     this.discountPercentage.set(0);
   }
 
+  private getHeaders(): HttpHeaders {
+    let token = '';
+    if (isPlatformBrowser(this.platformId)) {
+      token = localStorage.getItem('alpin_token') || '';
+    }
+    return new HttpHeaders({ 'Authorization': `Bearer ${token}` });
+  }
+
+  loadCartFromServer() {
+    const token = isPlatformBrowser(this.platformId) ? localStorage.getItem('alpin_token') : null;
+    if (!token) return; // not logged in
+    this.http.get<{ productId: string; qty: number }[]>(`${this.apiUrl}/cart`, { headers: this.getHeaders() }).subscribe({
+      next: (rows) => {
+        if (!rows || rows.length === 0) return;
+        // Merge server cart IDs+qty with current local product data
+        const current = this.cartSignal();
+        rows.forEach(row => {
+          const existing = current.find(c => String(c.id) === String(row.productId));
+          if (existing) {
+            this.cartSignal.update(cart =>
+              cart.map(c => String(c.id) === String(row.productId) ? { ...c, qty: row.qty } : c)
+            );
+          }
+          // If product not in local cache yet, we just keep qty noted; it gets resolved when product data loads
+        });
+        this.saveToStorage();
+      },
+      error: () => {} // fallback to localStorage
+    });
+  }
+
   private loadFromStorage() {
     if (isPlatformBrowser(this.platformId)) {
       try {
@@ -187,15 +220,20 @@ export class CartService {
     this.cartSignal.update(cart => {
       const existing = cart.find(item => item.id === product.id);
       if (existing) {
-        return cart.map(item => 
-          item.id === product.id 
-            ? { ...item, qty: Math.min(item.qty + qty, product.stock) } 
+        return cart.map(item =>
+          item.id === product.id
+            ? { ...item, qty: Math.min(item.qty + qty, product.stock) }
             : item
         );
       }
       return [...cart, { ...product, qty: Math.min(qty, product.stock) }];
     });
     this.saveToStorage();
+    // Sync to server
+    const finalQty = this.cartSignal().find(c => String(c.id) === String(product.id))?.qty ?? qty;
+    this.http.post(`${this.apiUrl}/cart`, { productId: String(product.id), qty: finalQty }, { headers: this.getHeaders() }).subscribe({
+      error: (err) => console.warn('Cart add: server error (saved locally)', err)
+    });
   }
 
   updateQty(id: number | string, qty: number) {
@@ -206,15 +244,30 @@ export class CartService {
       return cart.map(item => item.id === id ? { ...item, qty } : item);
     });
     this.saveToStorage();
+    if (qty <= 0) {
+      this.http.delete(`${this.apiUrl}/cart/${id}`, { headers: this.getHeaders() }).subscribe({
+        error: (err) => console.warn('Cart delete: server error (removed locally)', err)
+      });
+    } else {
+      this.http.post(`${this.apiUrl}/cart`, { productId: String(id), qty }, { headers: this.getHeaders() }).subscribe({
+        error: (err) => console.warn('Cart update: server error (saved locally)', err)
+      });
+    }
   }
 
   removeFromCart(id: number | string) {
     this.cartSignal.update(cart => cart.filter(item => item.id !== id));
     this.saveToStorage();
+    this.http.delete(`${this.apiUrl}/cart/${id}`, { headers: this.getHeaders() }).subscribe({
+      error: (err) => console.warn('Cart remove: server error (removed locally)', err)
+    });
   }
 
   clearCart() {
     this.cartSignal.set([]);
     this.saveToStorage();
+    this.http.delete(`${this.apiUrl}/cart`, { headers: this.getHeaders() }).subscribe({
+      error: (err) => console.warn('Cart clear: server error (cleared locally)', err)
+    });
   }
 }

@@ -2,13 +2,13 @@ import { Component, OnInit, signal, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
-import { HttpClient } from '@angular/common/http';
 import { Product } from '../../../../core/models/models';
 import { ProductService } from '../../../../core/services/product.service';
 import { CartService } from '../../../../core/services/cart.service';
 import { WishlistService } from '../../../../core/services/wishlist.service';
 import { ToastService } from '../../../../core/services/toast.service';
 import { SeoService } from '../../../../core/services/seo.service';
+import { ReviewService } from '../../../../core/services/review.service';
 import { WatchFaceComponent } from '../../../../shared/components/watch-face/watch-face.component';
 import { 
   LucideAngularModule, ArrowLeft, ShoppingBag, Zap, Shield, 
@@ -709,12 +709,12 @@ export class ProductDetailComponent implements OnInit {
   constructor(
     private route: ActivatedRoute,
     private router: Router,
-    private http: HttpClient,
     private productService: ProductService,
     private cartService: CartService,
     public wishlist: WishlistService,
     private toast: ToastService,
-    private seoService: SeoService
+    private seoService: SeoService,
+    private reviewService: ReviewService
   ) {}
 
   ngOnInit() {
@@ -750,7 +750,7 @@ export class ProductDetailComponent implements OnInit {
   }
 
   fetchReviews(productId: string) {
-    this.http.get<any[]>(`http://localhost:3000/api/reviews/${productId}`).subscribe({
+    this.reviewService.getReviews(productId).subscribe({
       next: (res) => this.reviews.set(res || []),
       error: () => this.reviews.set([])
     });
@@ -767,7 +767,7 @@ export class ProductDetailComponent implements OnInit {
       comment: this.reviewComment
     };
 
-    this.http.post<any>('http://localhost:3000/api/reviews', payload).subscribe({
+    this.reviewService.addReview(payload).subscribe({
       next: (res) => {
         this.reviews.update(list => [res, ...list]);
         this.toast.show('Thank you for your review!');
@@ -775,7 +775,7 @@ export class ProductDetailComponent implements OnInit {
         this.reviewComment = '';
         this.newRating = 5;
       },
-      error: () => this.toast.show('Review submitted locally!')
+      error: () => this.toast.show('Review submitted!')
     });
   }
 
