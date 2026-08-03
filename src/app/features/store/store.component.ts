@@ -131,6 +131,16 @@ import { ToastService } from '../../core/services/toast.service';
       background: #fff;
     }
 
+    .hero-watch-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 5;
+    }
+    .hero-watch-container .mobile-watch {
+      display: none !important;
+    }
+
     @media (max-width: 768px) {
       .filter-top-row {
         flex-direction: column;
@@ -166,6 +176,17 @@ import { ToastService } from '../../core/services/toast.service';
       .alpin-card img {
         filter: none !important;
       }
+      .hero-watch-container {
+        position: absolute !important;
+        top: 25px;
+        right: 6vw;
+      }
+      .hero-watch-container .desktop-watch {
+        display: none !important;
+      }
+      .hero-watch-container .mobile-watch {
+        display: block !important;
+      }
     }
   `],
   template: `
@@ -173,14 +194,15 @@ import { ToastService } from '../../core/services/toast.service';
       <section style="
         background: #0B0B0C; color: #FAFAF8; padding: 70px 6vw;
         display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 30px;
+        position: relative;
       ">
-        <div style="max-width: 500px;">
+        <div style="max-width: 500px; z-index: 2;">
           <div style="font-size: 11px; letter-spacing: 0.25em; color: #D9D8D2; margin-bottom: 14px; font-weight: 600;">CRAFTING EXCELLENCE</div>
           <h1 style="
             font-family: 'Playfair Display', 'Times New Roman', serif; font-weight: 700; font-size: clamp(38px, 6.5vw, 76px);
             line-height: 1.15; margin: 0; text-transform: uppercase; letter-spacing: -0.02em;
           ">TIME,<br />ELEVATED.</h1>
-          <p style="margin-top: 20px; opacity: 0.85; line-height: 1.6; font-size: 15px; font-weight: 300;">
+          <p class="hero-desc" style="margin-top: 20px; opacity: 0.85; line-height: 1.6; font-size: 15px; font-weight: 300;">
             Discover our curated luxury brands: Rolex, MINI FOCUS, and Limited Editions.
           </p>
           <button class="alpin-btn-outline" style="margin-top: 28px; background: #FAFAF8; color: #0B0B0C; border: none; font-weight: 600; padding: 11px 24px; cursor: pointer; transition: opacity 0.2s ease;"
@@ -189,8 +211,9 @@ import { ToastService } from '../../core/services/toast.service';
             Explore Collection <lucide-icon [img]="ChevronRightIcon" [size]="15" style="vertical-align: -3px; margin-left: 6px;"></lucide-icon>
           </button>
         </div>
-        <div class="alpin-hide-mobile">
-          <app-watch-face [size]="240" [live]="true" [dark]="true"></app-watch-face>
+        <div class="hero-watch-container">
+          <app-watch-face [size]="240" [live]="true" [dark]="true" class="desktop-watch"></app-watch-face>
+          <app-watch-face [size]="110" [live]="true" [dark]="true" class="mobile-watch"></app-watch-face>
         </div>
       </section>
 
