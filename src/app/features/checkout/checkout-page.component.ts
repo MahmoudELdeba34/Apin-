@@ -7,6 +7,7 @@ import { ProductService } from '../../core/services/product.service';
 import { AuthService } from '../../core/services/auth.service';
 import { ToastService } from '../../core/services/toast.service';
 import { Order, CartLine } from '../../core/models/models';
+import { SeoService } from '../../core/services/seo.service';
 import { LucideAngularModule, ArrowLeft, ShieldCheck, Lock, AlertCircle, CreditCard, CheckCircle2, X } from 'lucide-angular';
 
 @Component({
@@ -481,7 +482,7 @@ import { LucideAngularModule, ArrowLeft, ShieldCheck, Lock, AlertCircle, CreditC
 
             <button type="submit" class="btn-place-order" [disabled]="!isFormValid()">
               <lucide-icon [img]="ShieldIcon" [size]="16"></lucide-icon>
-              Complete Purchase — {{ cart.finalTotal() | number:'1.0-0' }} ج.م
+              Complete Purchase — {{ cart.finalTotal() | number:'1.0-0' }} EGP
             </button>
           </form>
         </div>
@@ -496,18 +497,18 @@ import { LucideAngularModule, ArrowLeft, ShieldCheck, Lock, AlertCircle, CreditC
                 <div class="item-title">{{ item.name }}</div>
                 <div class="item-qty">Qty: {{ item.qty }}</div>
               </div>
-              <div class="item-price">{{ (item.price * item.qty) | number:'1.0-0' }} ج.م</div>
+              <div class="item-price">{{ (item.price * item.qty) | number:'1.0-0' }} EGP</div>
             </div>
           </div>
 
           <div style="padding-top: 14px; border-top: 1px solid var(--hair); display: flex; justify-content: space-between; font-size: 13px; color: var(--graphite);">
             <span>Subtotal</span>
-            <span style="font-family: 'JetBrains Mono', monospace;">{{ cart.subtotal() | number:'1.0-0' }} ج.م</span>
+            <span style="font-family: 'JetBrains Mono', monospace;">{{ cart.subtotal() | number:'1.0-0' }} EGP</span>
           </div>
 
           <div *ngIf="cart.discountAmount() > 0" style="display: flex; justify-content: space-between; font-size: 13px; color: #166534; font-weight: 600;">
             <span>🎁 Welcome Discount ({{ cart.discountPercentage() }}%)</span>
-            <span style="font-family: 'JetBrains Mono', monospace;">-{{ cart.discountAmount() | number:'1.0-0' }} ج.م</span>
+            <span style="font-family: 'JetBrains Mono', monospace;">-{{ cart.discountAmount() | number:'1.0-0' }} EGP</span>
           </div>
 
           <div style="display: flex; justify-content: space-between; font-size: 13px; color: var(--graphite);">
@@ -517,7 +518,7 @@ import { LucideAngularModule, ArrowLeft, ShieldCheck, Lock, AlertCircle, CreditC
 
           <div class="total-row">
             <span>Total</span>
-            <span class="total-price">{{ cart.finalTotal() | number:'1.0-0' }} ج.م</span>
+            <span class="total-price">{{ cart.finalTotal() | number:'1.0-0' }} EGP</span>
           </div>
         </div>
       </div>
@@ -536,7 +537,7 @@ import { LucideAngularModule, ArrowLeft, ShieldCheck, Lock, AlertCircle, CreditC
           </div>
 
           <div style="font-size: 13px; line-height: 1.6; color: var(--graphite); margin-bottom: 20px;">
-            A one-time passcode (OTP) has been sent to your bank registered mobile number to authorize the amount of <strong style="color: var(--ink);">{{ cart.finalTotal() | number:'1.0-0' }} ج.م</strong> for card ending in <span style="font-family: monospace; font-weight: 700; background: var(--hair); padding: 2px 6px;">{{ getMaskedCardNumber() }}</span>.
+            A one-time passcode (OTP) has been sent to your bank registered mobile number to authorize the amount of <strong style="color: var(--ink);">{{ cart.finalTotal() | number:'1.0-0' }} EGP</strong> for card ending in <span style="font-family: monospace; font-weight: 700; background: var(--hair); padding: 2px 6px;">{{ getMaskedCardNumber() }}</span>.
           </div>
 
           <div class="form-group" style="margin-bottom: 24px;">
@@ -609,10 +610,15 @@ export class CheckoutPageComponent implements OnInit {
     private productService: ProductService,
     private auth: AuthService,
     private toast: ToastService,
-    private router: Router
+    private router: Router,
+    private seoService: SeoService
   ) {}
 
   ngOnInit() {
+    this.seoService.setPageSeo('Secure Checkout', 'Complete your luxury timepiece order securely.');
+    if (this.cart.cart().length > 0) {
+      this.seoService.trackInitiateCheckout(this.cart.finalTotal(), this.cart.cart().length);
+    }
     const u = this.auth.user();
     if (u) {
       this.name = u.name || '';
@@ -747,6 +753,7 @@ export class CheckoutPageComponent implements OnInit {
     };
 
     this.productService.addOrder(order);
+    this.seoService.trackPurchase(orderId, order.total);
     this.cart.clearCart();
     this.toast.show(`Payment Approved! Order ${orderId} placed successfully! 🎉`);
     this.router.navigate(['/orders']);

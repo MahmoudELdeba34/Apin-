@@ -168,12 +168,29 @@ import { LucideAngularModule, Tag, Sparkles } from 'lucide-angular';
     <app-toast></app-toast>
     
     <footer style="
-      border-top: 1px solid var(--hair); padding: 40px 6vw; margin-top: 60px;
-      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+      border-top: 1px solid var(--hair); padding: 40px 6vw 30px; margin-top: 60px;
+      display: flex; flex-direction: column; gap: 20px;
       font-size: 13px; color: var(--graphite); letter-spacing: 0.04em; background: var(--paper);
     ">
-      <span style="font-family: 'Playfair Display', 'Times New Roman', serif; font-weight: 700; font-size: 18px; color: var(--ink); letter-spacing: 0.1em; text-transform: uppercase;">ALPIN LUXURY TIMEPIECES</span>
-      <span>© {{ year }} ALPIN — Precision Swiss Engineering</span>
+      <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; align-items: center;">
+        <span style="font-family: 'Playfair Display', 'Times New Roman', serif; font-weight: 700; font-size: 18px; color: var(--ink); letter-spacing: 0.1em; text-transform: uppercase;">ALPIN LUXURY TIMEPIECES</span>
+        <span>© {{ year }} ALPIN — Precision Swiss Engineering</span>
+      </div>
+
+      <!-- FUTURE COMPANY AGENCY CREDIT & PHONE -->
+      <div style="
+        border-top: 1px dashed var(--hair); padding-top: 16px;
+        display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+        font-size: 12px; color: var(--graphite);
+      ">
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <span style="background: var(--ink); color: var(--paper); padding: 3px 8px; font-weight: 700; font-size: 10px; border-radius: 3px; letter-spacing: 0.05em; text-transform: uppercase;">DEVELOPMENT & DESIGN</span>
+          <span>Website developed by <strong style="color: var(--ink);">Future Company</strong></span>
+        </div>
+        <a href="tel:+201019672937" style="color: var(--ink); font-weight: 700; text-decoration: none; font-family: 'JetBrains Mono', monospace; display: inline-flex; align-items: center; gap: 6px;">
+          📞 +201019672937
+        </a>
+      </div>
     </footer>
   `
 })

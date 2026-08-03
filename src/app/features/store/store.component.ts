@@ -232,7 +232,7 @@ import { ToastService } from '../../core/services/toast.service';
                 <div style="font-family: 'Playfair Display', 'Times New Roman', serif; font-weight: 700; font-size: 24px; margin-top: 6px; color: var(--ink);">{{ p.name }}</div>
               </div>
               <div style="display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 16px; border-top: 1px solid var(--hair);">
-                <span style="font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 600; color: var(--ink);">{{ p.price | number:'1.0-0' }} ج.م</span>
+                <span style="font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 600; color: var(--ink);">{{ p.price | number:'1.0-0' }} EGP</span>
                 <span [style.color]="p.stock > 0 ? 'var(--ink)' : 'var(--graphite)'" style="font-size: 12px; font-weight: 500;">
                   {{ p.stock > 0 ? p.stock + ' Available' : 'Sold Out' }}
                 </span>

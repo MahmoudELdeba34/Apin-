@@ -8,6 +8,7 @@ import { ProductService } from '../../../../core/services/product.service';
 import { CartService } from '../../../../core/services/cart.service';
 import { WishlistService } from '../../../../core/services/wishlist.service';
 import { ToastService } from '../../../../core/services/toast.service';
+import { SeoService } from '../../../../core/services/seo.service';
 import { WatchFaceComponent } from '../../../../shared/components/watch-face/watch-face.component';
 import { 
   LucideAngularModule, ArrowLeft, ShoppingBag, Zap, Shield, 
@@ -450,7 +451,7 @@ import {
           <!-- DYNAMIC EFFECTIVE PRICE -->
           <div class="price-tag">
             {{ effectivePrice() | number:'1.0-0' }}
-            <span class="price-currency">ج.م</span>
+            <span class="price-currency">EGP</span>
           </div>
 
           <p class="description">{{ product()?.description }}</p>
@@ -459,7 +460,7 @@ import {
           <div *ngIf="isRoyalPop()" class="royal-options-box">
             <div style="font-size: 11px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink); margin-bottom: 16px; display: flex; align-items: center; gap: 6px;">
               <lucide-icon [img]="SparklesIcon" [size]="14" style="color: #eab308;"></lucide-icon>
-              <span>اختر التجهيزة أو الحزام (Select Package / Strap):</span>
+              <span>SELECT PACKAGE / STRAP:</span>
             </div>
 
             <!-- OPTION 1: POCKET WATCH / BAG CHARM EDITION -->
@@ -470,11 +471,10 @@ import {
               <div class="option-content">
                 <div class="option-title">
                   <span>🔑 Bag Charm Edition</span>
-                  <span style="font-size: 11px; font-weight: 500; color: var(--graphite);">(الساعة الميدالية)</span>
                 </div>
-                <div class="option-sub">ساعة جيب وميدالية أنيقة بالسلسلة الأصلية والعلبة الفاخرة</div>
+                <div class="option-sub">Luxury pocket watch & bag charm with original chain and presentation box</div>
               </div>
-              <div class="option-price">95,000 ج.م</div>
+              <div class="option-price">95,000 EGP</div>
             </div>
 
             <!-- OPTION 2: WATCH + LEATHER STRAP BUNDLE -->
@@ -487,9 +487,9 @@ import {
                   <span>⌚ Watch + Leather Strap Bundle</span>
                   <span style="background: var(--ink); color: var(--paper); font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 3px; letter-spacing: 0.05em;">BEST VALUE</span>
                 </div>
-                <div class="option-sub">الساعة الميدالية + حزام الجلد الطبيعي الوردي بخياطة حمراء للمعصم والسلسلة</div>
+                <div class="option-sub">Pocket charm watch + original pink calfskin leather strap with red stitching</div>
               </div>
-              <div class="option-price">115,000 ج.م</div>
+              <div class="option-price">115,000 EGP</div>
             </div>
 
             <!-- OPTION 3: LEATHER STRAP ONLY WITH REAL PHOTO -->
@@ -500,11 +500,10 @@ import {
               <div class="option-content">
                 <div class="option-title">
                   <span>🎗️ Original Leather Strap Only</span>
-                  <span style="font-size: 11px; font-weight: 500; color: var(--graphite);">(الحزام الجلد الأصلي فقط)</span>
                 </div>
-                <div class="option-sub">حزام الجلد الطبيعي الأصلي باللون الوردي بخياطة حمراء مخصص لساعة Royal Pop</div>
+                <div class="option-sub">Original pink calfskin leather strap with red edge stitching for Royal Pop</div>
               </div>
-              <div class="option-price">25,000 ج.م</div>
+              <div class="option-price">25,000 EGP</div>
             </div>
           </div>
 
@@ -714,7 +713,8 @@ export class ProductDetailComponent implements OnInit {
     private productService: ProductService,
     private cartService: CartService,
     public wishlist: WishlistService,
-    private toast: ToastService
+    private toast: ToastService,
+    private seoService: SeoService
   ) {}
 
   ngOnInit() {
@@ -731,7 +731,13 @@ export class ProductDetailComponent implements OnInit {
     this.activeImageIndex.set(0);
     this.productId.set(id);
     this.productService.fetchProductById(id).subscribe({
-      next: (p) => this.fetchedProduct.set(p),
+      next: (p) => {
+        this.fetchedProduct.set(p);
+        if (p) {
+          this.seoService.setPageSeo(p.name, p.description, p.image);
+          this.seoService.trackViewProduct(p);
+        }
+      },
       error: () => {}
     });
     this.fetchReviews(id);
@@ -847,6 +853,7 @@ export class ProductDetailComponent implements OnInit {
     }
 
     this.cartService.addToCart(itemToAdd, this.quantity);
+    this.seoService.trackAddToCart(itemToAdd, this.quantity);
     this.toast.show(`Added ${itemToAdd.name} (${this.quantity}) to bag`);
   }
 
