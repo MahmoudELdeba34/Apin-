@@ -15,7 +15,20 @@ app.use('/images', express.static(publicDir));
 
 const JWT_SECRET = 'super-secret-alpin-key-replace-in-prod';
 
-const dbPath = path.resolve(__dirname, 'database.sqlite');
+const fs = require('fs');
+let dbPath = path.resolve(__dirname, 'database.sqlite');
+if (process.env.VERCEL) {
+  dbPath = '/tmp/database.sqlite';
+  try {
+    const srcPath = path.resolve(__dirname, 'database.sqlite');
+    if (!fs.existsSync(dbPath) && fs.existsSync(srcPath)) {
+      fs.copyFileSync(srcPath, dbPath);
+    }
+  } catch (e) {
+    console.error('Error copying sqlite db to /tmp:', e);
+  }
+}
+
 const db = new sqlite3.Database(dbPath, (err) => {
   if (err) {
     console.error('Error opening database', err.message);
@@ -368,7 +381,11 @@ app.delete('/api/promocodes/:id', authenticateToken, requireAdmin, (req, res) =>
   });
 });
 
-const PORT = 3000;
-app.listen(PORT, () => {
-  console.log(`Server is running on port ${PORT}`);
-});
+const PORT = process.env.PORT || 3000;
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`Server is running on port ${PORT}`);
+  });
+}
+
+module.exports = app;
