@@ -47,6 +47,7 @@ import { ToastService } from '../../core/services/toast.service';
       width: 100%;
       font-size: 13px;
       margin-left: 8px;
+      color: var(--ink);
     }
     .category-pills {
       display: flex;
@@ -70,6 +71,7 @@ import { ToastService } from '../../core/services/toast.service';
       padding: 8px 16px;
       border: 1px solid var(--hair);
       background: var(--paper);
+      color: var(--ink);
       cursor: pointer;
       transition: all 0.2s ease;
       border-radius: 2px;
@@ -85,8 +87,9 @@ import { ToastService } from '../../core/services/toast.service';
       letter-spacing: 0.08em;
       text-transform: uppercase;
       padding: 6px 12px;
-      border: 1px dashed var(--silver);
-      background: rgba(11,11,12,0.02);
+      border: 1px dashed var(--hair);
+      background: var(--surface-2);
+      color: var(--ink);
       cursor: pointer;
       transition: all 0.2s ease;
     }
@@ -101,6 +104,7 @@ import { ToastService } from '../../core/services/toast.service';
       padding: 0 12px;
       border: 1px solid var(--hair);
       background: var(--paper);
+      color: var(--ink);
       font-size: 12px;
       outline: none;
       cursor: pointer;
@@ -126,35 +130,74 @@ import { ToastService } from '../../core/services/toast.service';
       transform: scale(1.1);
       background: #fff;
     }
+
+    @media (max-width: 768px) {
+      .filter-top-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+      }
+      .search-box {
+        width: 100% !important;
+      }
+      .sort-select {
+        width: 100% !important;
+      }
+      .category-pills {
+        flex-wrap: nowrap !important;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 6px;
+        width: 100%;
+      }
+      .category-pills::-webkit-scrollbar {
+        display: none;
+      }
+      .cat-label {
+        display: none !important;
+      }
+      .cat-pill, .sub-model-pill {
+        flex-shrink: 0;
+      }
+      .card-heart-btn {
+        background: rgba(0,0,0,0.5);
+        color: #fff;
+      }
+      .alpin-card img {
+        filter: none !important;
+      }
+    }
   `],
   template: `
     <div>
       <section style="
-        background: var(--ink); color: var(--paper); padding: 100px 6vw;
-        display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 40px;
+        background: #0B0B0C; color: #FAFAF8; padding: 70px 6vw;
+        display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 30px;
       ">
         <div style="max-width: 500px;">
-          <div style="font-size: 12px; letter-spacing: 0.3em; color: var(--silver); margin-bottom: 18px; font-weight: 600;">CRAFTING EXCELLENCE</div>
+          <div style="font-size: 11px; letter-spacing: 0.25em; color: #D9D8D2; margin-bottom: 14px; font-weight: 600;">CRAFTING EXCELLENCE</div>
           <h1 style="
-            font-family: 'Playfair Display', 'Times New Roman', serif; font-weight: 700; font-size: clamp(48px, 7vw, 84px);
-            line-height: 1.1; margin: 0; text-transform: uppercase; letter-spacing: -0.02em;
+            font-family: 'Playfair Display', 'Times New Roman', serif; font-weight: 700; font-size: clamp(38px, 6.5vw, 76px);
+            line-height: 1.15; margin: 0; text-transform: uppercase; letter-spacing: -0.02em;
           ">TIME,<br />ELEVATED.</h1>
-          <p style="margin-top: 24px; opacity: 0.9; line-height: 1.7; font-size: 16px; font-weight: 300;">
+          <p style="margin-top: 20px; opacity: 0.85; line-height: 1.6; font-size: 15px; font-weight: 300;">
             Discover our curated luxury brands: Rolex, MINI FOCUS, and Limited Editions.
           </p>
-          <button class="alpin-btn-outline" style="margin-top: 32px; background: var(--paper); color: var(--ink); border: none; font-weight: 600; padding: 12px 28px; cursor: pointer; transition: opacity 0.2s ease;"
+          <button class="alpin-btn-outline" style="margin-top: 28px; background: #FAFAF8; color: #0B0B0C; border: none; font-weight: 600; padding: 11px 24px; cursor: pointer; transition: opacity 0.2s ease;"
             onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1'"
             (click)="scrollToCollection()">
             Explore Collection <lucide-icon [img]="ChevronRightIcon" [size]="15" style="vertical-align: -3px; margin-left: 6px;"></lucide-icon>
           </button>
         </div>
-        <app-watch-face [size]="280" [live]="true" [dark]="true"></app-watch-face>
+        <div class="alpin-hide-mobile">
+          <app-watch-face [size]="240" [live]="true" [dark]="true"></app-watch-face>
+        </div>
       </section>
 
-      <section id="collection" style="padding: 64px 6vw;">
+      <section id="collection" style="padding: 48px 6vw 80px;">
         <!-- HEADER & PILLS -->
         <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 24px; flex-wrap: wrap; gap: 12px;">
-          <h2 style="font-family: 'Big Shoulders Display', sans-serif; font-size: 30px; font-weight: 700; letter-spacing: 0.03em; margin: 0;">THE COLLECTION</h2>
+          <h2 style="font-family: 'Big Shoulders Display', sans-serif; font-size: 26px; font-weight: 700; letter-spacing: 0.03em; margin: 0;">THE COLLECTION</h2>
           <span style="font-size: 12px; color: var(--graphite); letter-spacing: 0.04em;">{{ filteredProducts().length }} of {{ products().length }} pieces</span>
         </div>
 
@@ -166,7 +209,7 @@ import { ToastService } from '../../core/services/toast.service';
               <input type="text" 
                      [ngModel]="searchQuery()" 
                      (ngModelChange)="searchQuery.set($event)" 
-                     placeholder="Search models, Rolex, Daytona..." 
+                     placeholder="Search models, Rolex..." 
                      class="search-input">
             </div>
 
@@ -189,7 +232,7 @@ import { ToastService } from '../../core/services/toast.service';
             </select>
           </div>
 
-          <!-- SUB-MODEL TYPE PILLS (Shows specific models e.g. Daytona, Submariner, Land-Dweller, etc) -->
+          <!-- SUB-MODEL TYPE PILLS -->
           <div *ngIf="availableModels().length > 1" class="category-pills" style="padding-top: 12px; border-top: 1px dashed var(--hair);">
             <span class="cat-label" style="color: var(--ink); font-weight: 800;">{{ selectedBrand() === 'All' ? 'POPULAR MODELS:' : selectedBrand() + ' MODELS:' }}</span>
             <button *ngFor="let m of availableModels()" 
@@ -202,11 +245,11 @@ import { ToastService } from '../../core/services/toast.service';
         </div>
 
         <!-- PRODUCT GRID -->
-        <div *ngIf="filteredProducts().length > 0; else noMatches" class="alpin-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 28px;">
+        <div *ngIf="filteredProducts().length > 0; else noMatches" class="alpin-grid">
           <div *ngFor="let p of filteredProducts()" 
                [routerLink]="['/product', p.id]"
                class="alpin-card" 
-               style="padding: 0; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--hair); background: var(--paper); transition: border-color 0.3s ease, transform 0.2s ease; cursor: pointer; position: relative;"
+               style="padding: 0; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--hair); background: var(--surface); transition: border-color 0.3s ease, transform 0.2s ease; cursor: pointer; position: relative;"
                onmouseover="this.style.borderColor='var(--ink)'; this.style.transform='translateY(-4px)'" 
                onmouseout="this.style.borderColor='var(--hair)'; this.style.transform='translateY(0)'">
             
@@ -215,7 +258,7 @@ import { ToastService } from '../../core/services/toast.service';
               <lucide-icon [img]="HeartIcon" [size]="16" [style.fill]="wishlist.isInWishlist(p.id) ? '#dc2626' : 'none'" [style.color]="wishlist.isInWishlist(p.id) ? '#dc2626' : 'var(--ink)'"></lucide-icon>
             </button>
 
-            <div style="width: 100%; aspect-ratio: 1; overflow: hidden; background: #f5f5f5; display: flex; justify-content: center; align-items: center; border-bottom: 1px solid var(--hair); position: relative;">
+            <div style="width: 100%; aspect-ratio: 1; overflow: hidden; background: var(--surface-2); display: flex; justify-content: center; align-items: center; border-bottom: 1px solid var(--hair); position: relative;">
               <img *ngIf="p.image" [src]="p.image" [alt]="p.name" style="width: 100%; height: 100%; object-fit: cover; filter: grayscale(100%); transition: filter 0.5s ease;" onmouseover="this.style.filter='grayscale(0%)'" onmouseout="this.style.filter='grayscale(100%)'">
               <app-watch-face *ngIf="!p.image" [size]="128" [seed]="p.seed"></app-watch-face>
               
@@ -224,16 +267,16 @@ import { ToastService } from '../../core/services/toast.service';
               </div>
             </div>
             
-            <div style="padding: 24px; display: flex; flex-direction: column; gap: 10px; flex: 1;">
+            <div style="padding: 16px; display: flex; flex-direction: column; gap: 8px; flex: 1;">
               <div>
-                <div style="font-size: 11px; letter-spacing: 0.12em; color: var(--graphite); text-transform: uppercase; font-weight: 700;">
+                <div style="font-size: 10px; letter-spacing: 0.12em; color: var(--graphite); text-transform: uppercase; font-weight: 700;">
                   {{ p.brand || (p.collection === 'Rolex' ? 'Rolex' : p.collection) }} • {{ p.collection }}
                 </div>
-                <div style="font-family: 'Playfair Display', 'Times New Roman', serif; font-weight: 700; font-size: 24px; margin-top: 6px; color: var(--ink);">{{ p.name }}</div>
+                <div style="font-family: 'Playfair Display', 'Times New Roman', serif; font-weight: 700; font-size: 18px; margin-top: 4px; color: var(--ink); line-height: 1.25;">{{ p.name }}</div>
               </div>
-              <div style="display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 16px; border-top: 1px solid var(--hair);">
-                <span style="font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 600; color: var(--ink);">{{ p.price | number:'1.0-0' }} EGP</span>
-                <span [style.color]="p.stock > 0 ? 'var(--ink)' : 'var(--graphite)'" style="font-size: 12px; font-weight: 500;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 12px; border-top: 1px solid var(--hair);">
+                <span style="font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 600; color: var(--ink);">{{ p.price | number:'1.0-0' }} EGP</span>
+                <span [style.color]="p.stock > 0 ? 'var(--ink)' : 'var(--graphite)'" style="font-size: 11px; font-weight: 500;">
                   {{ p.stock > 0 ? p.stock + ' Available' : 'Sold Out' }}
                 </span>
               </div>

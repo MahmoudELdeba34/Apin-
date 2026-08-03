@@ -70,7 +70,7 @@ import { LucideAngularModule, Search, Package, Check, Truck, Clock, ShieldCheck,
 
     /* Order Result Card */
     .order-result-card {
-      background: var(--paper);
+      background: var(--surface);
       border: 1px solid var(--hair);
       padding: 32px;
     }
@@ -106,7 +106,7 @@ import { LucideAngularModule, Search, Package, Check, Truck, Clock, ShieldCheck,
       width: 36px;
       height: 36px;
       border-radius: 50%;
-      background: var(--paper);
+      background: var(--surface-2);
       border: 2px solid var(--hair);
       display: flex;
       align-items: center;

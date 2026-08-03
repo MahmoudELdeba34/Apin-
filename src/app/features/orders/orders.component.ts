@@ -41,17 +41,17 @@ import { LucideAngularModule, Package, Clock, MapPin, ArrowRight } from 'lucide-
     }
 
     .order-card {
-      background: var(--paper);
+      background: var(--surface);
       border: 1px solid var(--hair);
       overflow: hidden;
       transition: border-color 0.2s ease;
     }
     .order-card:hover {
-      border-color: var(--ink);
+      border-color: var(--accent);
     }
 
     .order-header {
-      background: rgba(11, 11, 12, 0.02);
+      background: var(--surface-2);
       padding: 20px 24px;
       display: flex;
       justify-content: space-between;

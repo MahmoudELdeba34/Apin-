@@ -7,6 +7,10 @@
   --silver: #D9D8D2;
   --steel: #19191A;
   --hair: rgba(11, 11, 12, 0.13);
+  --surface: #F0EFEB;
+  --surface-2: #E8E7E2;
+  --accent: #0B0B0C;
+  --accent-dim: rgba(11,11,12,0.08);
 }
 
 *, *::before, *::after {
@@ -148,7 +152,9 @@ img, video, canvas, svg {
   background: rgba(11, 11, 12, 0.03);
 }
 
-/* RESPONSIVE MEDIA QUERIES */
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
 @media (max-width: 900px) {
   .alpin-hide-tablet {
     display: none !important;
@@ -161,18 +167,73 @@ img, video, canvas, svg {
   }
   .alpin-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 16px !important;
+    gap: 12px !important;
   }
+
+  /* ══════════════════════════════════════════
+     DARK THEME — MOBILE ONLY
+     Override CSS variables → every component
+     automatically inherits the dark palette
+     ══════════════════════════════════════════ */
+  :root {
+    --ink:       #f0eeea;
+    --paper:     #0a0a0a;
+    --graphite:  #9a9a94;
+    --silver:    #2a2a2a;
+    --steel:     #e0ddd6;
+    --hair:      rgba(255, 255, 255, 0.08);
+    --surface:   #141414;
+    --surface-2: #1e1e1e;
+    --accent:    #d4af37;
+    --accent-dim:rgba(212, 175, 55, 0.15);
+  }
+
+  body {
+    background: #0a0a0a;
+    color: #f0eeea;
+    padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* Forms dark */
+  input, select, textarea {
+    color-scheme: dark;
+  }
+
+  /* Thin dark scrollbar */
+  ::-webkit-scrollbar        { width: 3px; height: 3px; }
+  ::-webkit-scrollbar-track  { background: #0a0a0a; }
+  ::-webkit-scrollbar-thumb  { background: #2a2a2a; border-radius: 2px; }
+
+  /* Utility overrides */
+  .alpin-btn {
+    background: #f0eeea;
+    color: #0a0a0a;
+    border-color: #f0eeea;
+    &:hover { background: #d4af37; border-color: #d4af37; color: #0a0a0a; }
+  }
+  .alpin-btn-outline {
+    border-color: rgba(255,255,255,0.2);
+    color: #f0eeea;
+    &:hover { background: #f0eeea; color: #0a0a0a; }
+  }
+  .alpin-icon-btn { color: #f0eeea; }
+  .alpin-card {
+    &:hover { border-color: #d4af37; transform: translateY(-2px); }
+  }
+  .alpin-row:hover { background: rgba(255,255,255,0.04); }
 }
 
 @media (max-width: 520px) {
   .alpin-grid {
-    grid-template-columns: 1fr !important;
-    gap: 20px !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
   }
-  
-  /* Touch target optimization on mobile */
-  button, input, select, a {
-    min-height: 40px;
+  /* iOS zoom fix — font-size must be ≥ 16px on inputs */
+  input, select, textarea {
+    font-size: 16px !important;
+    min-height: 44px;
+  }
+  button, a {
+    min-height: 44px;
   }
 }

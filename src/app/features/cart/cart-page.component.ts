@@ -65,7 +65,7 @@ import { LucideAngularModule, Trash2, Plus, Minus, ArrowRight, ArrowLeft, Shoppi
     .item-img-box {
       width: 100px;
       height: 100px;
-      background: #f5f4f0;
+      background: var(--surface-2);
       border: 1px solid var(--hair);
       flex-shrink: 0;
       overflow: hidden;
@@ -291,14 +291,42 @@ import { LucideAngularModule, Trash2, Plus, Minus, ArrowRight, ArrowLeft, Shoppi
     @media (max-width: 850px) {
       .cart-layout {
         grid-template-columns: 1fr;
+        gap: 32px;
       }
+    }
+    @media (max-width: 768px) {
       .cart-item {
-        flex-direction: column;
-        align-items: flex-start;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 16px;
+        padding: 16px;
+        background: var(--surface) !important;
+      }
+      .item-img-box {
+        width: 80px;
+        height: 80px;
+      }
+      .item-details {
+        flex: 1;
+        min-width: 140px;
       }
       .item-controls {
         width: 100%;
+        display: flex;
         justify-content: space-between;
+        align-items: center;
+        padding-top: 12px;
+        border-top: 1px solid var(--hair);
+        margin-top: 4px;
+      }
+      .discount-row {
+        background: rgba(34, 197, 94, 0.15) !important;
+        border-color: rgba(34, 197, 94, 0.25) !important;
+        color: #4ade80 !important;
+      }
+      .summary-card {
+        position: static !important;
+        padding: 20px;
       }
     }
   `],

@@ -211,7 +211,7 @@ import {
 
     /* LUXURY ROYAL POP VARIANT SELECTOR */
     .royal-options-box {
-      background: #ffffff;
+      background: var(--surface);
       border: 1px solid var(--hair);
       padding: 24px;
       margin-bottom: 32px;
@@ -226,14 +226,14 @@ import {
       display: flex;
       align-items: center;
       gap: 16px;
-      background: #fafaf8;
+      background: var(--surface-2);
       transition: all 0.25s ease;
       border-radius: 6px;
     }
     .option-card:last-child { margin-bottom: 0; }
     .option-card.selected {
-      border-color: #0b0b0c;
-      background: #ffffff;
+      border-color: var(--accent);
+      background: var(--surface);
       box-shadow: 0 4px 16px rgba(0,0,0,0.06);
     }
     .option-thumb-box {
@@ -242,7 +242,7 @@ import {
       flex-shrink: 0;
       border-radius: 6px;
       border: 1px solid var(--hair);
-      background: #ffffff;
+      background: var(--surface-2);
       padding: 4px;
       display: flex;
       align-items: center;
@@ -398,6 +398,18 @@ import {
     @media (max-width: 850px) {
       .detail-grid { grid-template-columns: 1fr; gap: 32px; }
       .trust-grid { grid-template-columns: 1fr; }
+      .main-stage {
+        height: 340px !important;
+        background: var(--surface-2) !important;
+      }
+      .thumb-box {
+        background: var(--surface-2) !important;
+      }
+      .btn-wishlist-detail {
+        background: rgba(0,0,0,0.5) !important;
+        color: #fff !important;
+        box-shadow: none !important;
+      }
     }
   `],
   template: `
