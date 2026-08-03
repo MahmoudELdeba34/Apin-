@@ -1,0 +1,338 @@
+const express = require('express');
+const cors = require('cors');
+const sqlite3 = require('sqlite3').verbose();
+const path = require('path');
+const jwt = require('jsonwebtoken');
+const bcrypt = require('bcryptjs');
+
+const app = express();
+app.use(cors());
+app.use(express.json());
+
+// Serve product images from Angular public folder
+const publicDir = path.resolve(__dirname, '../public');
+app.use('/images', express.static(publicDir));
+
+const JWT_SECRET = 'super-secret-alpin-key-replace-in-prod';
+
+const dbPath = path.resolve(__dirname, 'database.sqlite');
+const db = new sqlite3.Database(dbPath, (err) => {
+  if (err) {
+    console.error('Error opening database', err.message);
+  } else {
+    console.log('Connected to the SQLite database.');
+
+    db.run(`CREATE TABLE IF NOT EXISTS users (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      name TEXT, email TEXT UNIQUE, password TEXT, role TEXT
+    )`, (err) => {
+      if (err) console.error(err);
+      db.get('SELECT * FROM users WHERE email = ?', ['admin@alpin.com'], async (err, row) => {
+        if (!row) {
+          const hashed = await bcrypt.hash('admin123', 10);
+          db.run('INSERT INTO users (name, email, password, role) VALUES (?, ?, ?, ?)',
+            ['Admin', 'admin@alpin.com', hashed, 'admin']);
+        }
+      });
+    });
+
+    db.run(`CREATE TABLE IF NOT EXISTS products (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      seed INTEGER, name TEXT, collection TEXT, price REAL,
+      stock INTEGER, caseSize TEXT, movement TEXT, water TEXT,
+      strap TEXT, description TEXT, image TEXT, images TEXT
+    )`, (err) => {
+      if (err) console.error(err);
+
+      // Ensure images column exists if table was created previously without it
+      db.run(`ALTER TABLE products ADD COLUMN images TEXT`, (err) => {
+        // ignore error if column already exists
+      });
+
+      const royalPopDesc = 'Audemars Piguet x Swatch Royal Pop OTTO ROSSO. A remarkable fusion of luxury watchmaking and bold pop-art design. Pink bioceramic case 40mm with cherry-red octagonal bezel and eight pink hexagonal screws. Pink tapisserie-textured dial with Super-LumiNova hands and AP x Swatch logo. Sapphire crystal case back revealing the SISTEM51 hand-wind movement with Royal Pop artwork. Pink calfskin strap with red stitching, wearable as necklace, pocket watch, or bag charm.';
+      const royalPopImage = 'http://localhost:3000/images/WhatsApp Image 2026-08-03 at 10.08.02 AM.jpeg';
+      const royalPopImages = JSON.stringify([
+        'http://localhost:3000/images/WhatsApp Image 2026-08-03 at 10.08.02 AM.jpeg',
+        'http://localhost:3000/images/WhatsApp Image 2026-08-03 at 10.08.02 AM (1).jpeg',
+        'http://localhost:3000/images/WhatsApp Image 2026-08-03 at 10.08.02 AM (2).jpeg',
+        'http://localhost:3000/images/WhatsApp Image 2026-08-03 at 10.08.03 AM.jpeg',
+        'http://localhost:3000/images/WhatsApp Image 2026-08-03 at 10.08.03 AM (1).jpeg',
+        'http://localhost:3000/images/WhatsApp Image 2026-08-03 at 10.08.04 AM.jpeg',
+        'http://localhost:3000/images/WhatsApp Image 2026-08-03 at 10.08.05 AM.jpeg',
+        'http://localhost:3000/images/WhatsApp Image 2026-08-03 at 10.08.49 AM.jpeg',
+        'http://localhost:3000/images/WhatsApp Image 2026-08-03 at 10.08.49 AM (1).jpeg',
+        'http://localhost:3000/images/WhatsApp Image 2026-08-03 at 10.08.49 AM (2).jpeg',
+        'http://localhost:3000/images/WhatsApp Image 2026-08-03 at 10.11.28 AM.jpeg',
+        'http://localhost:3000/images/WhatsApp Image 2026-08-03 at 10.11.29 AM.jpeg',
+        'http://localhost:3000/images/WhatsApp Image 2026-08-03 at 10.11.29 AM (1).jpeg'
+      ]);
+
+      db.get('SELECT COUNT(*) as count FROM products', (err, row) => {
+        if (row && row.count === 0) {
+          const stmt = db.prepare(`INSERT INTO products
+            (seed, name, collection, price, stock, caseSize, movement, water, strap, description, image, images)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`);
+
+          const seedData = [
+            [1, 'Submariner Date', 'Professional', 420000, 5, '41mm Oystersteel', 'Perpetual, mechanical, self-winding', '300m', 'Oyster, flat three-piece links', "The archetype of the diver's watch. Unidirectional rotatable bezel with Cerachrom insert. A true icon of the deep.", 'https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&q=80&w=800', null],
+            [4, 'Cosmograph Daytona', 'Professional', 680000, 2, '40mm Oystersteel', 'Perpetual, mechanical chronograph', '100m', 'Oyster, flat three-piece links', 'Born to race. Features a tachymetric scale, three counters and pushers. The ultimate tool watch for those with a passion for driving and speed.', 'https://images.unsplash.com/photo-1548171915-e05335bf220e?auto=format&fit=crop&q=80&w=800', null],
+            [7, 'Datejust 36', 'Classic', 340000, 12, '36mm Oystersteel and white gold', 'Perpetual, mechanical, self-winding', '100m', 'Jubilee, five-piece links', 'The classic watch of reference. Fluted bezel, Cyclops lens over the date, and a timeless design that spans eras.', 'https://images.unsplash.com/photo-1587836374828-cb4387df3c56?auto=format&fit=crop&q=80&w=800', null],
+            [9, 'GMT-Master II', 'Professional', 480000, 4, '40mm Oystersteel', 'Perpetual, mechanical, self-winding, GMT function', '100m', 'Jubilee, five-piece links', 'Designed to show the time in two different time zones simultaneously. The cosmopolitan watch par excellence.', 'https://images.unsplash.com/photo-1614164185128-e4ec99c436d7?auto=format&fit=crop&q=80&w=800', null],
+            [2, 'Day-Date 40', 'Classic', 1250000, 1, '40mm 18 ct yellow gold', 'Perpetual, mechanical, self-winding', '100m', 'President, semi-circular three-piece links', 'The ultimate prestige watch. The first watch to indicate the day of the week spelt out in full. Crafted entirely in precious metal.', 'https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&q=80&w=800', null],
+            [11, 'Explorer', 'Professional', 290000, 8, '36mm Oystersteel', 'Perpetual, mechanical, self-winding', '100m', 'Oyster, flat three-piece links', 'Inspired by the first successful ascent of Mount Everest. Highly legible black dial with large luminescent hour markers.', 'https://images.unsplash.com/photo-1612817159949-195b6eb9e31a?auto=format&fit=crop&q=80&w=800', null],
+            [3, 'Royal Pop OTTO ROSSO', 'Limited Edition', 95000, 3, '40mm Bioceramic (Pink + Cherry Red)', 'SISTEM51 Mechanical Hand-Wind', '30m', 'Pink Calfskin Leather with Red Stitching', royalPopDesc, royalPopImage, royalPopImages]
+          ];
+
+          seedData.forEach(p => stmt.run(p));
+          stmt.finalize();
+          console.log('Database seeded with products including Royal Pop.');
+        } else {
+          // Always update Royal Pop images gallery in existing DB
+          db.run(`UPDATE products SET images = ? WHERE name = ?`, [royalPopImages, 'Royal Pop OTTO ROSSO'], (err) => {
+            if (err) console.error('Failed to update Royal Pop images:', err.message);
+            else console.log('Royal Pop OTTO ROSSO images gallery updated.');
+          });
+        }
+      });
+    });
+
+    db.run(`CREATE TABLE IF NOT EXISTS orders (
+      id TEXT PRIMARY KEY, date TEXT, customer TEXT,
+      items TEXT, total REAL, status TEXT
+    )`);
+
+    db.run(`CREATE TABLE IF NOT EXISTS promocodes (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      code TEXT UNIQUE,
+      discount REAL
+    )`, (err) => {
+      if (err) console.error(err);
+      db.get('SELECT COUNT(*) as count FROM promocodes', (err, row) => {
+        if (row && row.count === 0) {
+          db.run('INSERT INTO promocodes (code, discount) VALUES (?, ?)', ['ALPIN20', 20]);
+          db.run('INSERT INTO promocodes (code, discount) VALUES (?, ?)', ['ALPIN10', 10]);
+          db.run('INSERT INTO promocodes (code, discount) VALUES (?, ?)', ['VIP50', 50]);
+          console.log('Promocodes seeded');
+        }
+      });
+    });
+
+    db.run(`CREATE TABLE IF NOT EXISTS reviews (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      productId TEXT,
+      name TEXT,
+      rating INTEGER,
+      comment TEXT,
+      date TEXT
+    )`, (err) => {
+      if (err) console.error(err);
+      db.get('SELECT COUNT(*) as count FROM reviews', (err, row) => {
+        if (row && row.count === 0) {
+          db.run(`INSERT INTO reviews (productId, name, rating, comment, date) VALUES (?, ?, ?, ?, ?)`,
+            ['3', 'Alexander Wright', 5, 'Exceptional pop-art craftsmanship. The Sistem51 movement runs flawlessly.', '2026-08-01']);
+          db.run(`INSERT INTO reviews (productId, name, rating, comment, date) VALUES (?, ?, ?, ?, ?)`,
+            ['3', 'Elena Rostova', 5, 'Stunning design and rapid insured shipping. Worth every EGP!', '2026-08-02']);
+          console.log('Reviews seeded');
+        }
+      });
+    });
+  }
+});
+
+const authenticateToken = (req, res, next) => {
+  const authHeader = req.headers['authorization'];
+  const token = authHeader && authHeader.split(' ')[1];
+  if (token == null) return res.sendStatus(401);
+  jwt.verify(token, JWT_SECRET, (err, user) => {
+    if (err) return res.sendStatus(403);
+    req.user = user;
+    next();
+  });
+};
+
+const requireAdmin = (req, res, next) => {
+  if (req.user && req.user.role === 'admin') next();
+  else res.sendStatus(403);
+};
+
+app.post('/api/auth/register', async (req, res) => {
+  const { name, email, password } = req.body;
+  if (!name || !email || !password) return res.status(400).json({ error: 'Missing fields' });
+  const hashed = await bcrypt.hash(password, 10);
+  db.run('INSERT INTO users (name, email, password, role) VALUES (?, ?, ?, ?)',
+    [name, email, hashed, 'customer'], function(err) {
+      if (err) {
+        if (err.message.includes('UNIQUE')) return res.status(400).json({ error: 'Email already exists' });
+        return res.status(500).json({ error: err.message });
+      }
+      const token = jwt.sign({ id: this.lastID, name, email, role: 'customer' }, JWT_SECRET, { expiresIn: '7d' });
+      res.json({ token });
+    });
+});
+
+app.post('/api/auth/login', (req, res) => {
+  const { email, password } = req.body;
+  db.get('SELECT * FROM users WHERE email = ?', [email], async (err, user) => {
+    if (err) return res.status(500).json({ error: err.message });
+    if (!user) return res.status(401).json({ error: 'Invalid credentials' });
+    const valid = await bcrypt.compare(password, user.password);
+    if (!valid) return res.status(401).json({ error: 'Invalid credentials' });
+    const token = jwt.sign({ id: user.id, name: user.name, email: user.email, role: user.role }, JWT_SECRET, { expiresIn: '7d' });
+    res.json({ token });
+  });
+});
+
+app.get('/api/products', (req, res) => {
+  db.all('SELECT * FROM products ORDER BY id DESC', [], (err, rows) => {
+    if (err) return res.status(500).json({ error: err.message });
+    const parsed = rows.map(r => ({
+      ...r,
+      images: r.images ? JSON.parse(r.images) : null
+    }));
+    res.json(parsed);
+  });
+});
+
+app.get('/api/products/:id', (req, res) => {
+  db.get('SELECT * FROM products WHERE id = ?', [req.params.id], (err, row) => {
+    if (err) return res.status(500).json({ error: err.message });
+    if (!row) return res.status(404).json({ error: 'Product not found' });
+    row.images = row.images ? JSON.parse(row.images) : null;
+    res.json(row);
+  });
+});
+
+app.post('/api/products', authenticateToken, requireAdmin, (req, res) => {
+  const { name, collection, price, stock, caseSize, movement, water, strap, description, image } = req.body;
+  const seed = Math.floor(Math.random() * 12) + 1;
+  db.run(`INSERT INTO products (seed, name, collection, price, stock, caseSize, movement, water, strap, description, image)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    [seed, name, collection, price, stock, caseSize, movement, water, strap, description, image],
+    function(err) {
+      if (err) return res.status(500).json({ error: err.message });
+      res.json({ id: this.lastID, ...req.body, seed });
+    });
+});
+
+app.put('/api/products/:id', authenticateToken, requireAdmin, (req, res) => {
+  const { name, collection, price, stock, caseSize, movement, water, strap, description, image } = req.body;
+  db.run(`UPDATE products SET name=?, collection=?, price=?, stock=?, caseSize=?, movement=?, water=?, strap=?, description=?, image=? WHERE id=?`,
+    [name, collection, price, stock, caseSize, movement, water, strap, description, image, req.params.id],
+    function(err) {
+      if (err) return res.status(500).json({ error: err.message });
+      res.json({ success: true, changes: this.changes });
+    });
+});
+
+app.delete('/api/products/:id', authenticateToken, requireAdmin, (req, res) => {
+  db.run('DELETE FROM products WHERE id = ?', req.params.id, function(err) {
+    if (err) return res.status(500).json({ error: err.message });
+    res.json({ success: true, changes: this.changes });
+  });
+});
+
+app.get('/api/orders', authenticateToken, (req, res) => {
+  let query = 'SELECT * FROM orders ORDER BY date DESC';
+  let params = [];
+  if (req.user.role === 'customer') {
+    query = 'SELECT * FROM orders WHERE customer LIKE ? ORDER BY date DESC';
+    params = [`%${req.user.email}%`];
+  }
+  db.all(query, params, (err, rows) => {
+    if (err) return res.status(500).json({ error: err.message });
+    const formattedRows = rows.map(r => ({
+      ...r,
+      customer: JSON.parse(r.customer),
+      items: JSON.parse(r.items)
+    }));
+    res.json(formattedRows);
+  });
+});
+
+app.post('/api/orders', authenticateToken, (req, res) => {
+  const { id, date, customer, items, total, status } = req.body;
+  db.serialize(() => {
+    db.run(`INSERT INTO orders (id, date, customer, items, total, status) VALUES (?, ?, ?, ?, ?, ?)`,
+      [id, date, JSON.stringify(customer), JSON.stringify(items), total, status],
+      (err) => {
+        if (err) return res.status(500).json({ error: err.message });
+        const stmt = db.prepare('UPDATE products SET stock = MAX(0, stock - ?) WHERE id = ?');
+        items.forEach(item => stmt.run(item.qty, item.id));
+        stmt.finalize();
+        res.json({ success: true, id });
+      });
+  });
+});
+
+app.put('/api/orders/:id/status', authenticateToken, requireAdmin, (req, res) => {
+  const { status } = req.body;
+  if (!status) return res.status(400).json({ error: 'Status required' });
+  db.run('UPDATE orders SET status = ? WHERE id = ?', [status, req.params.id], function(err) {
+    if (err) return res.status(500).json({ error: err.message });
+    res.json({ success: true, status });
+  });
+});
+
+app.get('/api/orders/track/:id', (req, res) => {
+  const cleanId = req.params.id.trim().toUpperCase();
+  db.get('SELECT * FROM orders WHERE UPPER(id) = ?', [cleanId], (err, row) => {
+    if (err) return res.status(500).json({ error: err.message });
+    if (!row) return res.status(404).json({ error: 'Order not found' });
+    row.customer = JSON.parse(row.customer);
+    row.items = JSON.parse(row.items);
+    res.json(row);
+  });
+});
+
+app.get('/api/reviews/:productId', (req, res) => {
+  db.all('SELECT * FROM reviews WHERE productId = ? ORDER BY id DESC', [req.params.productId], (err, rows) => {
+    if (err) return res.status(500).json({ error: err.message });
+    res.json(rows || []);
+  });
+});
+
+app.post('/api/reviews', (req, res) => {
+  const { productId, name, rating, comment } = req.body;
+  if (!productId || !name || !rating || !comment) return res.status(400).json({ error: 'All fields required' });
+  const date = new Date().toISOString().split('T')[0];
+  db.run('INSERT INTO reviews (productId, name, rating, comment, date) VALUES (?, ?, ?, ?, ?)',
+    [String(productId), name, Number(rating), comment, date],
+    function(err) {
+      if (err) return res.status(500).json({ error: err.message });
+      res.json({ id: this.lastID, productId, name, rating, comment, date });
+    });
+});
+
+app.get('/api/promocodes', (req, res) => {
+  db.all('SELECT * FROM promocodes ORDER BY id DESC', [], (err, rows) => {
+    if (err) return res.status(500).json({ error: err.message });
+    res.json(rows || []);
+  });
+});
+
+app.post('/api/promocodes', authenticateToken, requireAdmin, (req, res) => {
+  const { code, discount } = req.body;
+  if (!code || !discount) return res.status(400).json({ error: 'Code and discount required' });
+  const formattedCode = code.trim().toUpperCase().replace(/\s+/g, '');
+  db.run('INSERT INTO promocodes (code, discount) VALUES (?, ?)',
+    [formattedCode, discount],
+    function(err) {
+      if (err) {
+        if (err.message.includes('UNIQUE')) return res.status(400).json({ error: 'Promo code already exists' });
+        return res.status(500).json({ error: err.message });
+      }
+      res.json({ id: this.lastID, code: formattedCode, discount });
+    });
+});
+
+app.delete('/api/promocodes/:id', authenticateToken, requireAdmin, (req, res) => {
+  db.run('DELETE FROM promocodes WHERE id = ?', req.params.id, function(err) {
+    if (err) return res.status(500).json({ error: err.message });
+    res.json({ success: true });
+  });
+});
+
+const PORT = 3000;
+app.listen(PORT, () => {
+  console.log(`Server is running on port ${PORT}`);
+});

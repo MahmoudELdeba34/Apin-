@@ -1,1 +1,136 @@
-/* You can add global styles to this file, and also import other style files */
+@import url('https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;600;700;800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap');
+
+:root {
+  --ink: #0B0B0C;
+  --paper: #FAFAF8;
+  --graphite: #6E6E68;
+  --silver: #D9D8D2;
+  --steel: #19191A;
+  --hair: rgba(11, 11, 12, 0.13);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  min-height: 100vh;
+  margin: 0;
+  overflow-x: hidden;
+}
+
+/* Global Utility Classes (from prototype) */
+.alpin-btn {
+  cursor: pointer;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 13px 22px;
+  transition: all 0.18s ease;
+  
+  &:hover {
+    background: var(--paper);
+    color: var(--ink);
+  }
+  
+  &:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+}
+
+.alpin-btn-outline {
+  cursor: pointer;
+  border: 1px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 12px 20px;
+  transition: all 0.18s ease;
+  
+  &:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+}
+
+.alpin-input {
+  border: none;
+  border-bottom: 1px solid var(--silver);
+  background: transparent;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  padding: 10px 2px;
+  width: 100%;
+  color: var(--ink);
+  outline: none;
+  
+  &:focus {
+    border-bottom: 1px solid var(--ink);
+  }
+  
+  &::placeholder {
+    color: var(--graphite);
+    opacity: 0.7;
+  }
+}
+
+.alpin-card {
+  border: 1px solid var(--hair);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+  cursor: pointer;
+  
+  &:hover {
+    border-color: var(--ink);
+    transform: translateY(-3px);
+  }
+}
+
+.alpin-navlink {
+  cursor: pointer;
+  font-size: 13px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-weight: 600;
+  opacity: 0.75;
+  transition: opacity 0.2s ease;
+  
+  &:hover {
+    opacity: 1;
+  }
+}
+
+.alpin-icon-btn {
+  cursor: pointer;
+  background: none;
+  border: none;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  padding: 6px;
+}
+
+.alpin-row:hover {
+  background: rgba(11, 11, 12, 0.03);
+}
+
+@media (max-width: 760px) {
+  .alpin-hide-mobile {
+    display: none !important;
+  }
+  .alpin-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
