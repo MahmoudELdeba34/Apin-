@@ -2,6 +2,7 @@ import { Injectable, signal, computed, PLATFORM_ID, inject } from '@angular/core
 import { isPlatformBrowser } from '@angular/common';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Product, Order } from '../models/models';
+import { Observable, of } from 'rxjs';
 import { environment } from '../../../environments/environment';
 
 const FALLBACK_PRODUCTS: Product[] = [
@@ -264,7 +265,7 @@ export class ProductService {
     return null;
   }
 
-  fetchProductById(id: number | string) {
+  fetchProductById(id: number | string): Observable<Product> {
     const existing = this.getProductById(id);
     if (existing) return of(existing);
     return this.http.get<Product>(`${this.apiUrl}/products/${id}`);
