@@ -1,60 +1,122 @@
-# Alpin
+# 👑 ALPIN — Luxury Timepieces & Horology Store
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.4.
+[![Angular](https://img.shields.io/badge/Angular-19.2.0-DD0031?style=for-the-badge&logo=angular&logoColor=white)](https://angular.dev/)
+[![NodeJS](https://img.shields.io/badge/Node.js-20.x-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
+[![Express.js](https://img.shields.io/badge/Express.js-4.18-000000?style=for-the-badge&logo=express&logoColor=white)](https://expressjs.com/)
+[![SQLite](https://img.shields.io/badge/SQLite-3-003B57?style=for-the-badge&logo=sqlite&logoColor=white)](https://www.sqlite.org/)
+[![Vercel](https://img.shields.io/badge/Vercel-Deployed-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://vercel.com/)
+[![License](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](LICENSE)
 
-## Development server
+**Alpin** is a state-of-the-art, high-end e-commerce platform crafted for luxury wristwatches and horological masterpieces. Built with a sleek **Minimalist Monochrome Aesthetics (Black & White)**, real-time security validation, convertible product package configurators, and 100% full-stack Vercel serverless readiness.
 
-To start a local development server, run:
+---
 
+## ✨ Key Features & Experience
+
+### ⌚ 1. Dual-Level Brand & Model Hierarchy Filtering
+- **Brand Categorization**: Dedicated pills to filter by luxury watchmakers (**Rolex**, **MINI FOCUS**, **Audemars Piguet x Swatch**, **Limited Editions**).
+- **Sub-Model Precision**: Select **Rolex** to immediately filter across iconic model types:
+  - 🔵 **Land-Dweller 42** (High-legibility dual-bezel explorer)
+  - 🏎️ **Cosmograph Daytona** (Tachymetric chronograph)
+  - 🌊 **Submariner Date** (Iconic diver's watch with Cerachrom bezel)
+  - 🦇 **GMT-Master II (Batman)** (Dual time-zone blue/black ceramic bezel)
+  - ✨ **Datejust 36** (Fluted bezel with Cyclops lens)
+  - 🏔️ **Explorer 36** (Everest luminescent dial)
+  - 👑 **Day-Date 40** (18 ct yellow gold President wrist watch)
+  - ⏱️ **MINI FOCUS Stainless Chronograph** (Multi-color dial gallery: Black/Gold, Royal Blue, Emerald Green)
+
+### 🎗️ 2. Convertible Design & Strap Package Configurator
+- Specialized luxury configurator for multi-wear timepieces like **Royal Pop OTTO ROSSO**:
+  - 🔑 **Bag Charm / Pocket Watch Edition** (95,000 EGP)
+  - ⌚ **Watch + Original Pink Leather Strap Bundle** (115,000 EGP)
+  - 🎗️ **Original Pink Calfskin Leather Strap Only** (25,000 EGP)
+- Dynamic gallery and main stage images update interactively upon package selection.
+
+### 🔒 3. Real-Time Strict Data Validation & Security
+- **Strict Mobile Verification**: Enforces 11-digit valid Egyptian phone numbers starting with `010`, `011`, `012`, or `015`.
+- **Street Address Integrity**: Rejects fake or empty text submissions; requires min 8 detailed characters.
+- **Backend Protection**: Node Express middleware returns `400 Bad Request` if unvalidated fields attempt payload submission.
+
+### 💳 4. Cash on Delivery (COD) & Interactive Credit Card Engine
+- **Cash on Delivery Primacy**: Pre-selected default payment method tailored for the Egyptian luxury market (`⭐️ RECOMMENDED - 100% Risk-Free Inspection on Delivery`).
+- **Interactive Card Engine**: Instant brand auto-detection (`VISA`, `MASTERCARD`, `MEEZA`), real-time formatting, and 3D Secure SMS OTP Verification Modal.
+
+### 📢 5. Continuous 360° Infinite Marquee Ticker
+- Top announcement bar powered by smooth CSS keyframe animations featuring promo code **`ALPIN20`** (20% Off), Swiss warranty guarantees, and express shipping perks with hover-pause functionality.
+
+---
+
+## 🛠️ Technology Stack
+
+| Layer | Technology |
+| :--- | :--- |
+| **Frontend Framework** | **Angular 19** (Standalone Components, Signals, Computed, RxJS) |
+| **Icons & Aesthetics** | **Lucide Angular**, Custom Modular Scss Design Tokens |
+| **Backend Runtime** | **Node.js** & **Express.js** REST API |
+| **Database** | **SQLite3** (Auto-migration & Serverless In-Memory Sync) |
+| **Serverless Integration** | **Vercel Serverless Functions** (`api/index.js`) |
+| **Containerization** | **Docker** & **Render.yaml** Multi-stage builds |
+
+---
+
+## 🚀 Quick Start & Local Setup
+
+### Prerequisites
+- **Node.js** v18.x or v20.x
+- **npm** v9.x or higher
+
+### Installation
+
+1. **Clone repository**:
+   ```bash
+   git clone https://github.com/your-username/alpin.git
+   cd alpin
+   ```
+
+2. **Install dependencies**:
+   ```bash
+   npm install
+   ```
+
+3. **Run local development server (Frontend + Backend concurrently)**:
+   ```bash
+   npm run start
+   ```
+   - **Frontend App**: `http://localhost:4200`
+   - **Backend API**: `http://localhost:3000/api`
+
+---
+
+## 🔑 Admin Credentials & Promo Codes
+
+- **Admin Login Email**: `admin@alpin.com`
+- **Admin Password**: `admin123`
+- **Promo Code**: `ALPIN20` (Grants 20% Instant Discount)
+
+---
+
+## 🌐 Production Deployment
+
+### Option 1: 1-Click Dual Vercel Deployment (Recommended)
+This repository is configured out-of-the-box for **Vercel**:
+1. Push code to your **GitHub** repository.
+2. Import project into **[Vercel.com](https://vercel.com)**.
+3. Vercel automatically detects `vercel.json` and deploys both the Angular Frontend and Serverless Node API under a single unified URL!
+
+### Option 2: Docker Container Deployment
+Build and run with Docker:
 ```bash
-ng serve
+docker build -t alpin-store .
+docker run -p 3000:3000 alpin-store
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+---
 
-## Code scaffolding
+## 📜 License
+Distributed under the **MIT License**. See `LICENSE` for more information.
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+---
 
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
-"# Apin-" 
+<p center>
+  Crafted with ❤️ for <strong>Alpin Luxury Timepieces</strong>
+</p>
