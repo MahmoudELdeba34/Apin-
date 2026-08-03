@@ -63,21 +63,21 @@ const db = new sqlite3.Database(dbPath, (err) => {
       });
 
       const royalPopDesc = 'Audemars Piguet x Swatch Royal Pop OTTO ROSSO. A remarkable fusion of luxury watchmaking and bold pop-art design. Pink bioceramic case 40mm with cherry-red octagonal bezel and eight pink hexagonal screws. Pink tapisserie-textured dial with Super-LumiNova hands and AP x Swatch logo. Sapphire crystal case back revealing the SISTEM51 hand-wind movement with Royal Pop artwork. Pink calfskin strap with red stitching, wearable as necklace, pocket watch, or bag charm.';
-      const royalPopImage = 'http://localhost:3000/images/WhatsApp Image 2026-08-03 at 10.08.02 AM.jpeg';
+      const royalPopImage = '/images/WhatsApp Image 2026-08-03 at 10.08.02 AM.jpeg';
       const royalPopImages = JSON.stringify([
-        'http://localhost:3000/images/WhatsApp Image 2026-08-03 at 10.08.02 AM.jpeg',
-        'http://localhost:3000/images/WhatsApp Image 2026-08-03 at 10.08.02 AM (1).jpeg',
-        'http://localhost:3000/images/WhatsApp Image 2026-08-03 at 10.08.02 AM (2).jpeg',
-        'http://localhost:3000/images/WhatsApp Image 2026-08-03 at 10.08.03 AM.jpeg',
-        'http://localhost:3000/images/WhatsApp Image 2026-08-03 at 10.08.03 AM (1).jpeg',
-        'http://localhost:3000/images/WhatsApp Image 2026-08-03 at 10.08.04 AM.jpeg',
-        'http://localhost:3000/images/WhatsApp Image 2026-08-03 at 10.08.05 AM.jpeg',
-        'http://localhost:3000/images/WhatsApp Image 2026-08-03 at 10.08.49 AM.jpeg',
-        'http://localhost:3000/images/WhatsApp Image 2026-08-03 at 10.08.49 AM (1).jpeg',
-        'http://localhost:3000/images/WhatsApp Image 2026-08-03 at 10.08.49 AM (2).jpeg',
-        'http://localhost:3000/images/WhatsApp Image 2026-08-03 at 10.11.28 AM.jpeg',
-        'http://localhost:3000/images/WhatsApp Image 2026-08-03 at 10.11.29 AM.jpeg',
-        'http://localhost:3000/images/WhatsApp Image 2026-08-03 at 10.11.29 AM (1).jpeg'
+        '/images/WhatsApp Image 2026-08-03 at 10.08.02 AM.jpeg',
+        '/images/WhatsApp Image 2026-08-03 at 10.08.02 AM (1).jpeg',
+        '/images/WhatsApp Image 2026-08-03 at 10.08.02 AM (2).jpeg',
+        '/images/WhatsApp Image 2026-08-03 at 10.08.03 AM.jpeg',
+        '/images/WhatsApp Image 2026-08-03 at 10.08.03 AM (1).jpeg',
+        '/images/WhatsApp Image 2026-08-03 at 10.08.04 AM.jpeg',
+        '/images/WhatsApp Image 2026-08-03 at 10.08.05 AM.jpeg',
+        '/images/WhatsApp Image 2026-08-03 at 10.08.49 AM.jpeg',
+        '/images/WhatsApp Image 2026-08-03 at 10.08.49 AM (1).jpeg',
+        '/images/WhatsApp Image 2026-08-03 at 10.08.49 AM (2).jpeg',
+        '/images/WhatsApp Image 2026-08-03 at 10.11.28 AM.jpeg',
+        '/images/WhatsApp Image 2026-08-03 at 10.11.29 AM.jpeg',
+        '/images/WhatsApp Image 2026-08-03 at 10.11.29 AM (1).jpeg'
       ]);
 
       db.get('SELECT COUNT(*) as count FROM products', (err, row) => {
@@ -87,36 +87,48 @@ const db = new sqlite3.Database(dbPath, (err) => {
             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`);
 
           const miniFocusImages = JSON.stringify([
-            'http://localhost:3000/images/mini_focus.jpg',
-            'http://localhost:3000/images/mini_focus_blue.jpg',
-            'http://localhost:3000/images/mini_focus_green.jpg'
+            '/images/mini_focus.jpg',
+            '/images/mini_focus_blue.jpg',
+            '/images/mini_focus_green.jpg'
           ]);
 
           const seedData = [
-            [1, 'Submariner Date', 'Rolex', 420000, 5, '41mm Oystersteel', 'Perpetual, mechanical, self-winding', '300m', 'Oyster, flat three-piece links', "The archetype of the diver's watch. Unidirectional rotatable bezel with Cerachrom insert. A true icon of the deep.", 'http://localhost:3000/images/rolex_submariner.jpg', JSON.stringify(['http://localhost:3000/images/rolex_submariner.jpg'])],
-            [4, 'Cosmograph Daytona', 'Rolex', 680000, 2, '40mm Oystersteel', 'Perpetual, mechanical chronograph', '100m', 'Oyster, flat three-piece links', 'Born to race. Features a tachymetric scale, three counters and pushers. The ultimate tool watch for those with a passion for driving and speed.', 'http://localhost:3000/images/rolex_daytona.jpg', JSON.stringify(['http://localhost:3000/images/rolex_daytona.jpg'])],
-            [7, 'Datejust 36', 'Rolex', 340000, 12, '36mm Oystersteel and white gold', 'Perpetual, mechanical, self-winding', '100m', 'Jubilee, five-piece links', 'The classic watch of reference. Fluted bezel, Cyclops lens over the date, and a timeless design that spans eras.', 'http://localhost:3000/images/rolex_datejust.jpg', JSON.stringify(['http://localhost:3000/images/rolex_datejust.jpg'])],
-            [9, 'GMT-Master II (Batman)', 'Rolex', 480000, 4, '40mm Oystersteel', 'Perpetual, mechanical, self-winding, GMT function', '100m', 'Jubilee, five-piece links', 'Designed to show the time in two different time zones simultaneously. The cosmopolitan watch par excellence.', 'http://localhost:3000/images/rolex_gmt_batman.jpg', JSON.stringify(['http://localhost:3000/images/rolex_gmt_batman.jpg'])],
-            [2, 'Day-Date 40', 'Rolex', 1250000, 1, '40mm 18 ct yellow gold', 'Perpetual, mechanical, self-winding', '100m', 'President, semi-circular three-piece links', 'The ultimate prestige watch. The first watch to indicate the day of the week spelt out in full. Crafted entirely in precious metal.', 'https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&q=80&w=800', null],
-            [11, 'Explorer', 'Rolex', 290000, 8, '36mm Oystersteel', 'Perpetual, mechanical, self-winding', '100m', 'Oyster, flat three-piece links', 'Inspired by the first successful ascent of Mount Everest. Highly legible black dial with large luminescent hour markers.', 'https://images.unsplash.com/photo-1612817159949-195b6eb9e31a?auto=format&fit=crop&q=80&w=800', null],
-            [12, 'Land-Dweller 42', 'Rolex', 520000, 4, '42mm Oystersteel', 'Perpetual, mechanical, self-winding', '100m', 'Oyster, flat three-piece links', 'Designed for land exploration and outdoor adventure. Features a 42mm Oystersteel case, bidirectional rotatable bezel, and high-legibility luminous dial.', 'http://localhost:3000/images/rolex_land_dweller.jpg', JSON.stringify(['http://localhost:3000/images/rolex_land_dweller.jpg'])],
-            [3, 'Royal Pop OTTO ROSSO', 'Limited Edition', 95000, 3, '40mm Bioceramic (Pink + Cherry Red)', 'SISTEM51 Mechanical Hand-Wind', '30m', 'Pink Calfskin Leather with Red Stitching', royalPopDesc, royalPopImage, royalPopImages],
-            [8, 'MINI FOCUS Stainless Chronograph', 'MINI FOCUS', 1200, 25, '42mm Stainless Steel', 'Quartz Chronograph', '3 ATM Water Resistant', 'Stainless Steel Bracelet', 'ساعة MINI FOCUS Original 💯 الأصلية من الموزع المعتمد. هيكل وسير ستانلس ستيل فاخر مقاوم للماء والصدأ مع ماكينة كوارتز كرونوغراف دقيقة. تأتي بالسيريال نمبر، الشنطة، البوكس، والكتالوج الأصلي مع ضمان لمدة 12 شهر ضد عيوب الصناعة.', 'http://localhost:3000/images/mini_focus.jpg', miniFocusImages]
+            [1, 'Submariner Date', 'Rolex', 1850, 5, '41mm Oystersteel', 'Perpetual, mechanical, self-winding', '300m', 'Oyster, flat three-piece links', "The archetype of the diver's watch. Unidirectional rotatable bezel with Cerachrom insert. A true icon of the deep.", '/images/rolex_submariner.jpg', JSON.stringify(['/images/rolex_submariner.jpg'])],
+            [4, 'Cosmograph Daytona', 'Rolex', 2150, 2, '40mm Oystersteel', 'Perpetual, mechanical chronograph', '100m', 'Oyster, flat three-piece links', 'Born to race. Features a tachymetric scale, three counters and pushers. The ultimate tool watch for those with a passion for driving and speed.', '/images/rolex_daytona.jpg', JSON.stringify(['/images/rolex_daytona.jpg'])],
+            [7, 'Datejust 36', 'Rolex', 1650, 12, '36mm Oystersteel and white gold', 'Perpetual, mechanical, self-winding', '100m', 'Jubilee, five-piece links', 'The classic watch of reference. Fluted bezel, Cyclops lens over the date, and a timeless design that spans eras.', '/images/rolex_datejust.jpg', JSON.stringify(['/images/rolex_datejust.jpg'])],
+            [9, 'GMT-Master II (Batman)', 'Rolex', 1950, 4, '40mm Oystersteel', 'Perpetual, mechanical, self-winding, GMT function', '100m', 'Jubilee, five-piece links', 'Designed to show the time in two different time zones simultaneously. The cosmopolitan watch par excellence.', '/images/rolex_gmt_batman.jpg', JSON.stringify(['/images/rolex_gmt_batman.jpg'])],
+            [2, 'Day-Date 40', 'Rolex', 2250, 1, '40mm 18 ct yellow gold', 'Perpetual, mechanical, self-winding', '100m', 'President, semi-circular three-piece links', 'The ultimate prestige watch. The first watch to indicate the day of the week spelt out in full. Crafted entirely in precious metal.', 'https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&q=80&w=800', null],
+            [11, 'Explorer', 'Rolex', 1550, 8, '36mm Oystersteel', 'Perpetual, mechanical, self-winding', '100m', 'Oyster, flat three-piece links', 'Inspired by the first successful ascent of Mount Everest. Highly legible black dial with large luminescent hour markers.', 'https://images.unsplash.com/photo-1612817159949-195b6eb9e31a?auto=format&fit=crop&q=80&w=800', null],
+            [12, 'Land-Dweller 42', 'Rolex', 1750, 4, '42mm Oystersteel', 'Perpetual, mechanical, self-winding', '100m', 'Oyster, flat three-piece links', 'Designed for land exploration and outdoor adventure. Features a 42mm Oystersteel case, bidirectional rotatable bezel, and high-legibility luminous dial.', '/images/rolex_land_dweller.jpg', JSON.stringify(['/images/rolex_land_dweller.jpg'])],
+            [3, 'Royal Pop OTTO ROSSO', 'Limited Edition', 1450, 3, '40mm Bioceramic (Pink + Cherry Red)', 'SISTEM51 Mechanical Hand-Wind', '30m', 'Pink Calfskin Leather with Red Stitching', royalPopDesc, royalPopImage, royalPopImages],
+            [8, 'MINI FOCUS Stainless Chronograph', 'MINI FOCUS', 1200, 25, '42mm Stainless Steel', 'Quartz Chronograph', '3 ATM Water Resistant', 'Stainless Steel Bracelet', 'MINI FOCUS Original — Official distributor. Stainless steel case & bracelet, quartz chronograph movement, water resistant. Comes with serial number, box, catalog & 12-month warranty.', '/images/mini_focus.jpg', miniFocusImages]
           ];
 
           seedData.forEach(p => stmt.run(p));
           stmt.finalize();
           console.log('Database seeded with products including Royal Pop and MINI FOCUS.');
         } else {
-          // Always update Royal Pop & MINI FOCUS images gallery in existing DB
-          db.run(`UPDATE products SET images = ? WHERE name = ?`, [royalPopImages, 'Royal Pop OTTO ROSSO']);
-          db.run(`UPDATE products SET images = ? WHERE collection = ?`, [JSON.stringify([
-            'http://localhost:3000/images/mini_focus.jpg',
-            'http://localhost:3000/images/mini_focus_blue.jpg',
-            'http://localhost:3000/images/mini_focus_green.jpg'
-          ]), 'MINI FOCUS'], (err) => {
+          // Always update images to relative paths in existing DB
+          db.run(`UPDATE products SET image = REPLACE(image, 'http://localhost:3000/images/', '/images/') WHERE image LIKE '%localhost%'`);
+          db.run(`UPDATE products SET images = REPLACE(images, 'http://localhost:3000/images/', '/images/') WHERE images LIKE '%localhost%'`);
+          // Update prices to market rates
+          db.run(`UPDATE products SET price = 1850 WHERE name = 'Submariner Date'`);
+          db.run(`UPDATE products SET price = 2150 WHERE name = 'Cosmograph Daytona'`);
+          db.run(`UPDATE products SET price = 1650 WHERE name = 'Datejust 36'`);
+          db.run(`UPDATE products SET price = 1950 WHERE name LIKE '%GMT-Master%'`);
+          db.run(`UPDATE products SET price = 2250 WHERE name = 'Day-Date 40'`);
+          db.run(`UPDATE products SET price = 1550 WHERE name = 'Explorer'`);
+          db.run(`UPDATE products SET price = 1750 WHERE name = 'Land-Dweller 42'`);
+          db.run(`UPDATE products SET price = 1450 WHERE name LIKE '%Royal Pop%'`);
+          db.run(`UPDATE products SET images = ? WHERE name LIKE '%Royal Pop%'`, [royalPopImages]);
+          db.run(`UPDATE products SET image = ? WHERE name LIKE '%Royal Pop%'`, [royalPopImage]);
+          db.run(`UPDATE products SET images = ? WHERE collection = 'MINI FOCUS'`, [JSON.stringify([
+            '/images/mini_focus.jpg',
+            '/images/mini_focus_blue.jpg',
+            '/images/mini_focus_green.jpg'
+          ])], (err) => {
             if (err) console.error('Failed to update MINI FOCUS images:', err.message);
-            else console.log('MINI FOCUS images gallery updated.');
+            else console.log('All product images updated to relative paths. Prices updated to market rates.');
           });
         }
       });

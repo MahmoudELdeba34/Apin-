@@ -466,7 +466,7 @@ import {
             <!-- OPTION 1: POCKET WATCH / BAG CHARM EDITION -->
             <div class="option-card" [class.selected]="selectedRoyalOption === 'charm'" (click)="selectedRoyalOption = 'charm'">
               <div class="option-thumb-box">
-                <img [src]="allImages()[0] || 'http://localhost:3000/images/WhatsApp Image 2026-08-03 at 10.08.02 AM.jpeg'" class="option-thumb-img" alt="Bag Charm Watch">
+                <img [src]="allImages()[0] || '/assets/images/WhatsApp Image 2026-08-03 at 10.08.02 AM.jpeg'" class="option-thumb-img" alt="Bag Charm Watch">
               </div>
               <div class="option-content">
                 <div class="option-title">
@@ -480,7 +480,7 @@ import {
             <!-- OPTION 2: WATCH + LEATHER STRAP BUNDLE -->
             <div class="option-card" [class.selected]="selectedRoyalOption === 'bundle'" (click)="selectedRoyalOption = 'bundle'">
               <div class="option-thumb-box" style="border-color: var(--ink);">
-                <img src="http://localhost:3000/images/royal_pop_bundle.jpg" class="option-thumb-img" alt="Watch & Strap Bundle">
+                <img src="/assets/images/royal_pop_bundle.jpg" class="option-thumb-img" alt="Watch & Strap Bundle">
               </div>
               <div class="option-content">
                 <div class="option-title">
@@ -495,7 +495,7 @@ import {
             <!-- OPTION 3: LEATHER STRAP ONLY WITH REAL PHOTO -->
             <div class="option-card" [class.selected]="selectedRoyalOption === 'strap_only'" (click)="selectedRoyalOption = 'strap_only'">
               <div class="option-thumb-box">
-                <img src="http://localhost:3000/images/royal_pop_strap.jpg" class="option-thumb-img" alt="Original Leather Strap">
+                <img src="/assets/images/royal_pop_strap.jpg" class="option-thumb-img" alt="Original Leather Strap">
               </div>
               <div class="option-content">
                 <div class="option-title">
@@ -813,10 +813,10 @@ export class ProductDetailComponent implements OnInit {
 
   currentImg = computed(() => {
     if (this.isRoyalPop() && this.selectedRoyalOption === 'strap_only') {
-      return 'http://localhost:3000/images/royal_pop_strap.jpg';
+      return '/assets/images/royal_pop_strap.jpg';
     }
     if (this.isRoyalPop() && this.selectedRoyalOption === 'bundle') {
-      return 'http://localhost:3000/images/royal_pop_bundle.jpg';
+      return '/assets/images/royal_pop_bundle.jpg';
     }
     const images = this.allImages();
     if (images.length === 0) return null;

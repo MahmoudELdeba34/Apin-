@@ -2,7 +2,7 @@ import { Injectable, signal, computed, PLATFORM_ID, inject } from '@angular/core
 import { isPlatformBrowser } from '@angular/common';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Product, Order } from '../models/models';
-import { of } from 'rxjs';
+import { environment } from '../../../environments/environment';
 
 const FALLBACK_PRODUCTS: Product[] = [
   {
@@ -18,8 +18,8 @@ const FALLBACK_PRODUCTS: Product[] = [
     water: '300m',
     strap: 'Oyster, flat three-piece links',
     description: "The archetype of the diver's watch. Unidirectional rotatable bezel with Cerachrom insert. A true icon of the deep.",
-    image: 'http://localhost:3000/images/rolex_submariner.jpg',
-    images: ['http://localhost:3000/images/rolex_submariner.jpg']
+    image: '/assets/images/rolex_submariner.jpg',
+    images: ['/assets/images/rolex_submariner.jpg']
   },
   {
     id: 2,
@@ -34,8 +34,8 @@ const FALLBACK_PRODUCTS: Product[] = [
     water: '100m',
     strap: 'Oyster, flat three-piece links',
     description: 'Born to race. Features a tachymetric scale, three counters and pushers. The ultimate tool watch for those with a passion for driving and speed.',
-    image: 'http://localhost:3000/images/rolex_daytona.jpg',
-    images: ['http://localhost:3000/images/rolex_daytona.jpg']
+    image: '/assets/images/rolex_daytona.jpg',
+    images: ['/assets/images/rolex_daytona.jpg']
   },
   {
     id: 3,
@@ -50,8 +50,8 @@ const FALLBACK_PRODUCTS: Product[] = [
     water: '100m',
     strap: 'Jubilee, five-piece links',
     description: 'The classic watch of reference. Fluted bezel, Cyclops lens over the date, and a timeless design that spans eras.',
-    image: 'http://localhost:3000/images/rolex_datejust.jpg',
-    images: ['http://localhost:3000/images/rolex_datejust.jpg']
+    image: '/assets/images/rolex_datejust.jpg',
+    images: ['/assets/images/rolex_datejust.jpg']
   },
   {
     id: 4,
@@ -66,8 +66,8 @@ const FALLBACK_PRODUCTS: Product[] = [
     water: '100m',
     strap: 'Jubilee, five-piece links',
     description: 'Designed to show the time in two different time zones simultaneously. The cosmopolitan watch par excellence.',
-    image: 'http://localhost:3000/images/rolex_gmt_batman.jpg',
-    images: ['http://localhost:3000/images/rolex_gmt_batman.jpg']
+    image: '/assets/images/rolex_gmt_batman.jpg',
+    images: ['/assets/images/rolex_gmt_batman.jpg']
   },
   {
     id: 5,
@@ -109,8 +109,8 @@ const FALLBACK_PRODUCTS: Product[] = [
     water: '100m',
     strap: 'Oyster, flat three-piece links',
     description: 'Designed for land exploration and outdoor adventure. Features a 42mm Oystersteel case, bidirectional rotatable bezel, and high-legibility luminous dial.',
-    image: 'http://localhost:3000/images/rolex_land_dweller.jpg',
-    images: ['http://localhost:3000/images/rolex_land_dweller.jpg']
+    image: '/assets/images/rolex_land_dweller.jpg',
+    images: ['/assets/images/rolex_land_dweller.jpg']
   },
   {
     id: 7,
@@ -124,21 +124,21 @@ const FALLBACK_PRODUCTS: Product[] = [
     water: '30m',
     strap: 'Pink Calfskin Leather with Red Stitching',
     description: 'Audemars Piguet x Swatch Royal Pop OTTO ROSSO. A remarkable fusion of luxury watchmaking and bold pop-art design.',
-    image: 'http://localhost:3000/images/WhatsApp Image 2026-08-03 at 10.08.02 AM.jpeg',
+    image: '/assets/images/WhatsApp Image 2026-08-03 at 10.08.02 AM.jpeg',
     images: [
-      'http://localhost:3000/images/WhatsApp Image 2026-08-03 at 10.08.02 AM.jpeg',
-      'http://localhost:3000/images/WhatsApp Image 2026-08-03 at 10.08.02 AM (1).jpeg',
-      'http://localhost:3000/images/WhatsApp Image 2026-08-03 at 10.08.02 AM (2).jpeg',
-      'http://localhost:3000/images/WhatsApp Image 2026-08-03 at 10.08.03 AM.jpeg',
-      'http://localhost:3000/images/WhatsApp Image 2026-08-03 at 10.08.03 AM (1).jpeg',
-      'http://localhost:3000/images/WhatsApp Image 2026-08-03 at 10.08.04 AM.jpeg',
-      'http://localhost:3000/images/WhatsApp Image 2026-08-03 at 10.08.05 AM.jpeg',
-      'http://localhost:3000/images/WhatsApp Image 2026-08-03 at 10.08.49 AM.jpeg',
-      'http://localhost:3000/images/WhatsApp Image 2026-08-03 at 10.08.49 AM (1).jpeg',
-      'http://localhost:3000/images/WhatsApp Image 2026-08-03 at 10.08.49 AM (2).jpeg',
-      'http://localhost:3000/images/WhatsApp Image 2026-08-03 at 10.11.28 AM.jpeg',
-      'http://localhost:3000/images/WhatsApp Image 2026-08-03 at 10.11.29 AM.jpeg',
-      'http://localhost:3000/images/WhatsApp Image 2026-08-03 at 10.11.29 AM (1).jpeg'
+      '/assets/images/WhatsApp Image 2026-08-03 at 10.08.02 AM.jpeg',
+      '/assets/images/WhatsApp Image 2026-08-03 at 10.08.02 AM (1).jpeg',
+      '/assets/images/WhatsApp Image 2026-08-03 at 10.08.02 AM (2).jpeg',
+      '/assets/images/WhatsApp Image 2026-08-03 at 10.08.03 AM.jpeg',
+      '/assets/images/WhatsApp Image 2026-08-03 at 10.08.03 AM (1).jpeg',
+      '/assets/images/WhatsApp Image 2026-08-03 at 10.08.04 AM.jpeg',
+      '/assets/images/WhatsApp Image 2026-08-03 at 10.08.05 AM.jpeg',
+      '/assets/images/WhatsApp Image 2026-08-03 at 10.08.49 AM.jpeg',
+      '/assets/images/WhatsApp Image 2026-08-03 at 10.08.49 AM (1).jpeg',
+      '/assets/images/WhatsApp Image 2026-08-03 at 10.08.49 AM (2).jpeg',
+      '/assets/images/WhatsApp Image 2026-08-03 at 10.11.28 AM.jpeg',
+      '/assets/images/WhatsApp Image 2026-08-03 at 10.11.29 AM.jpeg',
+      '/assets/images/WhatsApp Image 2026-08-03 at 10.11.29 AM (1).jpeg'
     ]
   },
   {
@@ -153,8 +153,8 @@ const FALLBACK_PRODUCTS: Product[] = [
     water: '3 ATM Water Resistant',
     strap: 'Stainless Steel Bracelet',
     description: 'ساعة MINI FOCUS Original 💯 الأصلية من الموزع المعتمد. هيكل وسير ستانلس ستيل فاخر مقاوم للماء والصدأ مع ماكينة كوارتز كرونوغراف دقيقة. تأتي بالسيريال نمبر، الشنطة، البوكس، والكتالوج الأصلي مع ضمان لمدة 12 شهر ضد عيوب الصناعة.',
-    image: 'http://localhost:3000/images/mini_focus.jpg',
-    images: ['http://localhost:3000/images/mini_focus.jpg']
+    image: '/assets/images/mini_focus.jpg',
+    images: ['/assets/images/mini_focus.jpg']
   }
 ];
 
@@ -162,7 +162,7 @@ const FALLBACK_PRODUCTS: Product[] = [
   providedIn: 'root'
 })
 export class ProductService {
-  private apiUrl = 'http://localhost:3000/api';
+  private apiUrl = environment.apiUrl;
   private platformId = inject(PLATFORM_ID);
   
   private productsSignal = signal<Product[]>([]);
