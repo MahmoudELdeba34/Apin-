@@ -551,6 +551,11 @@ export class CheckoutPageComponent implements OnInit {
     this.seoService.trackPurchase(orderId, order.total);
     this.cart.clearCart();
     this.toast.show(`Payment Approved! Order ${orderId} placed successfully! 🎉`);
-    this.router.navigate(['/orders']);
+    
+    if (this.auth.user()) {
+      this.router.navigate(['/orders']);
+    } else {
+      this.router.navigate(['/track-order']);
+    }
   }
 }

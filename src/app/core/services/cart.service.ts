@@ -3,6 +3,7 @@ import { isPlatformBrowser } from '@angular/common';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { CartLine, Product, PromoCode } from '../models/models';
 import { environment } from '../../../environments/environment';
+import { AuthService } from './auth.service';
 
 const DEFAULT_PROMOS: PromoCode[] = [
   { id: 1, code: 'ALPINE20', discount: 20 },
@@ -50,7 +51,7 @@ export class CartService {
   cartTotal = computed(() => this.subtotal());
 
   discountAmount = computed(() => {
-    if (!this.appliedPromoCode() || this.discountPercentage() <= 0) return 0;
+    if (!this.auth.user() || !this.appliedPromoCode() || this.discountPercentage() <= 0) return 0;
     return (this.subtotal() * (this.discountPercentage() / 100));
   });
 
@@ -85,7 +86,13 @@ export class CartService {
     });
   }
 
+  private auth = inject(AuthService);
+
   applyPromo(code: string): { success: boolean; message: string } {
+    if (!this.auth.user()) {
+      return { success: false, message: 'You must be signed in to use promo codes' };
+    }
+
     const formatted = code.trim().toUpperCase().replace(/\s+/g, '');
     const found = this.promosSignal().find(p => p.code.trim().toUpperCase().replace(/\s+/g, '') === formatted);
     
@@ -93,7 +100,7 @@ export class CartService {
       this.appliedPromoCode.set(found.code);
       this.discountPercentage.set(found.discount);
       return { success: true, message: `${found.discount}% Discount (${found.code}) applied!` };
-    } else if (formatted === 'WELCOME20') {
+    } else if (formatted === 'WELCOME20' || formatted === 'ALPINE20') {
       this.appliedPromoCode.set('ALPINE20');
       this.discountPercentage.set(20);
       return { success: true, message: '20% ALPINE Welcome Discount applied!' };

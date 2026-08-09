@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { CartService } from '../../core/services/cart.service';
 import { ToastService } from '../../core/services/toast.service';
+import { AuthService } from '../../core/services/auth.service';
 import { WatchFaceComponent } from '../../shared/components/watch-face/watch-face.component';
 import { LucideAngularModule, Trash2, Plus, Minus, ArrowRight, ArrowLeft, ShoppingBag, Tag, Check } from 'lucide-angular';
 
@@ -392,10 +393,15 @@ import { LucideAngularModule, Trash2, Plus, Minus, ArrowRight, ArrowLeft, Shoppi
           <!-- PROMO CODE INPUT -->
           <div>
             <div style="font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--graphite); margin-bottom: 6px;">Promo Code</div>
-            <div class="promo-box">
+            <div class="promo-box" *ngIf="auth.user(); else guestPromo">
               <input type="text" [(ngModel)]="inputPromo" placeholder="ALPINE20" class="promo-input">
               <button (click)="applyPromoCode()" class="promo-btn">Apply</button>
             </div>
+            <ng-template #guestPromo>
+              <div style="font-size: 12px; color: var(--graphite); background: var(--hair); padding: 10px; border-radius: 4px;">
+                <a routerLink="/login" style="color: var(--ink); font-weight: 600;">Sign in</a> to apply your 20% discount code!
+              </div>
+            </ng-template>
           </div>
 
           <div class="summary-row">
@@ -442,7 +448,7 @@ export class CartPageComponent {
   readonly BagIcon = ShoppingBag;
   readonly TagIcon = Tag;
 
-  constructor(public cart: CartService, private toast: ToastService) {}
+  constructor(public cart: CartService, private toast: ToastService, public auth: AuthService) {}
 
   applyPromoCode() {
     if (!this.inputPromo) return;
