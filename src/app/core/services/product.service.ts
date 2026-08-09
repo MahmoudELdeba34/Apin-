@@ -185,7 +185,7 @@ export class ProductService {
   private initProducts() {
     // 1. First load from localStorage or default seed
     if (isPlatformBrowser(this.platformId)) {
-      const cached = localStorage.getItem('alpin_products');
+      const cached = localStorage.getItem('alpine_products');
       if (cached) {
         try {
           const parsed = JSON.parse(cached);
@@ -210,7 +210,7 @@ export class ProductService {
 
   private initOrders() {
     if (isPlatformBrowser(this.platformId)) {
-      const cached = localStorage.getItem('alpin_orders');
+      const cached = localStorage.getItem('alpine_orders');
       if (cached) {
         try {
           const parsed = JSON.parse(cached);
@@ -242,7 +242,7 @@ export class ProductService {
   loadOrders() {
     let token = '';
     if (isPlatformBrowser(this.platformId)) {
-      token = localStorage.getItem('alpin_token') || '';
+      token = localStorage.getItem('alpine_token') || '';
     }
     const headers = new HttpHeaders({ 'Authorization': `Bearer ${token}` });
 
@@ -328,7 +328,7 @@ export class ProductService {
 
     let token = '';
     if (isPlatformBrowser(this.platformId)) {
-      token = localStorage.getItem('alpin_token') || '';
+      token = localStorage.getItem('alpine_token') || '';
     }
     const headers = new HttpHeaders({ 'Authorization': `Bearer ${token}` });
 
@@ -344,7 +344,7 @@ export class ProductService {
 
     let token = '';
     if (isPlatformBrowser(this.platformId)) {
-      token = localStorage.getItem('alpin_token') || '';
+      token = localStorage.getItem('alpine_token') || '';
     }
     const headers = new HttpHeaders({ 'Authorization': `Bearer ${token}` });
 
@@ -357,7 +357,7 @@ export class ProductService {
   private saveProductsToStorage(products: Product[]) {
     if (isPlatformBrowser(this.platformId)) {
       try {
-        localStorage.setItem('alpin_products', JSON.stringify(products));
+        localStorage.setItem('alpine_products', JSON.stringify(products));
       } catch (e) {
         console.error(e);
       }
@@ -367,7 +367,7 @@ export class ProductService {
   private saveOrdersToStorage(orders: Order[]) {
     if (isPlatformBrowser(this.platformId)) {
       try {
-        localStorage.setItem('alpin_orders', JSON.stringify(orders));
+        localStorage.setItem('alpine_orders', JSON.stringify(orders));
       } catch (e) {
         console.error(e);
       }

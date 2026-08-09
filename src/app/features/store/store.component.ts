@@ -141,7 +141,7 @@ import { ToastService } from '../../core/services/toast.service';
       display: none !important;
     }
 
-    .alpin-grid {
+    .alpine-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
       gap: 28px;
@@ -179,10 +179,10 @@ import { ToastService } from '../../core/services/toast.service';
         background: rgba(0,0,0,0.5);
         color: #fff;
       }
-      .alpin-card img {
+      .alpine-card img {
         filter: none !important;
       }
-      .alpin-grid {
+      .alpine-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
         gap: 12px !important;
       }
@@ -215,7 +215,7 @@ import { ToastService } from '../../core/services/toast.service';
           <p class="hero-desc" style="margin-top: 20px; opacity: 0.85; line-height: 1.6; font-size: 15px; font-weight: 300;">
             Discover our curated luxury brands: Rolex, MINI FOCUS, and Limited Editions.
           </p>
-          <button class="alpin-btn-outline" style="margin-top: 28px; background: #FAFAF8; color: #0B0B0C; border: none; font-weight: 600; padding: 11px 24px; cursor: pointer; transition: opacity 0.2s ease;"
+          <button class="alpine-btn-outline" style="margin-top: 28px; background: #FAFAF8; color: #0B0B0C; border: none; font-weight: 600; padding: 11px 24px; cursor: pointer; transition: opacity 0.2s ease;"
             onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1'"
             (click)="scrollToCollection()">
             Explore Collection <lucide-icon [img]="ChevronRightIcon" [size]="15" style="vertical-align: -3px; margin-left: 6px;"></lucide-icon>
@@ -278,10 +278,10 @@ import { ToastService } from '../../core/services/toast.service';
         </div>
 
         <!-- PRODUCT GRID -->
-        <div *ngIf="filteredProducts().length > 0; else noMatches" class="alpin-grid">
+        <div *ngIf="filteredProducts().length > 0; else noMatches" class="alpine-grid">
           <div *ngFor="let p of filteredProducts()" 
                [routerLink]="['/product', p.id]"
-               class="alpin-card" 
+               class="alpine-card" 
                style="padding: 0; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--hair); background: var(--surface); transition: border-color 0.3s ease, transform 0.2s ease; cursor: pointer; position: relative;"
                onmouseover="this.style.borderColor='var(--ink)'; this.style.transform='translateY(-4px)'" 
                onmouseout="this.style.borderColor='var(--hair)'; this.style.transform='translateY(0)'">

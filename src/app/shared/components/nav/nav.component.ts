@@ -227,11 +227,11 @@ import { LucideAngularModule, LogOut, User, ShoppingBag, Heart, Menu, X, LayoutG
         <button class="mobile-hamburger-btn" (click)="mobileMenuOpen = !mobileMenuOpen">
           <lucide-icon [img]="mobileMenuOpen ? XIcon : MenuIcon" [size]="22"></lucide-icon>
         </button>
-        <a routerLink="/" (click)="mobileMenuOpen = false" class="brand-logo">ALPIN</a>
+        <a routerLink="/" (click)="mobileMenuOpen = false" class="brand-logo">ALPINE</a>
       </div>
 
       <!-- DESKTOP NAV LINKS -->
-      <div class="nav-links alpin-hide-mobile">
+      <div class="nav-links alpine-hide-mobile">
         <a routerLink="/" [routerLinkActiveOptions]="{exact: true}" routerLinkActive="active-link" class="nav-item">Collection</a>
         <a routerLink="/track-order" routerLinkActive="active-link" class="nav-item">Track Order</a>
         <a *ngIf="auth.user()" routerLink="/orders" routerLinkActive="active-link" class="nav-item">My Orders</a>
@@ -239,7 +239,7 @@ import { LucideAngularModule, LogOut, User, ShoppingBag, Heart, Menu, X, LayoutG
       </div>
 
       <!-- ACTIONS (desktop) -->
-      <div class="user-actions alpin-hide-mobile">
+      <div class="user-actions alpine-hide-mobile">
         <a routerLink="/wishlist" class="icon-link" title="Wishlist">
           <lucide-icon [img]="HeartIcon" [size]="19"></lucide-icon>
           <span *ngIf="wishlist.wishlistCount() > 0" class="badge-count badge-heart">{{ wishlist.wishlistCount() }}</span>
@@ -252,7 +252,7 @@ import { LucideAngularModule, LogOut, User, ShoppingBag, Heart, Menu, X, LayoutG
           <span style="font-size: 12px; color: var(--graphite); letter-spacing: 0.03em;">
             {{ auth.user()?.role === 'admin' ? 'Admin' : auth.user()?.name }}
           </span>
-          <button class="alpin-icon-btn" (click)="auth.logout()" title="Sign out">
+          <button class="alpine-icon-btn" (click)="auth.logout()" title="Sign out">
             <lucide-icon [img]="LogOutIcon" [size]="19"></lucide-icon>
           </button>
         </ng-container>
@@ -264,8 +264,8 @@ import { LucideAngularModule, LogOut, User, ShoppingBag, Heart, Menu, X, LayoutG
       </div>
 
       <!-- MOBILE: only cart badge shown in top bar -->
-      <div class="user-actions" style="display:flex" [class.alpin-hide-mobile]="false">
-        <a routerLink="/cart" class="icon-link alpin-show-mobile-only" title="Bag"
+      <div class="user-actions" style="display:flex" [class.alpine-hide-mobile]="false">
+        <a routerLink="/cart" class="icon-link alpine-show-mobile-only" title="Bag"
            style="display: none;"
            [style.display]="'flex'"
            [class]="'icon-link'">
@@ -282,8 +282,8 @@ import { LucideAngularModule, LogOut, User, ShoppingBag, Heart, Menu, X, LayoutG
       <a *ngIf="auth.user()?.role === 'admin'" routerLink="/admin" (click)="mobileMenuOpen = false" class="mobile-nav-link">Admin Dashboard</a>
       <div style="margin-top: auto; padding-top: 20px; border-top: 1px solid var(--hair); display: flex; justify-content: space-between; align-items: center;">
         <span style="font-size: 13px; color: var(--graphite);">{{ auth.user() ? auth.user()?.name : 'Guest User' }}</span>
-        <button *ngIf="auth.user()" (click)="auth.logout(); mobileMenuOpen = false" class="alpin-btn-outline" style="padding: 8px 16px; font-size: 11px;">Sign Out</button>
-        <a *ngIf="!auth.user()" routerLink="/login" (click)="mobileMenuOpen = false" class="alpin-btn" style="padding: 8px 16px; font-size: 11px; text-decoration: none;">Sign In (20% OFF)</a>
+        <button *ngIf="auth.user()" (click)="auth.logout(); mobileMenuOpen = false" class="alpine-btn-outline" style="padding: 8px 16px; font-size: 11px;">Sign Out</button>
+        <a *ngIf="!auth.user()" routerLink="/login" (click)="mobileMenuOpen = false" class="alpine-btn" style="padding: 8px 16px; font-size: 11px; text-decoration: none;">Sign In (20% OFF)</a>
       </div>
     </div>
 

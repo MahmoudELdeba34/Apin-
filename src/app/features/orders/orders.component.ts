@@ -215,7 +215,7 @@ import { LucideAngularModule, Package, Clock, MapPin, ArrowRight } from 'lucide-
           <lucide-icon [img]="PackageIcon" [size]="48" style="color: var(--graphite);"></lucide-icon>
           <h2 style="font-family: 'Playfair Display', serif; font-size: 26px; margin: 16px 0 8px;">No orders found</h2>
           <p style="color: var(--graphite); margin-bottom: 28px; font-size: 14px;">You haven't placed any timepiece orders yet.</p>
-          <a routerLink="/" class="alpin-btn-outline" style="text-decoration: none; padding: 12px 28px; display: inline-flex; align-items: center; gap: 8px;">
+          <a routerLink="/" class="alpine-btn-outline" style="text-decoration: none; padding: 12px 28px; display: inline-flex; align-items: center; gap: 8px;">
             Browse Collection <lucide-icon [img]="ArrowRightIcon" [size]="14"></lucide-icon>
           </a>
         </div>

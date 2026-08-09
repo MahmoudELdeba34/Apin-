@@ -45,13 +45,13 @@ export class WishlistService {
   private getHeaders(): HttpHeaders {
     let token = '';
     if (isPlatformBrowser(this.platformId)) {
-      token = localStorage.getItem('alpin_token') || '';
+      token = localStorage.getItem('alpine_token') || '';
     }
     return new HttpHeaders({ 'Authorization': `Bearer ${token}` });
   }
 
   private loadFromServer() {
-    const token = isPlatformBrowser(this.platformId) ? localStorage.getItem('alpin_token') : null;
+    const token = isPlatformBrowser(this.platformId) ? localStorage.getItem('alpine_token') : null;
     if (!token) return; // not logged in — use localStorage only
     this.http.get<string[]>(`${this.apiUrl}/wishlist`, { headers: this.getHeaders() }).subscribe({
       next: (ids) => {
@@ -67,7 +67,7 @@ export class WishlistService {
   }
 
   private addToServer(id: number | string) {
-    const token = isPlatformBrowser(this.platformId) ? localStorage.getItem('alpin_token') : null;
+    const token = isPlatformBrowser(this.platformId) ? localStorage.getItem('alpine_token') : null;
     if (!token) return;
     this.http.post(`${this.apiUrl}/wishlist`, { productId: String(id) }, { headers: this.getHeaders() }).subscribe({
       error: (err) => console.warn('Wishlist add: server error (saved locally)', err)
@@ -75,7 +75,7 @@ export class WishlistService {
   }
 
   private deleteFromServer(id: number | string) {
-    const token = isPlatformBrowser(this.platformId) ? localStorage.getItem('alpin_token') : null;
+    const token = isPlatformBrowser(this.platformId) ? localStorage.getItem('alpine_token') : null;
     if (!token) return;
     this.http.delete(`${this.apiUrl}/wishlist/${id}`, { headers: this.getHeaders() }).subscribe({
       error: (err) => console.warn('Wishlist delete: server error (removed locally)', err)
@@ -85,7 +85,7 @@ export class WishlistService {
   private loadFromStorage() {
     if (isPlatformBrowser(this.platformId)) {
       try {
-        const saved = localStorage.getItem('alpin_wishlist');
+        const saved = localStorage.getItem('alpine_wishlist');
         if (saved) {
           const parsed = JSON.parse(saved);
           if (Array.isArray(parsed)) {
@@ -101,7 +101,7 @@ export class WishlistService {
   private saveToStorage() {
     if (isPlatformBrowser(this.platformId)) {
       try {
-        localStorage.setItem('alpin_wishlist', JSON.stringify(this.wishlistIdsSignal()));
+        localStorage.setItem('alpine_wishlist', JSON.stringify(this.wishlistIdsSignal()));
       } catch (e) {
         console.error('Failed to save wishlist to localStorage', e);
       }

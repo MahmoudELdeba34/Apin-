@@ -39,7 +39,7 @@ img, video, canvas, svg {
 }
 
 /* Global Utility Classes */
-.alpin-btn {
+.alpine-btn {
   cursor: pointer;
   border: 1px solid var(--ink);
   background: var(--ink);
@@ -67,7 +67,7 @@ img, video, canvas, svg {
   }
 }
 
-.alpin-btn-outline {
+.alpine-btn-outline {
   cursor: pointer;
   border: 1px solid var(--ink);
   background: transparent;
@@ -90,7 +90,7 @@ img, video, canvas, svg {
   }
 }
 
-.alpin-input {
+.alpine-input {
   border: none;
   border-bottom: 1px solid var(--silver);
   background: transparent;
@@ -111,7 +111,7 @@ img, video, canvas, svg {
   }
 }
 
-.alpin-card {
+.alpine-card {
   border: 1px solid var(--hair);
   transition: border-color 0.2s ease, transform 0.2s ease;
   cursor: pointer;
@@ -122,7 +122,7 @@ img, video, canvas, svg {
   }
 }
 
-.alpin-navlink {
+.alpine-navlink {
   cursor: pointer;
   font-size: 13px;
   letter-spacing: 0.05em;
@@ -136,7 +136,7 @@ img, video, canvas, svg {
   }
 }
 
-.alpin-icon-btn {
+.alpine-icon-btn {
   cursor: pointer;
   background: none;
   border: none;
@@ -148,7 +148,7 @@ img, video, canvas, svg {
   border-radius: 4px;
 }
 
-.alpin-row:hover {
+.alpine-row:hover {
   background: rgba(11, 11, 12, 0.03);
 }
 
@@ -156,16 +156,16 @@ img, video, canvas, svg {
    RESPONSIVE
    ============================================================ */
 @media (max-width: 900px) {
-  .alpin-hide-tablet {
+  .alpine-hide-tablet {
     display: none !important;
   }
 }
 
 @media (max-width: 768px) {
-  .alpin-hide-mobile {
+  .alpine-hide-mobile {
     display: none !important;
   }
-  .alpin-grid {
+  .alpine-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     gap: 12px !important;
   }
@@ -205,26 +205,26 @@ img, video, canvas, svg {
   ::-webkit-scrollbar-thumb  { background: #2a2a2a; border-radius: 2px; }
 
   /* Utility overrides */
-  .alpin-btn {
+  .alpine-btn {
     background: #f0eeea;
     color: #0a0a0a;
     border-color: #f0eeea;
     &:hover { background: #d4af37; border-color: #d4af37; color: #0a0a0a; }
   }
-  .alpin-btn-outline {
+  .alpine-btn-outline {
     border-color: rgba(255,255,255,0.2);
     color: #f0eeea;
     &:hover { background: #f0eeea; color: #0a0a0a; }
   }
-  .alpin-icon-btn { color: #f0eeea; }
-  .alpin-card {
+  .alpine-icon-btn { color: #f0eeea; }
+  .alpine-card {
     &:hover { border-color: #d4af37; transform: translateY(-2px); }
   }
-  .alpin-row:hover { background: rgba(255,255,255,0.04); }
+  .alpine-row:hover { background: rgba(255,255,255,0.04); }
 }
 
 @media (max-width: 520px) {
-  .alpin-grid {
+  .alpine-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     gap: 10px !important;
   }

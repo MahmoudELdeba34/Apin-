@@ -167,7 +167,7 @@ import { environment } from '../../../environments/environment';
   template: `
     <div class="track-container">
       <h1 class="page-title">TRACK YOUR ORDER</h1>
-      <p class="page-sub">Enter your ALPIN order ID (e.g., ALP-123456) to check status & shipping timeline.</p>
+      <p class="page-sub">Enter your ALPINE order ID (e.g., ALP-123456) to check status & shipping timeline.</p>
 
       <!-- SEARCH FORM -->
       <form (ngSubmit)="trackOrder()" class="search-box-wrap">

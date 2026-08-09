@@ -25,7 +25,7 @@ import { CommonModule, isPlatformBrowser } from '@angular/common';
         />
       </ng-container>
 
-      <text x="100" y="45" text-anchor="middle" font-family="'Big Shoulders Display', sans-serif" font-weight="700" font-size="13" letter-spacing="4" [attr.fill]="fg">ALPIN</text>
+      <text x="100" y="45" text-anchor="middle" font-family="'Big Shoulders Display', sans-serif" font-weight="700" font-size="13" letter-spacing="4" [attr.fill]="fg">ALPINE</text>
       
       <line x1="100" y1="100" 
         [attr.x2]="100 + 44 * getSin(hourAngle)" 

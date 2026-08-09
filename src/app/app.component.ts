@@ -95,7 +95,7 @@ import { LucideAngularModule, Tag, Sparkles } from 'lucide-angular';
           <!-- REPEAT ITEM 1 -->
           <div class="promo-item">
             <span>🎁 CREATE AN ACCOUNT TODAY AND GET <strong style="color: #4ade80;">20% OFF</strong> YOUR FIRST ORDER!</span>
-            <span>USE CODE: <span class="badge-code">ALPIN20</span></span>
+            <span>USE CODE: <span class="badge-code">ALPINE20</span></span>
             <a routerLink="/login" class="promo-link">CLAIM 20% DISCOUNT</a>
             <span class="dot-sep">✦</span>
           </div>
@@ -109,7 +109,7 @@ import { LucideAngularModule, Tag, Sparkles } from 'lucide-angular';
           <!-- REPEAT ITEM 3 -->
           <div class="promo-item">
             <span>🎁 CREATE AN ACCOUNT TODAY AND GET <strong style="color: #4ade80;">20% OFF</strong> YOUR FIRST ORDER!</span>
-            <span>USE CODE: <span class="badge-code">ALPIN20</span></span>
+            <span>USE CODE: <span class="badge-code">ALPINE20</span></span>
             <a routerLink="/login" class="promo-link">CLAIM 20% DISCOUNT</a>
             <span class="dot-sep">✦</span>
           </div>
@@ -123,7 +123,7 @@ import { LucideAngularModule, Tag, Sparkles } from 'lucide-angular';
           <!-- REPEAT ITEM 5 FOR SEAMLESS LOOP -->
           <div class="promo-item">
             <span>🎁 CREATE AN ACCOUNT TODAY AND GET <strong style="color: #4ade80;">20% OFF</strong> YOUR FIRST ORDER!</span>
-            <span>USE CODE: <span class="badge-code">ALPIN20</span></span>
+            <span>USE CODE: <span class="badge-code">ALPINE20</span></span>
             <a routerLink="/login" class="promo-link">CLAIM 20% DISCOUNT</a>
             <span class="dot-sep">✦</span>
           </div>
@@ -137,7 +137,7 @@ import { LucideAngularModule, Tag, Sparkles } from 'lucide-angular';
         <ng-template #loggedInMarquee>
           <div class="promo-item">
             <span><lucide-icon [img]="SparklesIcon" [size]="13" style="vertical-align: -2px; margin-right: 4px; color: #facc15;"></lucide-icon> WELCOME CLUB MEMBER! YOUR <strong style="color: #4ade80;">20% DISCOUNT</strong> IS ACTIVE</span>
-            <span>CODE: <span class="badge-code">ALPIN20</span></span>
+            <span>CODE: <span class="badge-code">ALPINE20</span></span>
             <span class="dot-sep">✦</span>
           </div>
 
@@ -148,7 +148,7 @@ import { LucideAngularModule, Tag, Sparkles } from 'lucide-angular';
 
           <div class="promo-item">
             <span><lucide-icon [img]="SparklesIcon" [size]="13" style="vertical-align: -2px; margin-right: 4px; color: #facc15;"></lucide-icon> WELCOME CLUB MEMBER! YOUR <strong style="color: #4ade80;">20% DISCOUNT</strong> IS ACTIVE</span>
-            <span>CODE: <span class="badge-code">ALPIN20</span></span>
+            <span>CODE: <span class="badge-code">ALPINE20</span></span>
             <span class="dot-sep">✦</span>
           </div>
 
@@ -173,8 +173,8 @@ import { LucideAngularModule, Tag, Sparkles } from 'lucide-angular';
       font-size: 13px; color: var(--graphite); letter-spacing: 0.04em; background: var(--paper);
     ">
       <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; align-items: center;">
-        <span style="font-family: 'Playfair Display', 'Times New Roman', serif; font-weight: 700; font-size: 18px; color: var(--ink); letter-spacing: 0.1em; text-transform: uppercase;">ALPIN LUXURY TIMEPIECES</span>
-        <span>© {{ year }} ALPIN — Precision Swiss Engineering</span>
+        <span style="font-family: 'Playfair Display', 'Times New Roman', serif; font-weight: 700; font-size: 18px; color: var(--ink); letter-spacing: 0.1em; text-transform: uppercase;">ALPINE LUXURY TIMEPIECES</span>
+        <span>© {{ year }} ALPINE — Precision Swiss Engineering</span>
       </div>
 
       <!-- FUTURE COMPANY AGENCY CREDIT & PHONE -->
@@ -195,7 +195,7 @@ import { LucideAngularModule, Tag, Sparkles } from 'lucide-angular';
   `
 })
 export class AppComponent {
-  title = 'alpin';
+  title = 'alpine';
   year = new Date().getFullYear();
   readonly TagIcon = Tag;
   readonly SparklesIcon = Sparkles;

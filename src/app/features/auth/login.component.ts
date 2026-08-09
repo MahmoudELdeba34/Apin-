@@ -244,7 +244,7 @@ import { LucideAngularModule, Gift, Sparkles, CheckCircle2, User, Mail, Lock, Ey
         <!-- LEFT: LUXURY HERO BRAND PANEL -->
         <div class="hero-panel">
           <div>
-            <div class="brand-header">ALPIN</div>
+            <div class="brand-header">ALPINE</div>
             <div style="font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-top: 4px;">Swiss Luxury Timepieces</div>
           </div>
 
@@ -258,7 +258,7 @@ import { LucideAngularModule, Gift, Sparkles, CheckCircle2, User, Mail, Lock, Ey
               <span>20% Welcome Offer Active</span>
             </div>
             <p style="margin: 0; font-size: 12px; opacity: 0.85; line-height: 1.5;">
-              Create your account today and unlock <strong style="color: #ffffff;">20% OFF</strong> your first purchase with code <span class="badge-code-hero">ALPIN20</span>.
+              Create your account today and unlock <strong style="color: #ffffff;">20% OFF</strong> your first purchase with code <span class="badge-code-hero">ALPINE20</span>.
             </p>
 
             <div class="feature-list">
@@ -293,7 +293,7 @@ import { LucideAngularModule, Gift, Sparkles, CheckCircle2, User, Mail, Lock, Ey
           <!-- REGISTER FORM -->
           <div *ngIf="tab === 'register'" style="display: flex; flex-direction: column;">
             <div style="margin-bottom: 24px;">
-              <h2 style="font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 700; margin: 0 0 6px;">Join the Alpin Club</h2>
+              <h2 style="font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 700; margin: 0 0 6px;">Join the Alpine Club</h2>
               <p style="margin: 0; font-size: 13px; color: var(--graphite);">Register your account and claim your 20% welcome discount code.</p>
             </div>
 
@@ -329,7 +329,7 @@ import { LucideAngularModule, Gift, Sparkles, CheckCircle2, User, Mail, Lock, Ey
 
               <div style="background: #f0fdf4; border: 1px solid #bbf7d0; padding: 10px 14px; border-radius: 6px; font-size: 12px; color: #166534; font-weight: 600; display: flex; align-items: center; gap: 8px; margin-bottom: 20px;">
                 <lucide-icon [img]="SparklesIcon" [size]="16" style="color: #16a34a;"></lucide-icon>
-                <span>Code ALPIN20 (20% OFF) will be auto-applied!</span>
+                <span>Code ALPINE20 (20% OFF) will be auto-applied!</span>
               </div>
 
               <button type="submit" class="submit-btn" [disabled]="!rn || !re || !rp">
@@ -416,8 +416,8 @@ export class LoginComponent {
   register() {
     this.auth.register(this.rn, this.re, this.rp).subscribe({
       next: () => {
-        this.cart.applyPromo('ALPIN20');
-        this.toast.show(`Welcome ${this.rn}! Your 20% discount (ALPIN20) is activated! 🎉`);
+        this.cart.applyPromo('ALPINE20');
+        this.toast.show(`Welcome ${this.rn}! Your 20% discount (ALPINE20) is activated! 🎉`);
         this.router.navigate(['/cart']);
       },
       error: (e) => this.err = e.error?.error || 'Registration failed'
@@ -428,7 +428,7 @@ export class LoginComponent {
     this.auth.login(this.le, this.lp).subscribe({
       next: () => {
         const user = this.auth.user();
-        this.cart.applyPromo('ALPIN20');
+        this.cart.applyPromo('ALPINE20');
         if (user?.role === 'admin') {
           this.toast.show('Signed in as Admin');
           this.router.navigate(['/admin']);

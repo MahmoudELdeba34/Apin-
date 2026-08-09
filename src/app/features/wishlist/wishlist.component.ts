@@ -180,7 +180,7 @@ import { LucideAngularModule, Heart, ShoppingBag, Trash2, ArrowRight } from 'luc
           <lucide-icon [img]="HeartIcon" [size]="48" style="color: var(--graphite); margin-bottom: 16px;"></lucide-icon>
           <h2 style="font-family: 'Playfair Display', serif; font-size: 26px; margin: 0 0 8px;">Your Wishlist is Empty</h2>
           <p style="color: var(--graphite); font-size: 14px; margin-bottom: 28px;">Save your favorite luxury watches to easily find or purchase them later.</p>
-          <a routerLink="/" class="alpin-btn-outline" style="text-decoration: none; padding: 12px 28px; display: inline-flex; align-items: center; gap: 8px;">
+          <a routerLink="/" class="alpine-btn-outline" style="text-decoration: none; padding: 12px 28px; display: inline-flex; align-items: center; gap: 8px;">
             Explore Collection <lucide-icon [img]="ArrowRightIcon" [size]="14"></lucide-icon>
           </a>
         </div>

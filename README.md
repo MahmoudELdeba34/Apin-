@@ -1,4 +1,4 @@
-# 👑 ALPIN — Luxury Timepieces & Horology Store
+# 👑 ALPINE — Luxury Timepieces & Horology Store
 
 [![Angular](https://img.shields.io/badge/Angular-19.2.0-DD0031?style=for-the-badge&logo=angular&logoColor=white)](https://angular.dev/)
 [![NodeJS](https://img.shields.io/badge/Node.js-20.x-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
@@ -7,7 +7,7 @@
 [![Vercel](https://img.shields.io/badge/Vercel-Deployed-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://vercel.com/)
 [![License](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](LICENSE)
 
-**Alpin** is a state-of-the-art, high-end e-commerce platform crafted for luxury wristwatches and horological masterpieces. Built with a sleek **Minimalist Monochrome Aesthetics (Black & White)**, real-time security validation, convertible product package configurators, and 100% full-stack Vercel serverless readiness.
+**Alpine** is a state-of-the-art, high-end e-commerce platform crafted for luxury wristwatches and horological masterpieces. Built with a sleek **Minimalist Monochrome Aesthetics (Black & White)**, real-time security validation, convertible product package configurators, and 100% full-stack Vercel serverless readiness.
 
 ---
 
@@ -42,7 +42,7 @@
 - **Interactive Card Engine**: Instant brand auto-detection (`VISA`, `MASTERCARD`, `MEEZA`), real-time formatting, and 3D Secure SMS OTP Verification Modal.
 
 ### 📢 5. Continuous 360° Infinite Marquee Ticker
-- Top announcement bar powered by smooth CSS keyframe animations featuring promo code **`ALPIN20`** (20% Off), Swiss warranty guarantees, and express shipping perks with hover-pause functionality.
+- Top announcement bar powered by smooth CSS keyframe animations featuring promo code **`ALPINE20`** (20% Off), Swiss warranty guarantees, and express shipping perks with hover-pause functionality.
 
 ---
 
@@ -69,8 +69,8 @@
 
 1. **Clone repository**:
    ```bash
-   git clone https://github.com/your-username/alpin.git
-   cd alpin
+   git clone https://github.com/your-username/alpine.git
+   cd alpine
    ```
 
 2. **Install dependencies**:
@@ -89,9 +89,9 @@
 
 ## 🔑 Admin Credentials & Promo Codes
 
-- **Admin Login Email**: `admin@alpin.com`
+- **Admin Login Email**: `admin@alpine.com`
 - **Admin Password**: `admin123`
-- **Promo Code**: `ALPIN20` (Grants 20% Instant Discount)
+- **Promo Code**: `ALPINE20` (Grants 20% Instant Discount)
 
 ---
 
@@ -106,8 +106,8 @@ This repository is configured out-of-the-box for **Vercel**:
 ### Option 2: Docker Container Deployment
 Build and run with Docker:
 ```bash
-docker build -t alpin-store .
-docker run -p 3000:3000 alpin-store
+docker build -t alpine-store .
+docker run -p 3000:3000 alpine-store
 ```
 
 ---
@@ -118,5 +118,5 @@ Distributed under the **MIT License**. See `LICENSE` for more information.
 ---
 
 <p center>
-  Crafted with ❤️ for <strong>Alpin Luxury Timepieces</strong>
+  Crafted with ❤️ for <strong>Alpine Luxury Timepieces</strong>
 </p>

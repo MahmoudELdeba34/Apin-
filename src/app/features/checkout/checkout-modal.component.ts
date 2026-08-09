@@ -21,18 +21,18 @@ import { Order } from '../../core/models/models';
         
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
           <h3 style="font-family: 'Big Shoulders Display', sans-serif; font-size: 24px; margin: 0;">CHECKOUT</h3>
-          <button class="alpin-icon-btn" (click)="close.emit()">
+          <button class="alpine-icon-btn" (click)="close.emit()">
             <lucide-icon [img]="XIcon" [size]="20"></lucide-icon>
           </button>
         </div>
         
         <form #f="ngForm" (ngSubmit)="placeOrder()" style="display: flex; flex-direction: column; gap: 16px;">
-          <input name="name" [(ngModel)]="form.name" required class="alpin-input" placeholder="Full name" />
-          <input name="email" [(ngModel)]="form.email" required type="email" class="alpin-input" placeholder="Email" />
-          <input name="address" [(ngModel)]="form.address" required class="alpin-input" placeholder="Shipping address" />
+          <input name="name" [(ngModel)]="form.name" required class="alpine-input" placeholder="Full name" />
+          <input name="email" [(ngModel)]="form.email" required type="email" class="alpine-input" placeholder="Email" />
+          <input name="address" [(ngModel)]="form.address" required class="alpine-input" placeholder="Shipping address" />
           <div style="display: flex; gap: 16px;">
-            <input name="city" [(ngModel)]="form.city" required class="alpin-input" placeholder="City" />
-            <input name="phone" [(ngModel)]="form.phone" required class="alpin-input" placeholder="Phone" />
+            <input name="city" [(ngModel)]="form.city" required class="alpine-input" placeholder="City" />
+            <input name="phone" [(ngModel)]="form.phone" required class="alpine-input" placeholder="Phone" />
           </div>
           
           <div style="display: flex; justify-content: space-between; margin: 26px 0; font-size: 15px;">
@@ -41,7 +41,7 @@ import { Order } from '../../core/models/models';
           </div>
           
           <p style="font-size: 11px; color: var(--graphite); margin-bottom: 16px;">Demo checkout — no real payment is processed.</p>
-          <button type="submit" class="alpin-btn" style="width: 100%;" [disabled]="!f.valid">Place Order</button>
+          <button type="submit" class="alpine-btn" style="width: 100%;" [disabled]="!f.valid">Place Order</button>
         </form>
       </div>
     </div>
@@ -59,7 +59,7 @@ import { Order } from '../../core/models/models';
         <h3 style="font-family: 'Big Shoulders Display', sans-serif; font-size: 26px; margin: 0 0 8px;">ORDER CONFIRMED</h3>
         <p style="font-size: 13px; color: var(--graphite); margin-bottom: 4px;">Order {{ orderDone.id }}</p>
         <p style="font-size: 13px; color: var(--graphite); margin-bottom: 24px;">{{ orderDone.items.length }} item(s) · {{ orderDone.total | number:'1.0-0' }} ج.م</p>
-        <button class="alpin-btn" (click)="close.emit()">Continue Browsing</button>
+        <button class="alpine-btn" (click)="close.emit()">Continue Browsing</button>
       </div>
     </div>
   `

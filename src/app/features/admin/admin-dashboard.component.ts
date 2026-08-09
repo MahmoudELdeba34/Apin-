@@ -27,16 +27,16 @@ import { LucideAngularModule, Plus, Pencil, Trash2, X, Tag, Percent } from 'luci
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; flex-wrap: wrap; gap: 16px;">
         <h2 style="font-family: 'Big Shoulders Display', sans-serif; font-size: 28px; margin: 0;">ADMIN DASHBOARD</h2>
         <div style="display: flex; gap: 24px;">
-          <div class="alpin-navlink" [style.opacity]="tab === 'products' ? 1 : 0.4" (click)="tab = 'products'">Products</div>
-          <div class="alpin-navlink" [style.opacity]="tab === 'orders' ? 1 : 0.4" (click)="tab = 'orders'">Orders</div>
-          <div class="alpin-navlink" [style.opacity]="tab === 'promos' ? 1 : 0.4" (click)="tab = 'promos'">Promo Codes</div>
+          <div class="alpine-navlink" [style.opacity]="tab === 'products' ? 1 : 0.4" (click)="tab = 'products'">Products</div>
+          <div class="alpine-navlink" [style.opacity]="tab === 'orders' ? 1 : 0.4" (click)="tab = 'orders'">Orders</div>
+          <div class="alpine-navlink" [style.opacity]="tab === 'promos' ? 1 : 0.4" (click)="tab = 'promos'">Promo Codes</div>
         </div>
       </div>
 
       <!-- PRODUCTS TAB -->
       <div *ngIf="tab === 'products'">
         <div style="display: flex; justify-content: flex-end; margin-bottom: 16px;">
-          <button class="alpin-btn" (click)="openForm('new')">
+          <button class="alpine-btn" (click)="openForm('new')">
             <lucide-icon [img]="PlusIcon" [size]="13" style="vertical-align: -2px; margin-right: 6px;"></lucide-icon>Add Product
           </button>
         </div>
@@ -53,15 +53,15 @@ import { LucideAngularModule, Plus, Pencil, Trash2, X, Tag, Percent } from 'luci
               </tr>
             </thead>
             <tbody>
-              <tr *ngFor="let p of products()" class="alpin-row" style="border-bottom: 1px solid var(--hair);">
+              <tr *ngFor="let p of products()" class="alpine-row" style="border-bottom: 1px solid var(--hair);">
                 <td style="padding: 12px 16px; font-weight: 600;">{{ p.name }}</td>
                 <td>{{ p.collection }}</td>
                 <td style="font-family: 'JetBrains Mono', monospace;">{{ p.price | number:'1.0-0' }} ج.م</td>
                 <td [style.color]="p.stock === 0 ? '#B4322A' : 'inherit'">{{ p.stock }}</td>
                 <td style="padding: 12px 16px;">
                   <div style="display: flex; gap: 10px; justify-content: flex-end;">
-                    <button class="alpin-icon-btn" (click)="openForm(p)"><lucide-icon [img]="PencilIcon" [size]="15"></lucide-icon></button>
-                    <button class="alpin-icon-btn" (click)="deleteProduct(p.id)"><lucide-icon [img]="Trash2Icon" [size]="15"></lucide-icon></button>
+                    <button class="alpine-icon-btn" (click)="openForm(p)"><lucide-icon [img]="PencilIcon" [size]="15"></lucide-icon></button>
+                    <button class="alpine-icon-btn" (click)="deleteProduct(p.id)"><lucide-icon [img]="Trash2Icon" [size]="15"></lucide-icon></button>
                   </div>
                 </td>
               </tr>
@@ -108,15 +108,15 @@ import { LucideAngularModule, Plus, Pencil, Trash2, X, Tag, Percent } from 'luci
           <form (ngSubmit)="createPromo()" style="display: flex; flex-direction: column; gap: 14px;">
             <div>
               <label style="font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--graphite); display: block; margin-bottom: 4px;">Promo Code Name</label>
-              <input [(ngModel)]="newCode" name="newCode" placeholder="e.g. SUMMER30" required class="alpin-input" style="text-transform: uppercase;" />
+              <input [(ngModel)]="newCode" name="newCode" placeholder="e.g. SUMMER30" required class="alpine-input" style="text-transform: uppercase;" />
             </div>
 
             <div>
               <label style="font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--graphite); display: block; margin-bottom: 4px;">Discount Percentage (%)</label>
-              <input [(ngModel)]="newDiscount" name="newDiscount" type="number" min="1" max="99" placeholder="e.g. 30" required class="alpin-input" />
+              <input [(ngModel)]="newDiscount" name="newDiscount" type="number" min="1" max="99" placeholder="e.g. 30" required class="alpine-input" />
             </div>
 
-            <button type="submit" class="alpin-btn" [disabled]="!newCode || !newDiscount" style="margin-top: 8px;">
+            <button type="submit" class="alpine-btn" [disabled]="!newCode || !newDiscount" style="margin-top: 8px;">
               <lucide-icon [img]="PlusIcon" [size]="14" style="vertical-align: -2px; margin-right: 6px;"></lucide-icon> Create Promo Code
             </button>
           </form>
@@ -134,7 +134,7 @@ import { LucideAngularModule, Plus, Pencil, Trash2, X, Tag, Percent } from 'luci
               </tr>
             </thead>
             <tbody>
-              <tr *ngFor="let p of promoCodes()" class="alpin-row" style="border-bottom: 1px solid var(--hair);">
+              <tr *ngFor="let p of promoCodes()" class="alpine-row" style="border-bottom: 1px solid var(--hair);">
                 <td style="padding: 12px 16px;">
                   <span class="badge-code">{{ p.code }}</span>
                 </td>
@@ -145,7 +145,7 @@ import { LucideAngularModule, Plus, Pencil, Trash2, X, Tag, Percent } from 'luci
                   <span style="font-size: 11px; color: #166534; font-weight: 600; text-transform: uppercase;">ACTIVE</span>
                 </td>
                 <td style="padding: 12px 16px; text-align: right;">
-                  <button class="alpin-icon-btn" (click)="deletePromo(p.id)" title="Delete promo code">
+                  <button class="alpine-icon-btn" (click)="deletePromo(p.id)" title="Delete promo code">
                     <lucide-icon [img]="Trash2Icon" [size]="15"></lucide-icon>
                   </button>
                 </td>
@@ -164,34 +164,34 @@ import { LucideAngularModule, Plus, Pencil, Trash2, X, Tag, Percent } from 'luci
           
           <div style="display: flex; justify-content: space-between; margin-bottom: 24px;">
             <h3 style="font-family: 'Big Shoulders Display', sans-serif; font-size: 22px; margin: 0;">{{ form.id ? 'EDIT PRODUCT' : 'ADD PRODUCT' }}</h3>
-            <button class="alpin-icon-btn" (click)="editing = null">
+            <button class="alpine-icon-btn" (click)="editing = null">
               <lucide-icon [img]="XIcon" [size]="20"></lucide-icon>
             </button>
           </div>
           
           <form #pf="ngForm" (ngSubmit)="saveProduct()" style="display: flex; flex-direction: column; gap: 16px;">
-            <input name="name" [(ngModel)]="form.name" required class="alpin-input" placeholder="Name" />
-            <select name="collection" [(ngModel)]="form.collection" required class="alpin-input">
+            <input name="name" [(ngModel)]="form.name" required class="alpine-input" placeholder="Name" />
+            <select name="collection" [(ngModel)]="form.collection" required class="alpine-input">
               <option *ngFor="let c of collections" [value]="c">{{ c }}</option>
             </select>
             <div style="display: flex; gap: 16px;">
-              <input name="price" [(ngModel)]="form.price" required type="number" class="alpin-input" placeholder="Price (ج.م)" />
-              <input name="stock" [(ngModel)]="form.stock" required type="number" class="alpin-input" placeholder="Stock" />
+              <input name="price" [(ngModel)]="form.price" required type="number" class="alpine-input" placeholder="Price (ج.م)" />
+              <input name="stock" [(ngModel)]="form.stock" required type="number" class="alpine-input" placeholder="Stock" />
             </div>
             <div style="display: flex; gap: 16px;">
-              <input name="caseSize" [(ngModel)]="form.caseSize" required class="alpin-input" placeholder="Case (e.g. 40mm Steel)" />
-              <input name="movement" [(ngModel)]="form.movement" required class="alpin-input" placeholder="Movement" />
+              <input name="caseSize" [(ngModel)]="form.caseSize" required class="alpine-input" placeholder="Case (e.g. 40mm Steel)" />
+              <input name="movement" [(ngModel)]="form.movement" required class="alpine-input" placeholder="Movement" />
             </div>
             <div style="display: flex; gap: 16px;">
-              <input name="water" [(ngModel)]="form.water" required class="alpin-input" placeholder="Water resistance" />
-              <input name="strap" [(ngModel)]="form.strap" required class="alpin-input" placeholder="Strap" />
+              <input name="water" [(ngModel)]="form.water" required class="alpine-input" placeholder="Water resistance" />
+              <input name="strap" [(ngModel)]="form.strap" required class="alpine-input" placeholder="Strap" />
             </div>
-            <input name="image" [(ngModel)]="form.image" class="alpin-input" placeholder="Image URL (e.g. Unsplash link)" />
-            <textarea name="description" [(ngModel)]="form.description" required class="alpin-input" placeholder="Description" rows="3" style="resize: vertical;"></textarea>
+            <input name="image" [(ngModel)]="form.image" class="alpine-input" placeholder="Image URL (e.g. Unsplash link)" />
+            <textarea name="description" [(ngModel)]="form.description" required class="alpine-input" placeholder="Description" rows="3" style="resize: vertical;"></textarea>
             
             <div style="display: flex; gap: 12px; margin-top: 26px;">
-              <button type="button" class="alpin-btn-outline" style="flex: 1;" (click)="editing = null">Cancel</button>
-              <button type="submit" class="alpin-btn" style="flex: 1;" [disabled]="!pf.valid">Save</button>
+              <button type="button" class="alpine-btn-outline" style="flex: 1;" (click)="editing = null">Cancel</button>
+              <button type="submit" class="alpine-btn" style="flex: 1;" [disabled]="!pf.valid">Save</button>
             </div>
           </form>
           

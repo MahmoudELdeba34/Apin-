@@ -3,7 +3,7 @@
   "version": 1,
   "newProjectRoot": "projects",
   "projects": {
-    "alpin": {
+    "alpine": {
       "projectType": "application",
       "schematics": {
         "@schematics/angular:component": {
@@ -17,7 +17,7 @@
         "build": {
           "builder": "@angular-devkit/build-angular:application",
           "options": {
-            "outputPath": "dist/alpin",
+            "outputPath": "dist/alpine",
             "index": "src/index.html",
             "browser": "src/main.ts",
             "polyfills": [
@@ -69,10 +69,10 @@
           "builder": "@angular-devkit/build-angular:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "alpin:build:production"
+              "buildTarget": "alpine:build:production"
             },
             "development": {
-              "buildTarget": "alpin:build:development"
+              "buildTarget": "alpine:build:development"
             }
           },
           "defaultConfiguration": "development"

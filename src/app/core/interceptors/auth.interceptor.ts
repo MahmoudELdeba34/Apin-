@@ -5,7 +5,7 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
   let token = null;
   // Check if window is defined for SSR compatibility
   if (typeof window !== 'undefined') {
-    token = localStorage.getItem('alpin_token');
+    token = localStorage.getItem('alpine_token');
   }
   
   if (token) {

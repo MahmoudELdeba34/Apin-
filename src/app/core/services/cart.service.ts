@@ -5,8 +5,8 @@ import { CartLine, Product, PromoCode } from '../models/models';
 import { environment } from '../../../environments/environment';
 
 const DEFAULT_PROMOS: PromoCode[] = [
-  { id: 1, code: 'ALPIN20', discount: 20 },
-  { id: 2, code: 'ALPIN10', discount: 10 },
+  { id: 1, code: 'ALPINE20', discount: 20 },
+  { id: 2, code: 'ALPINE10', discount: 10 },
   { id: 3, code: 'VIP50', discount: 50 }
 ];
 
@@ -24,7 +24,7 @@ export class CartService {
   isCartOpen = signal(false);
   isCheckoutOpen = signal(false);
 
-  appliedPromoCode = signal<string>('ALPIN20');
+  appliedPromoCode = signal<string>('ALPINE20');
   discountPercentage = signal<number>(20);
 
   constructor() {
@@ -69,7 +69,7 @@ export class CartService {
       error: () => {
         console.warn('Backend API unreachable, using cached promo codes');
         if (isPlatformBrowser(this.platformId)) {
-          const cached = localStorage.getItem('alpin_promos');
+          const cached = localStorage.getItem('alpine_promos');
           if (cached) {
             try {
               const parsed = JSON.parse(cached);
@@ -94,9 +94,9 @@ export class CartService {
       this.discountPercentage.set(found.discount);
       return { success: true, message: `${found.discount}% Discount (${found.code}) applied!` };
     } else if (formatted === 'WELCOME20') {
-      this.appliedPromoCode.set('ALPIN20');
+      this.appliedPromoCode.set('ALPINE20');
       this.discountPercentage.set(20);
-      return { success: true, message: '20% ALPIN Welcome Discount applied!' };
+      return { success: true, message: '20% ALPINE Welcome Discount applied!' };
     } else {
       return { success: false, message: 'Invalid or expired promo code' };
     }
@@ -106,7 +106,7 @@ export class CartService {
     const formattedCode = code.trim().toUpperCase().replace(/\s+/g, '');
     let token = '';
     if (isPlatformBrowser(this.platformId)) {
-      token = localStorage.getItem('alpin_token') || '';
+      token = localStorage.getItem('alpine_token') || '';
     }
     const headers = new HttpHeaders({ 'Authorization': `Bearer ${token}` });
 
@@ -127,7 +127,7 @@ export class CartService {
   deletePromoCode(id: number | string) {
     let token = '';
     if (isPlatformBrowser(this.platformId)) {
-      token = localStorage.getItem('alpin_token') || '';
+      token = localStorage.getItem('alpine_token') || '';
     }
     const headers = new HttpHeaders({ 'Authorization': `Bearer ${token}` });
 
@@ -152,13 +152,13 @@ export class CartService {
   private getHeaders(): HttpHeaders {
     let token = '';
     if (isPlatformBrowser(this.platformId)) {
-      token = localStorage.getItem('alpin_token') || '';
+      token = localStorage.getItem('alpine_token') || '';
     }
     return new HttpHeaders({ 'Authorization': `Bearer ${token}` });
   }
 
   loadCartFromServer() {
-    const token = isPlatformBrowser(this.platformId) ? localStorage.getItem('alpin_token') : null;
+    const token = isPlatformBrowser(this.platformId) ? localStorage.getItem('alpine_token') : null;
     if (!token) return; // not logged in
     this.http.get<{ productId: string; qty: number }[]>(`${this.apiUrl}/cart`, { headers: this.getHeaders() }).subscribe({
       next: (rows) => {
@@ -183,7 +183,7 @@ export class CartService {
   private loadFromStorage() {
     if (isPlatformBrowser(this.platformId)) {
       try {
-        const saved = localStorage.getItem('alpin_cart');
+        const saved = localStorage.getItem('alpine_cart');
         if (saved) {
           const parsed = JSON.parse(saved);
           if (Array.isArray(parsed)) {
@@ -199,7 +199,7 @@ export class CartService {
   private saveToStorage() {
     if (isPlatformBrowser(this.platformId)) {
       try {
-        localStorage.setItem('alpin_cart', JSON.stringify(this.cartSignal()));
+        localStorage.setItem('alpine_cart', JSON.stringify(this.cartSignal()));
       } catch (e) {
         console.error('Failed to save cart to localStorage', e);
       }
@@ -209,7 +209,7 @@ export class CartService {
   private savePromosToStorage(promos: PromoCode[]) {
     if (isPlatformBrowser(this.platformId)) {
       try {
-        localStorage.setItem('alpin_promos', JSON.stringify(promos));
+        localStorage.setItem('alpine_promos', JSON.stringify(promos));
       } catch (e) {
         console.error(e);
       }

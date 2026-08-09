@@ -612,10 +612,10 @@ import {
               </div>
             </div>
 
-            <input [(ngModel)]="reviewerName" name="reviewerName" placeholder="Your Name" required class="alpin-input">
-            <textarea [(ngModel)]="reviewComment" name="reviewComment" placeholder="Share your experience with this timepiece..." required class="alpin-input" rows="3" style="resize: vertical;"></textarea>
+            <input [(ngModel)]="reviewerName" name="reviewerName" placeholder="Your Name" required class="alpine-input">
+            <textarea [(ngModel)]="reviewComment" name="reviewComment" placeholder="Share your experience with this timepiece..." required class="alpine-input" rows="3" style="resize: vertical;"></textarea>
 
-            <button type="submit" class="alpin-btn" [disabled]="!reviewerName || !reviewComment" style="align-self: flex-start;">
+            <button type="submit" class="alpine-btn" [disabled]="!reviewerName || !reviewComment" style="align-self: flex-start;">
               <lucide-icon [img]="SendIcon" [size]="14" style="margin-right: 6px;"></lucide-icon> Submit Review
             </button>
           </form>
@@ -644,7 +644,7 @@ import {
         <div style="padding: 100px 0; text-align: center;">
           <h2 style="font-family: 'Playfair Display', serif; font-size: 28px; margin-bottom: 16px;">Watch Timepiece Not Found</h2>
           <p style="color: var(--graphite); margin-bottom: 32px;">The timepiece you are looking for does not exist or may have been removed.</p>
-          <a routerLink="/" class="alpin-btn-outline" style="text-decoration: none; padding: 12px 24px;">Return to Collection</a>
+          <a routerLink="/" class="alpine-btn-outline" style="text-decoration: none; padding: 12px 24px;">Return to Collection</a>
         </div>
       </ng-template>
     </div>

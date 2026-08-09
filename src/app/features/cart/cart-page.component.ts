@@ -393,7 +393,7 @@ import { LucideAngularModule, Trash2, Plus, Minus, ArrowRight, ArrowLeft, Shoppi
           <div>
             <div style="font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--graphite); margin-bottom: 6px;">Promo Code</div>
             <div class="promo-box">
-              <input type="text" [(ngModel)]="inputPromo" placeholder="ALPIN20" class="promo-input">
+              <input type="text" [(ngModel)]="inputPromo" placeholder="ALPINE20" class="promo-input">
               <button (click)="applyPromoCode()" class="promo-btn">Apply</button>
             </div>
           </div>
@@ -432,7 +432,7 @@ import { LucideAngularModule, Trash2, Plus, Minus, ArrowRight, ArrowLeft, Shoppi
   `
 })
 export class CartPageComponent {
-  inputPromo = 'ALPIN20';
+  inputPromo = 'ALPINE20';
 
   readonly TrashIcon = Trash2;
   readonly PlusIcon = Plus;

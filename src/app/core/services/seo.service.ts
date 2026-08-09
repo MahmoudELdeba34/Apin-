@@ -12,7 +12,7 @@ export class SeoService {
   private metaService = inject(Meta);
 
   setPageSeo(title: string, description: string, image?: string) {
-    const fullTitle = `${title} | Alpin Luxury Timepieces`;
+    const fullTitle = `${title} | Alpine Luxury Timepieces`;
     this.titleService.setTitle(fullTitle);
 
     this.metaService.updateTag({ name: 'description', content: description });

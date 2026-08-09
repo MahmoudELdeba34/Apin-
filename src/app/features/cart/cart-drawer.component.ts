@@ -20,7 +20,7 @@ import { LucideAngularModule, X, Plus, Minus, Trash2 } from 'lucide-angular';
         
         <div style="display: flex; justify-content: space-between; align-items: center; padding: 22px 24px; border-bottom: 1px solid var(--hair);">
           <h3 style="font-family: 'Big Shoulders Display', sans-serif; font-size: 20px; letter-spacing: 0.04em; margin: 0;">YOUR BAG</h3>
-          <button class="alpin-icon-btn" (click)="close.emit()">
+          <button class="alpine-icon-btn" (click)="close.emit()">
             <lucide-icon [img]="XIcon" [size]="20"></lucide-icon>
           </button>
         </div>
@@ -37,15 +37,15 @@ import { LucideAngularModule, X, Plus, Minus, Trash2 } from 'lucide-angular';
               </div>
               <div style="display: flex; align-items: center; gap: 10px;">
                 <div style="display: flex; align-items: center; border: 1px solid var(--silver);">
-                  <button class="alpin-icon-btn" (click)="cart.updateQty(l.id, l.qty - 1)" style="padding: 4px 8px;">
+                  <button class="alpine-icon-btn" (click)="cart.updateQty(l.id, l.qty - 1)" style="padding: 4px 8px;">
                     <lucide-icon [img]="MinusIcon" [size]="12"></lucide-icon>
                   </button>
                   <span style="width: 22px; text-align: center; font-size: 12px; font-family: 'JetBrains Mono', monospace;">{{ l.qty }}</span>
-                  <button class="alpin-icon-btn" (click)="cart.updateQty(l.id, l.qty + 1)" style="padding: 4px 8px;">
+                  <button class="alpine-icon-btn" (click)="cart.updateQty(l.id, l.qty + 1)" style="padding: 4px 8px;">
                     <lucide-icon [img]="PlusIcon" [size]="12"></lucide-icon>
                   </button>
                 </div>
-                <button class="alpin-icon-btn" (click)="cart.removeFromCart(l.id)">
+                <button class="alpine-icon-btn" (click)="cart.removeFromCart(l.id)">
                   <lucide-icon [img]="Trash2Icon" [size]="14"></lucide-icon>
                 </button>
               </div>
@@ -58,7 +58,7 @@ import { LucideAngularModule, X, Plus, Minus, Trash2 } from 'lucide-angular';
             <span>Subtotal</span>
             <span style="font-family: 'JetBrains Mono', monospace;">{{ cart.cartTotal() | number:'1.0-0' }} ج.م</span>
           </div>
-          <button class="alpin-btn" style="width: 100%;" (click)="checkout.emit()">Checkout</button>
+          <button class="alpine-btn" style="width: 100%;" (click)="checkout.emit()">Checkout</button>
         </div>
         
       </div>

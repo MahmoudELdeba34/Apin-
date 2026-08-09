@@ -376,7 +376,7 @@ import { LucideAngularModule, ArrowLeft, ShieldCheck, Lock, AlertCircle, CheckCi
             <div style="background: #f0fdf4; border: 1px solid #bbf7d0; padding: 14px 16px; margin-top: 36px; margin-bottom: 24px; border-radius: 4px; display: flex; align-items: flex-start; gap: 10px;">
               <lucide-icon [img]="CheckCircleIcon" [size]="18" style="color: #16a34a; flex-shrink: 0; margin-top: 1px;"></lucide-icon>
               <div style="font-size: 12px; color: #166534; line-height: 1.5;">
-                <strong>الدفع عند الاستلام — Cash on Delivery:</strong> يمكنك فتح ومعاينة ساعتك الـ <strong>ALPIN</strong> والتأكد من الجودة والمواصفات عند وصول المندوب قبل دفع أي مبلغ.
+                <strong>الدفع عند الاستلام — Cash on Delivery:</strong> يمكنك فتح ومعاينة ساعتك الـ <strong>ALPINE</strong> والتأكد من الجودة والمواصفات عند وصول المندوب قبل دفع أي مبلغ.
               </div>
             </div>
 

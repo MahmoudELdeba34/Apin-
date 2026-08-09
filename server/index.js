@@ -11,9 +11,9 @@ app.use(express.json());
 
 // Serve product images from Angular public folder
 const publicDir = path.resolve(__dirname, '../public');
-app.use('/images', express.static(publicDir));
+app.use(express.static(publicDir));
 
-const JWT_SECRET = 'super-secret-alpin-key-replace-in-prod';
+const JWT_SECRET = 'super-secret-alpine-key-replace-in-prod';
 
 const fs = require('fs');
 let dbPath = path.resolve(__dirname, 'database.sqlite');
@@ -40,11 +40,11 @@ const db = new sqlite3.Database(dbPath, (err) => {
       name TEXT, email TEXT UNIQUE, password TEXT, role TEXT
     )`, (err) => {
       if (err) console.error(err);
-      db.get('SELECT * FROM users WHERE email = ?', ['admin@alpin.com'], async (err, row) => {
+      db.get('SELECT * FROM users WHERE email = ?', ['admin@alpine.com'], async (err, row) => {
         if (!row) {
           const hashed = await bcrypt.hash('admin123', 10);
           db.run('INSERT INTO users (name, email, password, role) VALUES (?, ?, ?, ?)',
-            ['Admin', 'admin@alpin.com', hashed, 'admin']);
+            ['Admin', 'admin@alpine.com', hashed, 'admin']);
         }
       });
     });
@@ -147,8 +147,8 @@ const db = new sqlite3.Database(dbPath, (err) => {
       if (err) console.error(err);
       db.get('SELECT COUNT(*) as count FROM promocodes', (err, row) => {
         if (row && row.count === 0) {
-          db.run('INSERT INTO promocodes (code, discount) VALUES (?, ?)', ['ALPIN20', 20]);
-          db.run('INSERT INTO promocodes (code, discount) VALUES (?, ?)', ['ALPIN10', 10]);
+          db.run('INSERT INTO promocodes (code, discount) VALUES (?, ?)', ['ALPINE20', 20]);
+          db.run('INSERT INTO promocodes (code, discount) VALUES (?, ?)', ['ALPINE10', 10]);
           db.run('INSERT INTO promocodes (code, discount) VALUES (?, ?)', ['VIP50', 50]);
           console.log('Promocodes seeded');
         }
@@ -306,7 +306,7 @@ app.get('/api/orders', authenticateToken, (req, res) => {
   });
 });
 
-app.post('/api/orders', authenticateToken, (req, res) => {
+app.post('/api/orders', (req, res) => {
   const { id, date, customer, items, total, status } = req.body;
   
   if (!customer || !customer.name || customer.name.trim().length < 3) {
