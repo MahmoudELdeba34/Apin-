@@ -208,35 +208,47 @@ const requireAdmin = (req, res, next) => {
   else res.sendStatus(403);
 };
 
-app.post('/api/auth/register', async (req, res) => {
-  const { name, email, password } = req.body;
-  if (!name || name.trim().length < 3) return res.status(400).json({ error: 'Please enter a valid full name (at least 3 characters)' });
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  if (!email || !emailRegex.test(email.trim())) return res.status(400).json({ error: 'Please enter a valid email address' });
-  if (!password || password.length < 6) return res.status(400).json({ error: 'Password must be at least 6 characters long' });
+app.post('/api/auth/register', async (req, res, next) => {
+  try {
+    const { name, email, password } = req.body;
+    if (!name || name.trim().length < 3) return res.status(400).json({ error: 'Please enter a valid full name (at least 3 characters)' });
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!email || !emailRegex.test(email.trim())) return res.status(400).json({ error: 'Please enter a valid email address' });
+    if (!password || password.length < 6) return res.status(400).json({ error: 'Password must be at least 6 characters long' });
 
-  const hashed = await bcrypt.hash(password, 10);
-  db.run('INSERT INTO users (name, email, password, role) VALUES (?, ?, ?, ?)',
-    [name.trim(), email.trim(), hashed, 'customer'], function(err) {
-      if (err) {
-        if (err.message.includes('UNIQUE')) return res.status(400).json({ error: 'Email already exists' });
-        return res.status(500).json({ error: err.message });
-      }
-      const token = jwt.sign({ id: this.lastID, name, email, role: 'customer' }, JWT_SECRET, { expiresIn: '7d' });
-      res.json({ token });
-    });
+    const hashed = await bcrypt.hash(password, 10);
+    db.run('INSERT INTO users (name, email, password, role) VALUES (?, ?, ?, ?)',
+      [name.trim(), email.trim(), hashed, 'customer'], function(err) {
+        if (err) {
+          if (err.message.includes('UNIQUE')) return res.status(400).json({ error: 'Email already exists' });
+          return res.status(500).json({ error: err.message });
+        }
+        const token = jwt.sign({ id: this.lastID, name, email, role: 'customer' }, JWT_SECRET, { expiresIn: '7d' });
+        res.json({ token });
+      });
+  } catch (err) {
+    next(err);
+  }
 });
 
-app.post('/api/auth/login', (req, res) => {
-  const { email, password } = req.body;
-  db.get('SELECT * FROM users WHERE email = ?', [email], async (err, user) => {
-    if (err) return res.status(500).json({ error: err.message });
-    if (!user) return res.status(401).json({ error: 'Invalid credentials' });
-    const valid = await bcrypt.compare(password, user.password);
-    if (!valid) return res.status(401).json({ error: 'Invalid credentials' });
-    const token = jwt.sign({ id: user.id, name: user.name, email: user.email, role: user.role }, JWT_SECRET, { expiresIn: '7d' });
-    res.json({ token });
-  });
+app.post('/api/auth/login', async (req, res, next) => {
+  try {
+    const { email, password } = req.body;
+    db.get('SELECT * FROM users WHERE email = ?', [email], async (err, user) => {
+      try {
+        if (err) return res.status(500).json({ error: err.message });
+        if (!user) return res.status(401).json({ error: 'Invalid credentials' });
+        const valid = await bcrypt.compare(password, user.password);
+        if (!valid) return res.status(401).json({ error: 'Invalid credentials' });
+        const token = jwt.sign({ id: user.id, name: user.name, email: user.email, role: user.role }, JWT_SECRET, { expiresIn: '7d' });
+        res.json({ token });
+      } catch (innerErr) {
+        next(innerErr);
+      }
+    });
+  } catch (err) {
+    next(err);
+  }
 });
 
 app.get('/api/products', (req, res) => {
